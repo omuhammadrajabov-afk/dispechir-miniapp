@@ -2,204 +2,644 @@
 <html lang="uz">
 <head>
   <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Dispechir — Yuk Markazi</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <title>Yuk Markazi — Mini Ilova</title>
   <script src="https://telegram.org/js/telegram-web-app.js"></script>
   <style>
     :root {
       --bg: #0f172a;
       --card: #1e293b;
-      --accent: #3b82f6;
-      --accent-hover: #2563eb;
+      --card-2: #162032;
       --text: #f8fafc;
       --muted: #94a3b8;
+      --accent: #3b82f6;
+      --accent-hover: #2563eb;
       --border: #334155;
+      --danger: #ef4444;
+      --warn: #f59e0b;
+      --chip-bg: #0f172a;
     }
-    * { box-sizing: border-box; margin: 0; padding: 0; font-family: system-ui, -apple-system, sans-serif; }
-    body { background: var(--bg); color: var(--text); padding: 16px; }
-    .container { max-width: 480px; margin: 0 auto; }
-    .header {
-      background: var(--card);
-      border: 1px solid var(--border);
-      border-radius: 16px;
-      padding: 16px;
-      margin-bottom: 14px;
+
+    * {
+      box-sizing: border-box;
+      -webkit-tap-highlight-color: transparent;
     }
-    .header h1 { font-size: 20px; margin-bottom: 4px; }
-    .header p { color: var(--muted); font-size: 13px; }
-    .tabs {
-      display: grid;
-      grid-template-columns: 1fr 1fr;
-      gap: 8px;
-      margin-bottom: 14px;
-    }
-    .tab-btn {
-      padding: 11px;
-      border-radius: 12px;
-      border: 1px solid var(--border);
-      background: var(--card);
+
+    body {
+      margin: 0;
+      padding: 14px;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      background: var(--bg);
       color: var(--text);
-      font-weight: 600;
-      cursor: pointer;
+      line-height: 1.45;
     }
-    .tab-btn.active { background: var(--accent); border-color: var(--accent); }
+
+    .container {
+      max-width: 540px;
+      margin: 0 auto;
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+
     .card {
       background: var(--card);
       border: 1px solid var(--border);
-      border-radius: 16px;
-      padding: 16px;
-      display: none;
+      border-radius: 14px;
+      padding: 14px;
     }
-    .card.active { display: block; }
-    .field { margin-bottom: 12px; }
-    label { display: block; font-size: 13px; color: var(--muted); margin-bottom: 5px; }
-    input, select, textarea {
-      width: 100%;
-      padding: 10px 12px;
-      border-radius: 10px;
+
+    .top-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .header-title {
+      margin: 0 0 3px 0;
+      font-size: 19px;
+      font-weight: 700;
+    }
+
+    .header-sub {
+      margin: 0;
+      font-size: 13px;
+      color: var(--muted);
+    }
+
+    .mini-btn {
+      padding: 6px 10px;
+      border-radius: 9px;
       border: 1px solid var(--border);
-      background: var(--bg);
+      background: var(--card-2);
+      color: #e2e8f0;
+      font-size: 12px;
+      font-weight: 600;
+      cursor: pointer;
+    }
+
+    .mini-btn:hover {
+      border-color: var(--accent);
+    }
+
+    .mode-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 8px;
+    }
+
+    .mode-btn {
+      padding: 11px 10px;
+      border-radius: 11px;
+      border: 1px solid var(--border);
+      background: var(--card-2);
       color: var(--text);
       font-size: 14px;
+      font-weight: 600;
+      cursor: pointer;
+      transition: 0.15s ease;
     }
-    textarea { min-height: 76px; resize: vertical; }
-    .btn {
+
+    .mode-btn.active {
+      background: var(--accent);
+      border-color: var(--accent);
+      color: #ffffff;
+    }
+
+    .sub-grid-3 {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 8px;
+    }
+
+    .field {
+      margin-bottom: 12px;
+    }
+
+    .field:last-child {
+      margin-bottom: 0;
+    }
+
+    label {
+      display: block;
+      font-size: 13px;
+      font-weight: 600;
+      margin-bottom: 6px;
+      color: #e2e8f0;
+    }
+
+    input, select, textarea {
       width: 100%;
-      padding: 12px;
+      padding: 11px 12px;
+      border-radius: 10px;
+      border: 1px solid var(--border);
+      background: var(--card-2);
+      color: var(--text);
+      font-size: 14px;
+      outline: none;
+    }
+
+    input:focus, select:focus, textarea:focus {
+      border-color: var(--accent);
+    }
+
+    input.error, select.error, textarea.error {
+      border-color: var(--danger);
+    }
+
+    textarea {
+      min-height: 74px;
+      resize: vertical;
+    }
+
+    .chips {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+      margin-top: 7px;
+    }
+
+    .chip {
+      padding: 5px 10px;
+      border-radius: 999px;
+      border: 1px solid var(--border);
+      background: var(--chip-bg);
+      color: var(--muted);
+      font-size: 12px;
+      cursor: pointer;
+    }
+
+    .chip:hover {
+      color: var(--text);
+      border-color: var(--accent);
+    }
+
+    .checkbox-row {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      font-size: 13px;
+      color: #cbd5e1;
+      margin-top: 6px;
+    }
+
+    .checkbox-row input[type="checkbox"] {
+      width: 18px;
+      height: 18px;
+      accent-color: var(--accent);
+    }
+
+    .submit-btn {
+      width: 100%;
+      padding: 13px;
       border: none;
       border-radius: 12px;
       background: var(--accent);
       color: #fff;
       font-size: 15px;
-      font-weight: 600;
+      font-weight: 700;
       cursor: pointer;
     }
-    .btn:hover { background: var(--accent-hover); }
-    .footer-links {
-      margin-top: 14px;
+
+    .submit-btn:hover {
+      background: var(--accent-hover);
+    }
+
+    .error-msg {
+      margin-top: 8px;
+      font-size: 13px;
+      color: #fca5a5;
+      display: none;
+    }
+
+    .toast {
+      position: fixed;
+      bottom: 18px;
+      left: 50%;
+      transform: translateX(-50%);
+      background: #1e293b;
+      color: #f8fafc;
+      border: 1px solid var(--accent);
+      padding: 8px 14px;
+      border-radius: 999px;
+      font-size: 12px;
+      font-weight: 600;
+      display: none;
+      z-index: 99;
+    }
+
+    .footer-grid {
       display: grid;
       grid-template-columns: 1fr 1fr;
       gap: 8px;
     }
-    .link-btn {
-      text-align: center;
-      text-decoration: none;
-      padding: 10px;
-      border-radius: 12px;
-      background: var(--card);
+
+    .sec-btn {
+      padding: 10px 8px;
+      border-radius: 10px;
       border: 1px solid var(--border);
+      background: var(--card);
       color: var(--text);
       font-size: 13px;
+      font-weight: 600;
+      text-align: center;
+      text-decoration: none;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 4px;
+    }
+
+    .sec-btn:hover {
+      border-color: var(--accent);
+    }
+
+    .info-box {
+      font-size: 13px;
+      color: #cbd5e1;
+      display: none;
+      margin-top: 10px;
+      padding-top: 10px;
+      border-top: 1px solid var(--border);
+    }
+
+    .info-box.active {
+      display: block;
+    }
+
+    .copy-pill {
+      display: inline-block;
+      margin-top: 6px;
+      padding: 6px 10px;
+      border-radius: 8px;
+      background: var(--card-2);
+      border: 1px solid var(--border);
+      font-family: monospace;
+      font-size: 13px;
+      color: #93c5fd;
     }
   </style>
 </head>
 <body>
   <div class="container">
-    <div class="header">
-      <h1>🚚 Yuk Markazi</h1>
-      <p>Dispechir Mini Ilovasi • @lagistika001</p>
+    <!-- Sarlavha -->
+    <div class="card top-row">
+      <div>
+        <h1 class="header-title">🚚 Yuk Markazi</h1>
+        <p class="header-sub">Dispechir Mini Ilovasi • @lagistika001</p>
+      </div>
+      <button type="button" class="mini-btn" onclick="restoreLastDraft()">↩️ Oxirgi</button>
     </div>
 
-    <div class="tabs">
-      <button class="tab-btn active" onclick="switchTab('cargo', this)">📦 Yuk qo‘shish</button>
-      <button class="tab-btn" onclick="switchTab('truck', this)">🚛 Bo‘sh mashina</button>
+    <!-- Asosiy rejimlar -->
+    <div class="card mode-grid">
+      <button type="button" class="mode-btn active" id="btnCargo" onclick="setMode('yuk')">📦 Yuk qo‘shish</button>
+      <button type="button" class="mode-btn" id="btnTruck" onclick="setMode('mashina')">🚛 Bo‘sh mashina</button>
     </div>
 
-    <form id="cargoForm" class="card active" onsubmit="submitForm(event, 'cargo')">
-      <div class="field">
-        <label>Qayerdan -> Qayerga</label>
-        <input type="text" id="c_route" placeholder="Masalan: Toshkent -> Jizzax" required />
+    <!-- Qo'shimcha tezkor bo'limlar -->
+    <div class="card">
+      <div class="sub-grid-3">
+        <button type="button" class="sec-btn" onclick="setMode('qaytish')">🔄 Qaytish reys</button>
+        <button type="button" class="sec-btn" onclick="setMode('xalqaro')">🌍 Xalqaro (TIR)</button>
+        <button type="button" class="sec-btn" onclick="toggleInfo('vipInfo')">⭐ VIP / Reklama</button>
       </div>
-      <div class="field">
-        <label>Yuk turi va og‘irligi</label>
-        <input type="text" id="c_load" placeholder="Masalan: Qurilish mollari, 10 tonna" required />
+
+      <div class="info-box" id="vipInfo">
+        <strong>⭐ VIP Tariflar va Reklama:</strong><br/>
+        • Kunlik VIP: 20,000 so‘m | Oylik VIP: 150,000 so‘m<br/>
+        • Reklama (30 kun): 200,000 so‘m<br/>
+        <span class="copy-pill" onclick="copyText('Mamarajabov Otamurod')">Karta egasi: Mamarajabov Otamurod</span>
       </div>
+    </div>
+
+    <!-- Asosiy forma -->
+    <form class="card" id="miniAppForm" onsubmit="submitForm(event)">
       <div class="field">
-        <label>Narx / taklif</label>
-        <input type="text" id="c_price" placeholder="Masalan: Kelishiladi / 2 500 000 so‘m" required />
+        <label for="route" id="lblRoute">Qayerdan -&gt; Qayerga *</label>
+        <input type="text" id="route" placeholder="Masalan: Toshkent -> Jizzax" required />
+        <div class="chips">
+          <span class="chip" onclick="fillInput('route', 'Toshkent -> Jizzax')">Toshkent -&gt; Jizzax</span>
+          <span class="chip" onclick="fillInput('route', 'Toshkent -> Samarqand')">Toshkent -&gt; Samarqand</span>
+          <span class="chip" onclick="fillInput('route', 'Toshkent -> Farg‘ona')">Toshkent -&gt; Farg‘ona</span>
+          <span class="chip" onclick="fillInput('route', 'Jizzax -> Toshkent')">Jizzax -&gt; Toshkent</span>
+          <span class="chip" onclick="fillInput('route', 'Toshkent -> Qozoq / RF')">Toshkent -&gt; Qozoq / RF</span>
+        </div>
       </div>
+
       <div class="field">
-        <label>Telefon raqam</label>
-        <input type="tel" id="c_phone" placeholder="+998 90 123 45 67" required />
+        <label for="details" id="lblDetails">Yuk turi va og‘irligi *</label>
+        <input type="text" id="details" placeholder="Masalan: Qurilish mollari, 10 tonna" required />
+        <div class="chips">
+          <span class="chip" onclick="appendInput('details', 'Meva-sabzavot')">Meva-sabzavot</span>
+          <span class="chip" onclick="appendInput('details', 'Qurilish mollari')">Qurilish mollari</span>
+          <span class="chip" onclick="appendInput('details', '10 tonna')">10 tonna</span>
+          <span class="chip" onclick="appendInput('details', '20 tonna')">20 tonna</span>
+        </div>
       </div>
+
       <div class="field">
-        <label>Qo‘shimcha izoh</label>
-        <textarea id="c_note" placeholder="Kuzov turi, yuklash vaqti..."></textarea>
+        <label for="truckType" id="lblTruckType">Kuzov / Fura turi</label>
+        <select id="truckType">
+          <option value="Tent (90-120 kub)">🚛 Tent (90-120 kub)</option>
+          <option value="Ref (Muzlatkich)">❄️ Ref (Muzlatkich)</option>
+          <option value="Izoterm">🚚 Izoterm</option>
+          <option value="Bortovoy / Flatbed">🚛 Bortovoy / Flatbed</option>
+          <option value="Konteynerovoz">📦 Konteynerovoz</option>
+          <option value="Boshqa">⚙️ Boshqa</option>
+        </select>
+        <div class="chips">
+          <span class="chip" onclick="setSelect('truckType', 'Tent (90-120 kub)')">Tent</span>
+          <span class="chip" onclick="setSelect('truckType', 'Ref (Muzlatkich)')">Ref</span>
+          <span class="chip" onclick="setSelect('truckType', 'Izoterm')">Izoterm</span>
+          <span class="chip" onclick="setSelect('truckType', 'Bortovoy / Flatbed')">Bort</span>
+          <span class="chip" onclick="setSelect('truckType', 'Konteynerovoz')">Konteyner</span>
+        </div>
       </div>
-      <button type="submit" class="btn">Botga yuborish</button>
+
+      <div class="field">
+        <label for="price" id="lblPrice">Narx / taklif</label>
+        <input type="text" id="price" placeholder="Masalan: Kelishiladi / 2 500 000 so‘m" />
+        <div class="chips">
+          <span class="chip" onclick="fillInput('price', 'Kelishiladi')">Kelishiladi</span>
+          <span class="chip" onclick="fillInput('price', 'Naqd / Kelishiladi')">Naqd / Kelishiladi</span>
+          <span class="chip" onclick="fillInput('price', 'Perechisleniya')">Perechisleniya</span>
+        </div>
+      </div>
+
+      <div class="field">
+        <label for="phone">Telefon raqam *</label>
+        <input type="tel" id="phone" placeholder="+998 90 123 45 67" required />
+      </div>
+
+      <div class="field">
+        <label for="note" id="lblNote">Qo‘shimcha izoh</label>
+        <textarea id="note" placeholder="Kuzov turi, yuklash vaqti, manzil..."></textarea>
+        <div class="chips">
+          <span class="chip" onclick="appendInput('note', 'Bugun yuklashga tayyor')">Bugun tayyor</span>
+          <span class="chip" onclick="appendInput('note', 'Hujjatlar tayyor')">Hujjatlar tayyor</span>
+          <span class="chip" onclick="appendInput('note', '100% oldindan kelishuv')">Kelishuv asosida</span>
+        </div>
+      </div>
+
+      <div class="field">
+        <label class="checkbox-row">
+          <input type="checkbox" id="urgentFlag" />
+          <span>🔥 Shoshilinch e’lon (ustuvor belgi bilan)</span>
+        </label>
+        <label class="checkbox-row">
+          <input type="checkbox" id="saveProfile" checked />
+          <span>Telefon raqam va oxirgi ma’lumotlarni saqlash</span>
+        </label>
+      </div>
+
+      <div class="field" style="margin-top: 12px;">
+        <button type="submit" class="submit-btn">Botga yuborish</button>
+        <div class="error-msg" id="errorMsg"></div>
+      </div>
     </form>
 
-    <form id="truckForm" class="card" onsubmit="submitForm(event, 'truck')">
-      <div class="field">
-        <label>Hozirgi joylashuv -> Yo‘nalish</label>
-        <input type="text" id="t_route" placeholder="Masalan: Jizzax -> Samarqand" required />
-      </div>
-      <div class="field">
-        <label>Transport turi va sig‘imi</label>
-        <input type="text" id="t_spec" placeholder="Masalan: Tent / 20 tonna" required />
-      </div>
-      <div class="field">
-        <label>Bo‘shash vaqti</label>
-        <input type="text" id="t_time" placeholder="Masalan: Bugun soat 15:00 da" required />
-      </div>
-      <div class="field">
-        <label>Haydovchi telefoni</label>
-        <input type="tel" id="t_phone" placeholder="+998 90 123 45 67" required />
-      </div>
-      <div class="field">
-        <label>Qo‘shimcha ma’lumot</label>
-        <textarea id="t_note" placeholder="Hujjatlar tayyor, yuklashga tayyor..."></textarea>
-      </div>
-      <button type="submit" class="btn">Botga yuborish</button>
-    </form>
-
-    <div class="footer-links">
-      <a class="link-btn" href="https://t.me/lagistika001" target="_blank">📢 Kanal</a>
-      <a class="link-btn" href="tel:+998776131203">📞 Aloqa</a>
+    <!-- Kanal va Aloqa tugmalari -->
+    <div class="footer-grid">
+      <a class="sec-btn" href="https://t.me/lagistika001" target="_blank">📢 Kanal</a>
+      <a class="sec-btn" href="tel:+998776131203">📞 Aloqa</a>
     </div>
   </div>
 
+  <div class="toast" id="toast"></div>
+
   <script>
-    const tg = window.Telegram?.WebApp;
+    const tg = window.Telegram && window.Telegram.WebApp ? window.Telegram.WebApp : null;
     if (tg) {
       tg.ready();
       tg.expand();
     }
 
-    function switchTab(type, btn) {
-      document.querySelectorAll('.tab-btn').forEach(b => b.classList.remove('active'));
-      document.querySelectorAll('.card').forEach(c => c.classList.remove('active'));
-      btn.classList.add('active');
-      document.getElementById(type + 'Form').classList.add('active');
+    let currentMode = "yuk";
+
+    const modeConfigs = {
+      yuk: {
+        routeLabel: "Qayerdan -> Qayerga *",
+        routePh: "Masalan: Toshkent -> Jizzax",
+        detailsLabel: "Yuk turi va og‘irligi *",
+        detailsPh: "Masalan: Qurilish mollari, 10 tonna",
+        priceLabel: "Narx / taklif",
+        pricePh: "Masalan: Kelishiladi / 2 500 000 so‘m",
+        noteLabel: "Qo‘shimcha izoh",
+        notePh: "Kuzov turi, yuklash vaqti, manzil..."
+      },
+      mashina: {
+        routeLabel: "Qayerdan -> Qayerga (Bo‘sh mashina) *",
+        routePh: "Masalan: Jizzax -> Toshkent",
+        detailsLabel: "Mashina rusumi, raqami va yuk ko‘tarishi *",
+        detailsPh: "Masalan: Isuzu / Kamaz, 10 tonna",
+        priceLabel: "Kutilayotgan narx",
+        pricePh: "Masalan: Kelishiladi / 2 000 000 so‘m",
+        noteLabel: "Qachon bo‘sh / izoh",
+        notePh: "Bugun soat 16:00 da bo‘sh, hujjatlar tayyor..."
+      },
+      qaytish: {
+        routeLabel: "Hozirgi joy -> Qaytish manzili *",
+        routePh: "Masalan: Samarqand -> Toshkent",
+        detailsLabel: "Bo‘sh fura ma’lumoti va vaqti *",
+        detailsPh: "Masalan: Tent, ertaga ertalab bo‘sh",
+        priceLabel: "Narx / kelishuv",
+        pricePh: "Masalan: Kelishiladi (qaytish reys)",
+        noteLabel: "Qo‘shimcha izoh",
+        notePh: "Qaytish yo‘lida yuk olamiz..."
+      },
+      xalqaro: {
+        routeLabel: "Davlat / Shahar (Qayerdan -> Qayerga) *",
+        routePh: "Masalan: Toshkent -> Olmaota / Moskva",
+        detailsLabel: "Xalqaro yuk (TIR) turi, vazni va hajmi *",
+        detailsPh: "Masalan: 20 tonna, 96 kub, TIR",
+        priceLabel: "Taklif narx ($ / so‘m)",
+        pricePh: "Masalan: 3 500$ / Kelishiladi",
+        noteLabel: "Bojxona / izoh",
+        notePh: "TIR / CMR hujjatlari bor..."
+      }
+    };
+
+    function showToast(text) {
+      const t = document.getElementById("toast");
+      t.textContent = text;
+      t.style.display = "block";
+      setTimeout(() => { t.style.display = "none"; }, 1800);
     }
 
-    function submitForm(e, type) {
-      e.preventDefault();
-      const payload = type === 'cargo'
-        ? {
-            action: 'new_cargo',
-            route: document.getElementById('c_route').value.trim(),
-            load: document.getElementById('c_load').value.trim(),
-            price: document.getElementById('c_price').value.trim(),
-            phone: document.getElementById('c_phone').value.trim(),
-            note: document.getElementById('c_note').value.trim()
-          }
-        : {
-            action: 'new_truck',
-            route: document.getElementById('t_route').value.trim(),
-            spec: document.getElementById('t_spec').value.trim(),
-            time: document.getElementById('t_time').value.trim(),
-            phone: document.getElementById('t_phone').value.trim(),
-            note: document.getElementById('t_note').value.trim()
-          };
+    function copyText(text) {
+      if (navigator.clipboard && navigator.clipboard.writeText) {
+        navigator.clipboard.writeText(text).catch(() => {});
+      }
+      showToast("Nusxalandi: " + text);
+    }
 
-      if (tg && tg.initDataUnsafe?.user) {
-        tg.sendData(JSON.stringify(payload));
-        tg.close();
-      } else {
-        alert("Ma'lumot tayyor:\n" + JSON.stringify(payload, null, 2));
+    function setMode(mode) {
+      currentMode = mode;
+      document.getElementById("btnCargo").classList.toggle("active", mode === "yuk" || mode === "qaytish" || mode === "xalqaro");
+      document.getElementById("btnTruck").classList.toggle("active", mode === "mashina");
+
+      const cfg = modeConfigs[mode] || modeConfigs.yuk;
+      document.getElementById("lblRoute").textContent = cfg.routeLabel;
+      document.getElementById("route").placeholder = cfg.routePh;
+
+      document.getElementById("lblDetails").textContent = cfg.detailsLabel;
+      document.getElementById("details").placeholder = cfg.detailsPh;
+
+      document.getElementById("lblPrice").textContent = cfg.priceLabel;
+      document.getElementById("price").placeholder = cfg.pricePh;
+
+      document.getElementById("lblNote").textContent = cfg.noteLabel;
+      document.getElementById("note").placeholder = cfg.notePh;
+      hideError();
+    }
+
+    function fillInput(id, val) {
+      const el = document.getElementById(id);
+      el.value = val;
+      el.classList.remove("error");
+      hideError();
+    }
+
+    function appendInput(id, val) {
+      const el = document.getElementById(id);
+      const cur = el.value.trim();
+      if (!cur) {
+        el.value = val;
+      } else if (!cur.toLowerCase().includes(val.toLowerCase())) {
+        el.value = cur + ", " + val;
+      }
+      el.classList.remove("error");
+      hideError();
+    }
+
+    function setSelect(id, val) {
+      document.getElementById(id).value = val;
+    }
+
+    function toggleInfo(id) {
+      document.getElementById(id).classList.toggle("active");
+    }
+
+    function showError(msg) {
+      const box = document.getElementById("errorMsg");
+      box.textContent = msg;
+      box.style.display = "block";
+    }
+
+    function hideError() {
+      document.getElementById("errorMsg").style.display = "none";
+    }
+
+    function loadSavedData() {
+      try {
+        const savedPhone = localStorage.getItem("yuk_markazi_phone");
+        if (savedPhone) {
+          document.getElementById("phone").value = savedPhone;
+        }
+      } catch (e) {}
+    }
+
+    function restoreLastDraft() {
+      try {
+        const raw = localStorage.getItem("yuk_markazi_last_draft");
+        if (!raw) {
+          showToast("Saqlangan oxirgi e'lon topilmadi");
+          return;
+        }
+        const d = JSON.parse(raw);
+        if (d.mode) setMode(d.mode);
+        if (d.route) document.getElementById("route").value = d.route;
+        if (d.details) document.getElementById("details").value = d.details;
+        if (d.truck_type) document.getElementById("truckType").value = d.truck_type;
+        if (d.price) document.getElementById("price").value = d.price;
+        if (d.phone) document.getElementById("phone").value = d.phone;
+        if (d.note) document.getElementById("note").value = d.note;
+        showToast("Oxirgi e'lon tiklandi ✅");
+      } catch (e) {
+        showToast("Tiklashda xatolik");
       }
     }
+
+    function submitForm(event) {
+      event.preventDefault();
+      hideError();
+
+      const routeEl = document.getElementById("route");
+      const detailsEl = document.getElementById("details");
+      const truckTypeEl = document.getElementById("truckType");
+      const priceEl = document.getElementById("price");
+      const phoneEl = document.getElementById("phone");
+      const noteEl = document.getElementById("note");
+      const urgentEl = document.getElementById("urgentFlag");
+      const saveProfileEl = document.getElementById("saveProfile");
+
+      [routeEl, detailsEl, phoneEl].forEach(el => el.classList.remove("error"));
+
+      const route = routeEl.value.trim();
+      const details = detailsEl.value.trim();
+      const truckType = truckTypeEl.value.trim();
+      const price = (priceEl.value.trim() || "Kelishiladi");
+      const phone = phoneEl.value.trim();
+      const note = noteEl.value.trim();
+      const isUrgent = urgentEl.checked;
+
+      if (route.length < 3) {
+        routeEl.classList.add("error");
+        showError("⚠️ Iltimos, yo‘nalishni (Qayerdan -> Qayerga) kiriting.");
+        return;
+      }
+
+      if (details.length < 2) {
+        detailsEl.classList.add("error");
+        showError("⚠️ Iltimos, yuk yoki mashina ma’lumotini kiriting.");
+        return;
+      }
+
+      const digitsCount = phone.replace(/\D/g, "").length;
+      if (digitsCount < 9) {
+        phoneEl.classList.add("error");
+        showError("⚠️ Iltimos, to‘g‘ri telefon raqam kiriting.");
+        return;
+      }
+
+      const payload = {
+        source: "miniapp",
+        mode: currentMode,
+        urgent: isUrgent,
+        route: route,
+        details: details,
+        truck_type: truckType,
+        price: price,
+        phone: phone,
+        note: note,
+        channel: "@lagistika001",
+        logist_phone: "+998 77 613 12 03",
+        user: tg && tg.initDataUnsafe && tg.initDataUnsafe.user ? {
+          id: tg.initDataUnsafe.user.id,
+          first_name: tg.initDataUnsafe.user.first_name || "",
+          username: tg.initDataUnsafe.user.username || ""
+        } : null
+      };
+
+      if (saveProfileEl.checked) {
+        try {
+          localStorage.setItem("yuk_markazi_phone", phone);
+          localStorage.setItem("yuk_markazi_last_draft", JSON.stringify(payload));
+        } catch (e) {}
+      }
+
+      if (tg && typeof tg.sendData === "function") {
+        tg.sendData(JSON.stringify(payload));
+      } else {
+        alert("Ma’lumot tayyor:\n" + JSON.stringify(payload, null, 2));
+      }
+    }
+
+    loadSavedData();
   </script>
 </body>
 </html>
+
