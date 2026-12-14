@@ -1,777 +1,3322 @@
 <!DOCTYPE html>
 <html lang="uz">
 <head>
-  <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
-  <title>Yuk Markazi — Dispechir Mini Ilova</title>
-  <script src="https://telegram.org/js/telegram-web-app.js"></script>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="artifact-type" content="dashboard">
+  <meta name="design-style" content="carbon">
+  <title>Yuk Markazi — Logistika Mini Ilovasi va Dispetcher Paneli</title>
+  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:ital,wght@0,100..700;1,100..700&family=IBM+Plex+Mono:ital,wght@0,100;0,200;0,300;0,400;0,500;0,600;0,700;1,100;1,200;1,300;1,400;1,500;1,600;1,700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@tabler/icons-webfont@3.46.0/dist/tabler-icons.min.css">
+  <script src="https://cdn.jsdelivr.net/npm/chart.js@4.5.1/dist/chart.umd.min.js"></script>
   <style>
     :root {
-      --bg: #0b1120;
-      --card: #162033;
-      --card-2: #0f172a;
-      --text: #f8fafc;
-      --muted: #94a3b8;
-      --accent: #2563eb;
-      --accent-2: #3b82f6;
-      --border: #283548;
-      --danger: #ef4444;
-      --ok: #22c55e;
-      --warn: #f59e0b;
+      color-scheme: light;
+
+      /* Page and surfaces (Carbon) */
+      --background: #ffffff;
+      --surface-container-low: #f4f4f4;
+      --surface-container: #f4f4f4;
+      --surface-container-high: #e0e0e0;
+      --surface-hover: #e8e8e8;
+      --surface-overlay: rgb(22 22 22 / 0.45);
+
+      /* Ink */
+      --on-surface: #161616;
+      --on-surface-variant: #525252;
+
+      /* Rules */
+      --outline: #8d8d8d;
+      --outline-variant: #e0e0e0;
+
+      /* Accents */
+      --primary: #0f62fe;
+      --primary-hover: #0353e9;
+      --on-primary: #ffffff;
+      --primary-container: #d0e2ff;
+      --on-primary-container: #161616;
+      --secondary: #6f6f6f;
+      --tertiary: #198038;
+      --positive: #198038;
+      --positive-container: #defbe6;
+      --warning: #8a6100;
+      --warning-container: #fcf4d6;
+      --error: #da1e28;
+      --error-container: #fff1f1;
+      --on-error: #ffffff;
+      --focus: #0f62fe;
+
+      /* Data series */
+      --data-1: #0f62fe;
+      --data-2: #6929c4;
+      --data-3: #005d5d;
+      --data-4: #9f1853;
+      --data-context: #8d8d8d;
+
+      /* Fonts */
+      --font-headline: 'IBM Plex Sans', sans-serif;
+      --font-body: 'IBM Plex Sans', sans-serif;
+      --font-label: 'IBM Plex Mono', monospace;
+
+      /* Shape */
+      --rounded: 0.125rem;
+      --rounded-lg: 0.25rem;
+      --rounded-full: 0.75rem;
+
+      /* Effects */
+      --shadow-1: 0 2px 6px rgb(0 0 0 / 0.1);
+      --shadow-2: 0 4px 12px rgb(0 0 0 / 0.12);
+      --rule: 1px solid var(--outline-variant);
+      --field-rule: 1px solid var(--outline);
+      --indicator: 2px solid var(--primary);
+
+      /* Type scale (Dashboard / Tool) */
+      --display-size: clamp(1.625rem, 1.35rem + 1.1vw, 2.125rem);
+      --headline-size: clamp(1.1875rem, 1.05rem + 0.45vw, 1.4375rem);
+      --subhead-size: clamp(1rem, 0.95rem + 0.25vw, 1.125rem);
+      --body-size: clamp(0.9375rem, 0.9rem + 0.15vw, 1rem);
+      --label-size: 0.75rem;
+
+      /* Spacing scale (4pt base) */
+      --space-xs: 0.25rem;
+      --space-sm: 0.5rem;
+      --space-md: 1rem;
+      --space-lg: 1.5rem;
+      --space-xl: 2.5rem;
+      --space-2xl: 4rem;
+
+      /* Motion */
+      --ease-out: cubic-bezier(0.16, 1, 0.3, 1);
+      --ease-in-out: cubic-bezier(0.65, 0, 0.35, 1);
+      --dur-micro: 120ms;
+      --dur-short: 220ms;
     }
 
-    * {
-      box-sizing: border-box;
-      -webkit-tap-highlight-color: transparent;
-    }
-
-    body {
+    *, *::before, *::after { box-sizing: border-box; }
+    html, body {
+      overflow-x: clip;
       margin: 0;
-      padding: 12px;
-      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
-      background: var(--bg);
-      color: var(--text);
-      line-height: 1.45;
+      padding: 0;
+      background: var(--background);
+      color: var(--on-surface);
+      font-family: var(--font-body);
+      font-size: var(--body-size);
+      line-height: 1.5;
+      -webkit-font-smoothing: antialiased;
+    }
+    header { position: static !important; }
+
+    button, input, select, textarea {
+      font-family: inherit;
+      font-size: inherit;
     }
 
-    .app {
-      max-width: 560px;
+    :focus-visible {
+      outline: 2px solid var(--focus);
+      outline-offset: 2px;
+    }
+
+    .app-shell {
+      max-width: 1320px;
       margin: 0 auto;
+      padding: var(--space-md) var(--space-lg) var(--space-2xl);
+    }
+
+    .page-grid {
+      display: grid;
+      gap: var(--space-lg);
+      max-width: 1320px;
+      margin: 0 auto;
+    }
+    .page-grid * { min-width: 0; }
+
+    /* Top utility bar */
+    .top-header {
+      border-bottom: var(--rule);
+      padding-bottom: var(--space-md);
+      margin-bottom: var(--space-md);
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: var(--space-md);
+    }
+
+    .brand-block {
       display: flex;
       flex-direction: column;
-      gap: 10px;
+      gap: var(--space-xs);
     }
 
-    .card {
-      background: var(--card);
-      border: 1px solid var(--border);
-      border-radius: 14px;
-      padding: 13px;
-    }
-
-    .head-bar {
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      gap: 8px;
-    }
-
-    .title {
+    .headline {
+      font-family: var(--font-headline);
+      font-weight: 300;
+      font-size: var(--display-size);
+      letter-spacing: 0;
+      line-height: 1.15;
       margin: 0;
-      font-size: 18px;
-      font-weight: 700;
     }
+    .headline strong { font-weight: 600; }
 
-    .sub {
-      margin: 2px 0 0 0;
-      font-size: 12px;
-      color: var(--muted);
-    }
-
-    .badge-row {
+    .brand-sub {
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      color: var(--on-surface-variant);
       display: flex;
-      gap: 6px;
       flex-wrap: wrap;
-      margin-top: 8px;
+      align-items: center;
+      gap: var(--space-sm);
     }
 
-    .pill {
-      font-size: 11px;
-      padding: 4px 8px;
-      border-radius: 999px;
-      background: var(--card-2);
-      border: 1px solid var(--border);
-      color: #cbd5e1;
+    .top-controls {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: var(--space-sm);
     }
 
-    .btn-ghost {
-      padding: 7px 10px;
-      border-radius: 9px;
-      border: 1px solid var(--border);
-      background: var(--card-2);
-      color: #e2e8f0;
-      font-size: 12px;
-      font-weight: 600;
+    /* Compact member count & subscription pills */
+    .status-chip {
+      display: inline-flex;
+      align-items: center;
+      gap: var(--space-xs);
+      height: 36px;
+      padding: 0 var(--space-sm);
+      background: var(--surface-container);
+      border: var(--rule);
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      color: var(--on-surface);
+      white-space: nowrap;
+    }
+
+    .status-chip-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: var(--space-xs);
+      min-height: 36px;
+      padding: 0 var(--space-sm);
+      background: var(--surface-container);
+      border: none;
+      border-left: 3px solid var(--positive);
+      color: var(--on-surface);
+      font-family: var(--font-label);
+      font-size: var(--label-size);
       cursor: pointer;
+      transition: background-color var(--dur-micro) var(--ease-out);
     }
+    .status-chip-btn:hover { background: var(--surface-container-high); }
+    .status-chip-btn.is-unverified { border-left-color: var(--error); background: var(--error-container); }
 
-    .btn-ghost:hover {
-      border-color: var(--accent-2);
+    .seg-group {
+      display: inline-flex;
+      border: var(--rule);
+      background: var(--surface-container);
     }
-
-    .modes-4 {
-      display: grid;
-      grid-template-columns: 1fr 1fr;
-      gap: 8px;
-    }
-
-    .mode-btn {
-      padding: 10px;
-      border-radius: 11px;
-      border: 1px solid var(--border);
-      background: var(--card-2);
-      color: var(--text);
-      font-size: 13px;
-      font-weight: 700;
+    .seg-btn {
+      min-height: 36px;
+      min-width: 44px;
+      padding: 0 var(--space-sm);
+      border: none;
+      background: transparent;
+      color: var(--on-surface-variant);
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      font-weight: 500;
       cursor: pointer;
-      text-align: center;
-      transition: 0.15s ease;
+      transition: background-color var(--dur-micro) var(--ease-out), color var(--dur-micro) var(--ease-out);
+    }
+    .seg-btn:hover { background: var(--surface-container-high); color: var(--on-surface); }
+    .seg-btn.is-active {
+      background: var(--primary);
+      color: var(--on-primary);
     }
 
-    .mode-btn.active {
-      background: var(--accent);
-      border-color: var(--accent-2);
-      color: #fff;
+    .role-select-wrap {
+      display: inline-flex;
+      align-items: center;
+      gap: var(--space-xs);
     }
 
-    .tabs-3 {
-      display: grid;
-      grid-template-columns: repeat(3, 1fr);
-      gap: 8px;
-    }
-
-    .tab-btn {
-      padding: 9px 6px;
-      border-radius: 10px;
-      border: 1px solid var(--border);
-      background: var(--card-2);
-      color: #e2e8f0;
-      font-size: 12px;
-      font-weight: 600;
-      cursor: pointer;
-    }
-
-    .tab-btn.active {
-      border-color: var(--accent-2);
-      color: #93c5fd;
-    }
-
-    .panel {
+    /* Subscription banner when unverified */
+    .sub-gate-strip {
       display: none;
-      margin-top: 10px;
-      padding-top: 10px;
-      border-top: 1px solid var(--border);
-      font-size: 13px;
-      color: #cbd5e1;
+      background: var(--surface-container);
+      border-left: 3px solid var(--error);
+      padding: var(--space-md);
+      margin-bottom: var(--space-md);
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: var(--space-md);
+    }
+    .sub-gate-strip.is-visible { display: flex; }
+
+    /* Navigation Tabs */
+    .main-nav {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0;
+      border-bottom: var(--rule);
+      margin-bottom: var(--space-lg);
+      overflow-x: auto;
     }
 
-    .panel.active {
+    .nav-tab {
+      min-height: 44px;
+      padding: var(--space-sm) var(--space-md);
+      background: transparent;
+      border: none;
+      border-bottom: 2px solid transparent;
+      color: var(--on-surface-variant);
+      font-size: var(--body-size);
+      font-weight: 400;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: var(--space-xs);
+      white-space: nowrap;
+      transition: color var(--dur-micro) var(--ease-out), background-color var(--dur-micro) var(--ease-out);
+    }
+    .nav-tab:hover {
+      color: var(--on-surface);
+      background: var(--surface-container);
+    }
+    .nav-tab.is-active {
+      color: var(--on-surface);
+      font-weight: 600;
+      border-bottom: var(--indicator);
+    }
+
+    .nav-badge {
+      background: var(--primary-container);
+      color: var(--on-primary-container);
+      border-radius: var(--rounded-full);
+      padding: 0 var(--space-sm);
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      line-height: 20px;
+      height: 20px;
+    }
+
+    /* Views */
+    .view-panel { display: none; }
+    .view-panel.is-active { display: block; }
+
+    /* Carbon Typography & Structure */
+    .section-head {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: flex-end;
+      justify-content: space-between;
+      gap: var(--space-md);
+      border-bottom: var(--rule);
+      padding-bottom: var(--space-sm);
+      margin-bottom: var(--space-md);
+    }
+
+    .section-title {
+      font-family: var(--font-headline);
+      font-weight: 300;
+      font-size: var(--headline-size);
+      line-height: 1.2;
+      margin: 0;
+    }
+    .section-title strong { font-weight: 600; }
+
+    .sub-heading {
+      font-family: var(--font-headline);
+      font-weight: 600;
+      font-size: var(--subhead-size);
+      line-height: 1.25;
+      margin: 0 0 var(--space-sm) 0;
+    }
+
+    .label {
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      color: var(--on-surface-variant);
       display: block;
+    }
+
+    .helper {
+      font-size: 0.8125rem;
+      color: var(--on-surface-variant);
+      margin: 0;
+    }
+
+    .key-value {
+      font-family: var(--font-label);
+      font-weight: 300;
+      font-size: 1.875rem;
+      line-height: 1.15;
+      color: var(--on-surface);
+      margin: var(--space-xs) 0;
+    }
+
+    /* Flat gray layers */
+    .layer {
+      background: var(--surface-container);
+      border-radius: 0;
+      padding: var(--space-md);
+    }
+    .layer .layer {
+      background: var(--surface-container-high);
+    }
+
+    .kpi-grid {
+      display: grid;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: var(--space-md);
+      margin-bottom: var(--space-lg);
+    }
+
+    .kpi-tile {
+      background: var(--surface-container);
+      padding: var(--space-md);
+      border-bottom: 2px solid transparent;
+    }
+    .kpi-tile.is-primary { border-bottom: var(--indicator); }
+
+    /* Sub-tabs inside views */
+    .sub-tabs {
+      display: flex;
+      flex-wrap: wrap;
+      gap: var(--space-xs);
+      margin-bottom: var(--space-md);
+    }
+    .sub-tab-btn {
+      min-height: 40px;
+      padding: var(--space-xs) var(--space-md);
+      background: var(--surface-container);
+      border: none;
+      border-bottom: 2px solid transparent;
+      color: var(--on-surface-variant);
+      font-weight: 500;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: var(--space-xs);
+    }
+    .sub-tab-btn:hover { background: var(--surface-container-high); color: var(--on-surface); }
+    .sub-tab-btn.is-active {
+      background: var(--background);
+      color: var(--on-surface);
+      font-weight: 600;
+      border-bottom: var(--indicator);
+    }
+
+    /* Inputs & Controls */
+    .filter-bar {
+      background: var(--surface-container);
+      padding: var(--space-md);
+      margin-bottom: var(--space-md);
+      display: grid;
+      grid-template-columns: 2fr repeat(4, minmax(0, 1fr)) auto;
+      gap: var(--space-sm);
+      align-items: end;
     }
 
     .field {
-      margin-bottom: 11px;
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-xs);
     }
 
-    .field:last-child {
-      margin-bottom: 0;
+    .field-label {
+      font-size: var(--label-size);
+      color: var(--on-surface-variant);
+      font-weight: 500;
     }
 
-    label {
-      display: block;
-      font-size: 13px;
-      font-weight: 600;
-      margin-bottom: 5px;
-      color: #e2e8f0;
-    }
-
-    input, select, textarea {
+    .input, .select, .textarea {
       width: 100%;
-      padding: 10px 12px;
-      border-radius: 10px;
-      border: 1px solid var(--border);
-      background: var(--card-2);
-      color: var(--text);
-      font-size: 14px;
-      outline: none;
+      min-height: 40px;
+      background: var(--background);
+      border: none;
+      border-bottom: var(--field-rule);
+      border-radius: var(--rounded);
+      padding: var(--space-xs) var(--space-md);
+      color: var(--on-surface);
+      transition: background-color var(--dur-micro) var(--ease-out);
     }
-
-    input:focus, select:focus, textarea:focus {
-      border-color: var(--accent-2);
+    .layer .input, .layer .select, .layer .textarea {
+      background: var(--background);
     }
-
-    .err-input {
-      border-color: var(--danger) !important;
+    .select {
+      padding-right: var(--space-xl);
+      cursor: pointer;
     }
-
-    textarea {
-      min-height: 70px;
+    .textarea {
+      min-height: 88px;
+      padding: var(--space-sm) var(--space-md);
       resize: vertical;
     }
-
-    .two-col {
-      display: grid;
-      grid-template-columns: 1fr 1fr;
-      gap: 8px;
+    .input.is-error, .select.is-error, .textarea.is-error {
+      border-bottom: 2px solid var(--error);
     }
 
-    .chips {
+    .field-error {
+      font-size: var(--label-size);
+      color: var(--error);
+      min-height: 16px;
+    }
+
+    /* Buttons (Carbon square corners) */
+    .btn {
+      min-height: 40px;
+      padding: var(--space-sm) var(--space-lg) var(--space-sm) var(--space-md);
+      border-radius: 0;
+      border: 1px solid transparent;
+      font-weight: 400;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      justify-content: flex-start;
+      gap: var(--space-sm);
+      white-space: nowrap;
+      transition: background-color var(--dur-micro) var(--ease-out), color var(--dur-micro) var(--ease-out);
+    }
+    .btn-primary {
+      background: var(--primary);
+      color: var(--on-primary);
+    }
+    .btn-primary:hover { background: var(--primary-hover); }
+    .btn-secondary {
+      background: transparent;
+      border-color: var(--primary);
+      color: var(--primary);
+    }
+    .btn-secondary:hover { background: var(--primary-container); color: var(--on-primary-container); }
+    .btn-ghost {
+      background: transparent;
+      color: var(--primary);
+      padding: var(--space-sm) var(--space-md);
+    }
+    .btn-ghost:hover { background: var(--surface-container-high); }
+    .btn-danger {
+      background: var(--error);
+      color: var(--on-error);
+    }
+    .btn-sm {
+      min-height: 36px;
+      padding: var(--space-xs) var(--space-md);
+      font-size: 0.875rem;
+    }
+    .btn:disabled {
+      opacity: 0.5;
+      cursor: not-allowed;
+    }
+
+    /* Tags (24px pill, only element using rounded-full) */
+    .tag {
+      display: inline-flex;
+      align-items: center;
+      gap: var(--space-xs);
+      height: 24px;
+      padding: 0 var(--space-sm);
+      border-radius: var(--rounded-full);
+      font-size: var(--label-size);
+      font-weight: 500;
+      background: var(--primary-container);
+      color: var(--on-primary-container);
+      white-space: nowrap;
+    }
+    .tag-success { background: var(--positive-container); color: var(--positive); }
+    .tag-warning { background: var(--warning-container); color: var(--warning); }
+    .tag-error { background: var(--error-container); color: var(--error); }
+    .tag-neutral { background: var(--surface-container-high); color: var(--on-surface); }
+
+    /* Listings Grid & Table */
+    .listings-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(min(330px, 100%), 1fr));
+      gap: var(--space-md);
+    }
+
+    .listing-card {
+      background: var(--surface-container);
+      padding: var(--space-md);
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-sm);
+      border-left: 3px solid transparent;
+    }
+    .listing-card.is-urgent { border-left-color: var(--error); }
+    .listing-card.is-intl { border-left-color: var(--data-2); }
+    .listing-card.is-compact { padding: var(--space-sm) var(--space-md); gap: var(--space-xs); }
+
+    .listing-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      gap: var(--space-sm);
+    }
+
+    .listing-route {
+      font-weight: 600;
+      font-size: var(--subhead-size);
+      color: var(--on-surface);
+      margin: 0;
+    }
+
+    .listing-meta-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: var(--space-xs) var(--space-md);
+      padding: var(--space-sm) 0;
+      border-top: var(--rule);
+      border-bottom: var(--rule);
+    }
+    .listing-card.is-compact .listing-meta-grid {
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      padding: var(--space-xs) 0;
+    }
+    .listing-card.is-compact .listing-note { display: none; }
+
+    .meta-item {
+      display: flex;
+      flex-direction: column;
+    }
+    .meta-val {
+      font-size: 0.875rem;
+      font-weight: 500;
+      color: var(--on-surface);
+    }
+    .meta-val.is-mono { font-family: var(--font-label); }
+
+    .listing-actions {
       display: flex;
       flex-wrap: wrap;
-      gap: 6px;
-      margin-top: 6px;
+      align-items: center;
+      justify-content: space-between;
+      gap: var(--space-sm);
+      margin-top: auto;
     }
 
-    .chip {
-      padding: 5px 9px;
-      border-radius: 999px;
-      border: 1px solid var(--border);
-      background: var(--card-2);
-      color: var(--muted);
-      font-size: 11.5px;
-      cursor: pointer;
+    /* Data tables */
+    .table-wrap {
+width: 100%;
+      overflow-x: auto;
+      border-top: var(--rule);
+    }
+    .data-table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 0.875rem;
+    }
+    .data-table th {
+      background: var(--surface-container-high);
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      color: var(--on-surface-variant);
+      text-align: left;
+      padding: var(--space-sm) var(--space-md);
+      font-weight: 500;
+      white-space: nowrap;
+    }
+    .data-table td {
+      padding: var(--space-sm) var(--space-md);
+      border-bottom: var(--rule);
+      vertical-align: middle;
+    }
+    .data-table tbody tr:nth-child(even) { background: var(--surface-container); }
+    .data-table tbody tr.is-selected { background: var(--primary-container); }
+    .num-col { text-align: right; font-family: var(--font-label); }
+
+    /* Asymmetric 2-column split */
+    .split-grid-8-4 {
+      display: grid;
+      grid-template-columns: minmax(0, 8fr) minmax(0, 4fr);
+      gap: var(--space-lg);
+      align-items: start;
+    }
+    .split-grid-6-6 {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: var(--space-lg);
+      align-items: start;
     }
 
-    .chip:hover {
-      color: #fff;
-      border-color: var(--accent-2);
+    .form-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: var(--space-md);
+    }
+    .form-span-2 { grid-column: span 2; }
+
+    /* Telegram message preview */
+    .tg-preview {
+      background: var(--surface-container);
+      border-left: 3px solid var(--primary);
+      padding: var(--space-md);
+      font-size: 0.875rem;
+      white-space: pre-line;
+      line-height: 1.55;
     }
 
-    .check-item {
+    /* Checklist / Notification strip */
+    .notice-strip {
+      background: var(--surface-container);
+      border-left: 3px solid var(--primary);
+      padding: var(--space-sm) var(--space-md);
       display: flex;
       align-items: center;
-      gap: 8px;
-      font-size: 13px;
-      color: #cbd5e1;
-      margin-top: 6px;
+      justify-content: space-between;
+      gap: var(--space-md);
+      margin-bottom: var(--space-md);
+    }
+    .notice-strip.is-success { border-left-color: var(--positive); }
+    .notice-strip.is-error { border-left-color: var(--error); }
+
+    /* Switch toggle (Carbon style) */
+    .toggle-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: var(--space-md);
+      padding: var(--space-sm) 0;
+      border-bottom: var(--rule);
+    }
+    .toggle-row:last-child { border-bottom: none; }
+
+    .switch-btn {
+      width: 48px;
+      height: 24px;
+      border-radius: var(--rounded-full);
+      border: 1px solid var(--outline);
+      background: var(--surface-container-high);
+      position: relative;
       cursor: pointer;
+      flex-shrink: 0;
+      transition: background-color var(--dur-micro) var(--ease-in-out);
+    }
+    .switch-btn::after {
+      content: '';
+      position: absolute;
+      top: 3px;
+      left: 3px;
+      width: 16px;
+      height: 16px;
+      border-radius: var(--rounded-full);
+      background: var(--on-surface-variant);
+      transition: transform var(--dur-micro) var(--ease-in-out), background-color var(--dur-micro) var(--ease-in-out);
+    }
+    .switch-btn.is-on {
+      background: var(--primary);
+      border-color: var(--primary);
+    }
+    .switch-btn.is-on::after {
+      transform: translateX(24px);
+      background: var(--on-primary);
     }
 
-    .check-item input[type="checkbox"] {
-      width: 18px;
-      height: 18px;
-      accent-color: var(--accent-2);
-    }
-
-    .preview-box {
-      background: var(--card-2);
-      border: 1px dashed #3b4e6b;
-      border-radius: 10px;
-      padding: 10px;
-      font-size: 12.5px;
-      white-space: pre-line;
-      color: #e2e8f0;
-      margin-top: 8px;
-    }
-
-    .submit-btn {
+    /* Chart container */
+    .chart-box {
+      position: relative;
+      min-height: 260px;
       width: 100%;
-      padding: 13px;
-      border: none;
-      border-radius: 12px;
-      background: var(--accent);
-      color: #fff;
-      font-size: 15px;
-      font-weight: 700;
-      cursor: pointer;
     }
 
-    .submit-btn:hover {
-      background: var(--accent-2);
-    }
-
-    .error-banner {
-      margin-top: 8px;
-      padding: 8px 10px;
-      border-radius: 9px;
-      background: rgba(239, 68, 68, 0.14);
-      border: 1px solid rgba(239, 68, 68, 0.45);
-      color: #fca5a5;
-      font-size: 12.5px;
-      display: none;
-    }
-
-    .bottom-grid {
-      display: grid;
-      grid-template-columns: 1fr 1fr;
-      gap: 8px;
-    }
-
-    .link-btn {
-      padding: 10px;
-      border-radius: 11px;
-      border: 1px solid var(--border);
-      background: var(--card);
-      color: var(--text);
-      font-size: 13px;
-      font-weight: 600;
-      text-decoration: none;
-      text-align: center;
-    }
-
-    .copy-box {
-      display: inline-block;
-      margin-top: 6px;
-      padding: 5px 9px;
-      border-radius: 8px;
-      background: var(--card-2);
-      border: 1px solid var(--border);
-      font-family: monospace;
-      font-size: 12px;
-      color: #93c5fd;
-      cursor: pointer;
-    }
-
-    .toast {
+    /* Slide-over Drawer for Logist Contact & Reply */
+    .drawer-backdrop {
       position: fixed;
-      bottom: 16px;
-      left: 50%;
-      transform: translateX(-50%);
-      background: #1e293b;
-      color: #fff;
-      border: 1px solid var(--accent-2);
-      padding: 8px 14px;
-      border-radius: 999px;
-      font-size: 12px;
-      font-weight: 600;
+      inset: 0;
+      background: var(--surface-overlay);
       display: none;
-      z-index: 999;
+      justify-content: flex-end;
+      z-index: 100;
+    }
+    .drawer-backdrop.is-open { display: flex; }
+
+    .drawer-panel {
+      width: min(460px, 100%);
+      background: var(--background);
+      height: 100%;
+      overflow-y: auto;
+      padding: var(--space-lg);
+      box-shadow: var(--shadow-2);
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-md);
+    }
+
+    /* Toast strip */
+    .toast-bar {
+      position: fixed;
+      bottom: var(--space-lg);
+      right: var(--space-lg);
+      background: var(--on-surface);
+      color: var(--background);
+      padding: var(--space-sm) var(--space-md);
+      border-left: 4px solid var(--primary);
+      box-shadow: var(--shadow-2);
+      font-size: 0.875rem;
+      z-index: 120;
+      display: none;
+      max-width: 380px;
+    }
+    .toast-bar.is-show { display: block; }
+
+    /* Empty state */
+    .empty-state {
+      background: var(--surface-container);
+      padding: var(--space-xl);
+      border-left: 3px solid var(--outline);
+    }
+
+    /* Container queries for card responsiveness */
+    .card-container { container-type: inline-size; }
+    @container (max-width: 340px) {
+      .listing-meta-grid { grid-template-columns: 1fr; }
+    }
+
+    @media (max-width: 960px) {
+      .kpi-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+      .filter-bar { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+      .split-grid-8-4, .split-grid-6-6 { grid-template-columns: 1fr; }
+    }
+
+    @media (max-width: 640px) {
+      .app-shell { padding: var(--space-sm) var(--space-sm) var(--space-xl); }
+      .kpi-grid { grid-template-columns: 1fr; }
+      .filter-bar { grid-template-columns: 1fr; }
+      .form-grid { grid-template-columns: 1fr; }
+      .form-span-2 { grid-column: span 1; }
+      .top-header { align-items: flex-start; }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after {
+        animation-duration: 0.01ms !important;
+        transition-duration: 0.01ms !important;
+        scroll-behavior: auto !important;
+      }
     }
   </style>
 </head>
 <body>
-  <div class="app">
-    <!-- Sarlavha va holat -->
-    <div class="card">
-      <div class="head-bar">
-        <div>
-          <h1 class="title">🚚 Yuk Markazi</h1>
-          <p class="sub">Dispechir &amp; Logistika Mini Ilovasi</p>
-        </div>
-        <div style="display:flex; gap:6px;">
-          <button type="button" class="btn-ghost" onclick="restoreDraft()">↩️ Tiklash</button>
-          <button type="button" class="btn-ghost" onclick="clearForm()">🧹 Tozalash</button>
-        </div>
-      </div>
-      <div class="badge-row">
-        <span class="pill" id="tgUserBadge">👤 Mehmon</span>
-        <span class="pill">📢 @lagistika001</span>
-        <span class="pill">📞 +998 77 613 12 03</span>
-      </div>
-    </div>
-
-    <!-- 4 ta asosiy rejim -->
-    <div class="card modes-4">
-      <button type="button" class="mode-btn active" id="m_yuk" onclick="setMode('yuk')">📦 Yuk qo‘shish</button>
-      <button type="button" class="mode-btn" id="m_mashina" onclick="setMode('mashina')">🚛 Bo‘sh mashina</button>
-      <button type="button" class="mode-btn" id="m_qaytish" onclick="setMode('qaytish')">🔄 Qaytish reys</button>
-      <button type="button" class="mode-btn" id="m_xalqaro" onclick="setMode('xalqaro')">🌍 Xalqaro (TIR)</button>
-    </div>
-
-    <!-- Qo'shimcha ma'lumot panellari -->
-    <div class="card">
-      <div class="tabs-3">
-        <button type="button" class="tab-btn" id="t_vip" onclick="togglePanel('vipPanel', 't_vip')">⭐ VIP / Reklama</button>
-        <button type="button" class="tab-btn" id="t_disp" onclick="togglePanel('dispPanel', 't_disp')">📋 Dispechir</button>
-        <button type="button" class="tab-btn" id="t_prev" onclick="togglePanel('prevPanel', 't_prev')">👁 Ko‘rinish</button>
-      </div>
-
-      <div class="panel" id="vipPanel">
-        <strong>⭐ VIP Tariflar (Logistlar uchun):</strong><br/>
-        • Kunlik VIP: 20,000 so‘m | Oylik VIP: 150,000 so‘m<br/>
-        • Reklama (30 kun): 200,000 so‘m<br/>
-        <span class="copy-box" onclick="copyVal('Mamarajabov Otamurod')">Karta egasi: Mamarajabov Otamurod (nusxalash)</span>
-      </div>
-
-      <div class="panel" id="dispPanel">
-        <strong>📋 Dispechir qulayliklari:</strong><br/>
-        • Yo‘nalish, yuk/mashina, narx va izoh uchun tezkor tugmalar<br/>
-        • Oxirgi e’lonni 1 bosishda tiklash (<b>↩️ Tiklash</b>)<br/>
-        • Yuborishdan oldin xabarni ko‘rib chiqish (<b>👁 Ko‘rinish</b>)<br/>
-        <span class="copy-box" onclick="copyVal('+998776131203')">Logist raqami: +998 77 613 12 03</span>
-      </div>
-
-      <div class="panel" id="prevPanel">
-        <strong>👁 Kanalga ketadigan matn ko‘rinishi:</strong>
-        <div class="preview-box" id="livePreview">Ma'lumot kiritilganda shu yerda ko‘rinadi...</div>
-      </div>
-    </div>
-
-    <!-- Asosiy forma -->
-    <form class="card" id="mainForm" onsubmit="handleSend(event)">
-      <div class="field">
-        <label for="route" id="lbl_route">Qayerdan -&gt; Qayerga *</label>
-        <input type="text" id="route" placeholder="Masalan: Toshkent -> Jizzax" oninput="updatePreview()" />
-        <div class="chips">
-          <span class="chip" onclick="setVal('route', 'Toshkent -> Jizzax')">Toshkent -&gt; Jizzax</span>
-          <span class="chip" onclick="setVal('route', 'Toshkent -> Samarqand')">Toshkent -&gt; Samarqand</span>
-          <span class="chip" onclick="setVal('route', 'Toshkent -> Farg‘ona')">Toshkent -&gt; Farg‘ona</span>
-          <span class="chip" onclick="setVal('route', 'Jizzax -> Toshkent')">Jizzax -&gt; Toshkent</span>
-          <span class="chip" onclick="setVal('route', 'Toshkent -> Qozoq / RF')">Toshkent -&gt; Qozoq / RF</span>
+  <div class="app-shell page-grid">
+    <!-- TOP HEADER -->
+    <header class="top-header">
+      <div class="brand-block">
+        <h1 class="headline" id="brand-title">Yuk <strong>Markazi</strong></h1>
+        <div class="brand-sub">
+          <span id="brand-subtitle">O'zbekiston va Xalqaro Logistika Mini Ilovasi</span>
+          <span>·</span>
+          <span id="header-channel-text">@lagistika001</span>
+          <span>·</span>
+          <span id="header-phone-text">+998 77 613 12 03</span>
         </div>
       </div>
 
-      <div class="two-col field">
-        <div>
-          <label for="details" id="lbl_details">Yuk / Mashina ma’lumoti *</label>
-          <input type="text" id="details" placeholder="Masalan: Qurilish mollari" oninput="updatePreview()" />
+      <div class="top-controls">
+        <!-- Compact Member Counter (NOT a report) -->
+        <div class="status-chip" title="Bot a'zolari soni">
+          <i class="ti ti-users"></i>
+          <span id="compact-member-count">14,820 a'zo</span>
         </div>
-        <div>
-          <label for="weight" id="lbl_weight">Vazni / Hajmi</label>
-          <input type="text" id="weight" placeholder="Masalan: 10 tonna, 86 kub" oninput="updatePreview()" />
-        </div>
-      </div>
-      <div class="chips" style="margin-top:-4px; margin-bottom:10px;">
-        <span class="chip" onclick="setVal('details', 'Meva-sabzavot')">Meva-sabzavot</span>
-        <span class="chip" onclick="setVal('details', 'Qurilish mollari')">Qurilish mollari</span>
-        <span class="chip" onclick="setVal('weight', '10 tonna')">10 tonna</span>
-        <span class="chip" onclick="setVal('weight', '20 tonna')">20 tonna</span>
-      </div>
 
-      <div class="two-col field">
-        <div>
-          <label for="truckType">Kuzov / Fura turi</label>
-          <select id="truckType" onchange="updatePreview()">
-            <option value="Tent (90-120 kub)">🚛 Tent (90-120 kub)</option>
-            <option value="Ref (Muzlatkich)">❄️ Ref (Muzlatkich)</option>
-            <option value="Izoterm">🚚 Izoterm</option>
-            <option value="Bortovoy / Flatbed">🚛 Bortovoy / Flatbed</option>
-            <option value="Konteynerovoz">📦 Konteynerovoz</option>
-            <option value="Boshqa">⚙️ Boshqa</option>
+        <!-- Mandatory @lagistika001 Subscription Status Indicator -->
+        <button type="button" class="status-chip-btn" id="sub-indicator-btn" onclick="toggleSubscriptionCheck()">
+          <i class="ti ti-shield-check" id="sub-indicator-icon"></i>
+          <span id="sub-indicator-text">@lagistika001: Tasdiqlangan</span>
+        </button>
+
+        <!-- Instant Language Switcher UZ / RU / EN -->
+        <div class="seg-group" role="group" aria-label="Tilni tanlash">
+          <button type="button" class="seg-btn is-active" id="lang-btn-uz" onclick="setLanguage('uz')">UZ</button>
+          <button type="button" class="seg-btn" id="lang-btn-ru" onclick="setLanguage('ru')">RU</button>
+          <button type="button" class="seg-btn" id="lang-btn-en" onclick="setLanguage('en')">EN</button>
+        </div>
+
+        <!-- Role Switcher -->
+        <div class="role-select-wrap">
+          <label for="role-switcher" class="label" id="lbl-role-mode" style="margin:0;">Rejim</label>
+          <select id="role-switcher" class="select" onchange="setUserRole(this.value)" style="min-height:36px; width:auto;">
+            <option value="user" id="opt-role-user">Foydalanuvchi</option>
+            <option value="logist" id="opt-role-logist">Logist Admin (9199359305)</option>
+            <option value="owner" id="opt-role-owner">Asosiy Admin (8724843785)</option>
           </select>
         </div>
+      </div>
+    </header>
+
+    <!-- SUBSCRIPTION GATE BANNER (shown when unsubscribed) -->
+    <div class="sub-gate-strip" id="sub-gate-strip" role="alert">
+      <div>
+        <strong id="sub-gate-title">Majburiy obuna talab qilinadi!</strong>
+        <p class="helper" id="sub-gate-desc">Bot va Mini Ilovadan to'liq foydalanish uchun @lagistika001 rasmiy kanaliga obuna bo'ling va tekshiring.</p>
+      </div>
+      <div style="display:flex; gap:var(--space-sm); flex-wrap:wrap;">
+        <button type="button" class="btn btn-secondary btn-sm" onclick="copyText('@lagistika001')">
+          <i class="ti ti-copy"></i> <span id="btn-copy-channel">@lagistika001 nusxalash</span>
+        </button>
+        <button type="button" class="btn btn-primary btn-sm" onclick="verifySubscriptionNow()">
+          <i class="ti ti-check"></i> <span id="btn-verify-sub">Obuna bo'ldim (Tekshirish)</span>
+        </button>
+      </div>
+    </div>
+
+    <!-- PRIMARY NAVIGATION (NO "Bizning Lokatsiya" menu!) -->
+    <nav class="main-nav" aria-label="Asosiy menyu">
+      <button type="button" class="nav-tab is-active" id="nav-board" onclick="switchView('board')">
+        <i class="ti ti-package"></i>
+        <span id="nav-txt-board">24 soatlik E'lonlar</span>
+        <span class="nav-badge" id="badge-board-count">14</span>
+      </button>
+      <button type="button" class="nav-tab" id="nav-post" onclick="switchView('post')">
+        <i class="ti ti-circle-plus"></i>
+        <span id="nav-txt-post">E'lon joylash</span>
+      </button>
+      <button type="button" class="nav-tab" id="nav-services" onclick="switchView('services')">
+        <i class="ti ti-star"></i>
+        <span id="nav-txt-services">VIP, Reklama & Kabinet</span>
+      </button>
+      <button type="button" class="nav-tab" id="nav-admin" onclick="switchView('admin')">
+        <i class="ti ti-layout-dashboard"></i>
+        <span id="nav-txt-admin">Dispetcher & Admin</span>
+        <span class="nav-badge" id="badge-admin-pending">3</span>
+      </button>
+      <button type="button" class="nav-tab" id="nav-settings" onclick="switchView('settings')">
+        <i class="ti ti-settings"></i>
+        <span id="nav-txt-settings">Sozlamalar</span>
+      </button>
+    </nav>
+
+    <!-- ============================================================ -->
+    <!-- VIEW 1: 24 SOATLIK YUKLAR VA FURALAR BOARD                   -->
+    <!-- ============================================================ -->
+    <section class="view-panel is-active" id="view-board">
+      <!-- KPI Strip -->
+      <div class="kpi-grid">
+        <div class="kpi-tile is-primary">
+          <span class="label" id="kpi-lbl-loads">24 soatlik yuklar</span>
+          <div class="key-value" id="kpi-val-loads">0</div>
+          <p class="helper" id="kpi-sub-loads">Faol ichki va TIR yuklar</p>
+        </div>
+        <div class="kpi-tile">
+          <span class="label" id="kpi-lbl-trucks">24 soatlik furalar</span>
+          <div class="key-value" id="kpi-val-trucks">0</div>
+          <p class="helper" id="kpi-sub-trucks">Bo'sh fura va qaytish reyslari</p>
+        </div>
+        <div class="kpi-tile">
+          <span class="label" id="kpi-lbl-urgent">Shoshilinch buyurtmalar</span>
+          <div class="key-value" id="kpi-val-urgent">0</div>
+          <p class="helper" id="kpi-sub-urgent">Ustuvor dispetcherlik navbati</p>
+        </div>
+        <div class="kpi-tile">
+          <span class="label" id="kpi-lbl-logist">24/7 Logist Admin</span>
+          <div class="key-value" style="font-size:1.35rem;" id="kpi-val-logist">+998 77 613 12 03</div>
+          <p class="helper">@Dispechir_admin · ID: 9199359305</p>
+        </div>
+      </div>
+
+      <div class="section-head">
         <div>
-          <label for="price" id="lbl_price">Narx / Taklif</label>
-          <input type="text" id="price" placeholder="Kelishiladi / 2 500 000" oninput="updatePreview()" />
+          <h2 class="section-title" id="board-title">Oxirgi 24 soat <strong>E'lonlari</strong></h2>
+          <p class="helper" id="board-subtitle">Yuk egasi yoki haydovchi bilan bog'lanish uchun har bir e'londagi Logist Admin tugmasidan foydalaning.</p>
         </div>
-      </div>
-      <div class="chips" style="margin-top:-4px; margin-bottom:10px;">
-        <span class="chip" onclick="setVal('truckType', 'Tent (90-120 kub)')">Tent</span>
-        <span class="chip" onclick="setVal('truckType', 'Ref (Muzlatkich)')">Ref</span>
-        <span class="chip" onclick="setVal('truckType', 'Izoterm')">Izoterm</span>
-        <span class="chip" onclick="setVal('price', 'Kelishiladi')">Kelishiladi</span>
-        <span class="chip" onclick="setVal('price', 'Naqd / Kelishiladi')">Naqd</span>
-        <span class="chip" onclick="setVal('price', 'Perechisleniya')">Perechisleniya</span>
-      </div>
-
-      <div class="field">
-        <label for="phone">Telefon raqam *</label>
-        <input type="tel" id="phone" placeholder="+998 90 123 45 67" oninput="updatePreview()" />
-      </div>
-
-      <div class="field">
-        <label for="note" id="lbl_note">Qo‘shimcha izoh / Manzil</label>
-        <textarea id="note" placeholder="Yuklash vaqti, manzil, hujjatlar..." oninput="updatePreview()"></textarea>
-        <div class="chips">
-          <span class="chip" onclick="addVal('note', 'Bugun yuklashga tayyor')">Bugun tayyor</span>
-          <span class="chip" onclick="addVal('note', 'Hujjatlar tayyor')">Hujjatlar tayyor</span>
-          <span class="chip" onclick="addVal('note', 'Kelishuv asosida')">Kelishuv asosida</span>
+        <div style="display:flex; gap:var(--space-sm); align-items:center; flex-wrap:wrap;">
+          <span class="label" id="refresh-status-label" style="margin:0;">Yangilanish: 30s</span>
+          <button type="button" class="btn btn-secondary btn-sm" onclick="manualRefreshBoard()">
+            <i class="ti ti-refresh"></i> <span id="btn-refresh-now">Yangilash</span>
+          </button>
+          <button type="button" class="btn btn-ghost btn-sm" onclick="toggleCompactMode()">
+            <i class="ti ti-layout-list"></i> <span id="btn-toggle-density">Ixcham ko'rinish</span>
+          </button>
         </div>
       </div>
 
-      <div class="field">
-        <label class="check-item">
-          <input type="checkbox" id="urgent" onchange="updatePreview()" />
-          <span>🔥 Shoshilinch e’lon (ustuvor belgi bilan)</span>
-        </label>
-        <label class="check-item">
-          <input type="checkbox" id="saveLocal" checked />
-          <span>📱 Telefon raqam va oxirgi e’lonni xotirada saqlash</span>
-        </label>
+      <!-- Board Sub-Tabs: Yuklar vs Furalar vs Hammasi -->
+      <div class="sub-tabs" role="tablist">
+        <button type="button" class="sub-tab-btn is-active" id="board-tab-all" onclick="setBoardFeed('all')">
+          <i class="ti ti-list"></i> <span id="txt-tab-all">Barchasi</span>
+        </button>
+        <button type="button" class="sub-tab-btn" id="board-tab-loads" onclick="setBoardFeed('loads')">
+          <i class="ti ti-package"></i> <span id="txt-tab-loads">Oxirgi 24 soat yuklari</span>
+        </button>
+        <button type="button" class="sub-tab-btn" id="board-tab-trucks" onclick="setBoardFeed('trucks')">
+          <i class="ti ti-truck"></i> <span id="txt-tab-trucks">Oxirgi 24 soat furalari</span>
+        </button>
+        <button type="button" class="sub-tab-btn" id="board-tab-intl" onclick="setBoardFeed('intl')">
+          <i class="ti ti-world"></i> <span id="txt-tab-intl">Xalqaro (TIR)</span>
+        </button>
       </div>
 
-      <div class="field" style="margin-top:12px;">
-        <button type="submit" class="submit-btn">Botga yuborish</button>
-        <div class="error-banner" id="errBox"></div>
+      <!-- Advanced Search & Filter Bar -->
+      <div class="filter-bar">
+        <div class="field">
+          <label for="filter-query" class="field-label" id="lbl-filter-query">Yo'nalish, shahar yoki yuk bo'yicha qidiruv</label>
+          <input type="text" id="filter-query" class="input" placeholder="Toshkent, Samarqand, Moskva..." oninput="applyBoardFilters()">
+        </div>
+        <div class="field">
+          <label for="filter-truck" class="field-label" id="lbl-filter-truck">Fura turi</label>
+          <select id="filter-truck" class="select" onchange="applyBoardFilters()">
+            <option value="all" id="opt-truck-all">Barcha turlar</option>
+            <option value="Tent">Tent (90-120 kub)</option>
+            <option value="Ref">Ref (Muzlatkich)</option>
+            <option value="Izoterm">Izoterm</option>
+            <option value="Bortovoy">Bortovoy / Flatbed</option>
+            <option value="Konteynerovoz">Konteynerovoz</option>
+          </select>
+        </div>
+        <div class="field">
+          <label for="filter-weight" class="field-label" id="lbl-filter-weight">Vazn / Hajm</label>
+          <select id="filter-weight" class="select" onchange="applyBoardFilters()">
+            <option value="all" id="opt-weight-all">Istalgan vazn</option>
+            <option value="light">1 – 10 tonna</option>
+            <option value="medium">11 – 20 tonna</option>
+            <option value="heavy">20+ tonna / 90+ kub</option>
+          </select>
+        </div>
+        <div class="field">
+          <label for="filter-price" class="field-label" id="lbl-filter-price">Narx diapazoni</label>
+          <select id="filter-price" class="select" onchange="applyBoardFilters()">
+            <option value="all" id="opt-price-all">Barcha narxlar</option>
+            <option value="low">5 mln so'mgacha</option>
+            <option value="mid">5 – 15 mln so'm</option>
+            <option value="high">15+ mln / TIR $</option>
+            <option value="neg">Kelishiladi</option>
+          </select>
+        </div>
+        <div class="field">
+          <label for="filter-sort" class="field-label" id="lbl-filter-sort">Saralash</label>
+          <select id="filter-sort" class="select" onchange="applyBoardFilters()">
+            <option value="newest" id="opt-sort-newest">Eng yangi</option>
+            <option value="urgent" id="opt-sort-urgent">Avval shoshilinch</option>
+            <option value="price_desc" id="opt-sort-price">Narx (yuqoridan)</option>
+          </select>
+        </div>
+        <button type="button" class="btn btn-secondary" onclick="resetBoardFilters()">
+          <i class="ti ti-x"></i> <span id="btn-reset-filters">Tozalash</span>
+        </button>
       </div>
-    </form>
 
-    <!-- Kanal va Aloqa -->
-    <div class="bottom-grid">
-      <a class="link-btn" href="https://t.me/lagistika001" target="_blank">📢 Kanal (@lagistika001)</a>
-      <a class="link-btn" href="tel:+998776131203">📞 Aloqa (+998 77 613 12 03)</a>
+      <!-- Cards Container -->
+      <div class="listings-grid card-container" id="board-listings-container"></div>
+    </section>
+
+    <!-- ============================================================ -->
+    <!-- VIEW 2: E'LON JOYLASH (YUK / FURA / QAYTISH / TIR)           -->
+    <!-- ============================================================ -->
+    <section class="view-panel" id="view-post">
+      <div class="section-head">
+        <div>
+          <h2 class="section-title" id="post-title">Yangi <strong>E'lon Joylash</strong></h2>
+          <p class="helper" id="post-subtitle">Ma'lumotlar avtomatik ravishda @lagistika001 kanal formatiga, 24 soatlik ro'yxatga va avto-repost navbatiga yuboriladi.</p>
+        </div>
+      </div>
+
+      <!-- Mode Switcher -->
+      <div class="sub-tabs">
+        <button type="button" class="sub-tab-btn is-active" id="post-mode-cargo" onclick="setPostMode('cargo')">
+          <i class="ti ti-package"></i> <span id="txt-mode-cargo">Men Yuk Beruvchiman</span>
+        </button>
+        <button type="button" class="sub-tab-btn" id="post-mode-driver" onclick="setPostMode('driver')">
+          <i class="ti ti-truck"></i> <span id="txt-mode-driver">Men Furachiman (Ro'yxat)</span>
+        </button>
+        <button type="button" class="sub-tab-btn" id="post-mode-return" onclick="setPostMode('return')">
+          <i class="ti ti-arrow-back-up"></i> <span id="txt-mode-return">Bo'sh fura (Qaytish reysi)</span>
+        </button>
+        <button type="button" class="sub-tab-btn" id="post-mode-intl" onclick="setPostMode('intl')">
+          <i class="ti ti-world"></i> <span id="txt-mode-intl">Xalqaro Yuk (TIR)</span>
+        </button>
+      </div>
+
+      <div class="split-grid-8-4">
+        <form class="layer" id="post-form" onsubmit="submitListingForm(event)">
+          <div class="form-grid">
+            <div class="field form-span-2">
+              <label for="post-route" class="field-label" id="lbl-post-route">Marshrut (Qayerdan — Qayerga) *</label>
+              <input type="text" id="post-route" class="input" placeholder="Masalan: Toshkent — Samarqand" oninput="updatePostPreview()">
+              <span class="field-error" id="err-post-route"></span>
+            </div>
+
+            <div class="field" id="wrap-cargo-type">
+              <label for="post-cargo-type" class="field-label" id="lbl-post-cargo-type">Yuk turi</label>
+              <select id="post-cargo-type" class="select" onchange="updatePostPreview()">
+                <option value="Meva-sabzavot">Meva-sabzavot</option>
+                <option value="Qurilish mollari">Qurilish mollari</option>
+                <option value="Oziq-ovqat / Tovar">Oziq-ovqat / Tovar</option>
+                <option value="Texnika / Uskuna">Texnika / Uskuna</option>
+                <option value="Xalqaro (TIR)">Xalqaro (TIR)</option>
+              </select>
+            </div>
+
+            <div class="field">
+              <label for="post-truck-type" class="field-label" id="lbl-post-truck-type">Fura / Kuzov turi</label>
+              <select id="post-truck-type" class="select" onchange="updatePostPreview()">
+                <option value="Tent (90-120 kub)">Tent (90-120 kub)</option>
+                <option value="Ref (Muzlatkich)">Ref (Muzlatkich)</option>
+                <option value="Izoterm">Izoterm</option>
+                <option value="Bortovoy / Flatbed">Bortovoy / Flatbed</option>
+                <option value="Konteynerovoz">Konteynerovoz</option>
+              </select>
+            </div>
+
+            <div class="field" id="wrap-weight">
+              <label for="post-weight" class="field-label" id="lbl-post-weight">Vazn / Hajm (tonna, kub)</label>
+              <input type="text" id="post-weight" class="input" placeholder="Masalan: 20 tonna, 86 kub" oninput="updatePostPreview()">
+            </div>
+
+            <div class="field" id="wrap-plate" style="display:none;">
+              <label for="post-plate" class="field-label" id="lbl-post-plate">Fura davlat raqami *</label>
+              <input type="text" id="post-plate" class="input" placeholder="Masalan: 01 A 777 AA" oninput="updatePostPreview()">
+              <span class="field-error" id="err-post-plate"></span>
+            </div>
+
+            <div class="field">
+              <label for="post-price" class="field-label" id="lbl-post-price">Narx (so'm / $ / Kelishiladi)</label>
+              <input type="text" id="post-price" class="input" placeholder="Masalan: 6,500,000 so'm" oninput="updatePostPreview()">
+            </div>
+
+            <div class="field">
+              <label for="post-phone" class="field-label" id="lbl-post-phone">Aloqa telefon raqami *</label>
+              <input type="text" id="post-phone" class="input" value="+998 90 123 45 67" oninput="updatePostPreview()">
+              <span class="field-error" id="err-post-phone"></span>
+            </div>
+
+            <div class="field form-span-2" id="wrap-docs" style="display:none;">
+              <span class="field-label" id="lbl-post-docs">Haydovchi hujjatlari tekshiruvi (Pasport & Prava)</span>
+              <div style="display:flex; gap:var(--space-md); flex-wrap:wrap; padding-top:var(--space-xs);">
+                <label style="display:inline-flex; align-items:center; gap:var(--space-xs); cursor:pointer;">
+                  <input type="checkbox" id="post-doc-passport" checked onchange="updatePostPreview()"> Pasport biriktirilgan
+                </label>
+                <label style="display:inline-flex; align-items:center; gap:var(--space-xs); cursor:pointer;">
+                  <input type="checkbox" id="post-doc-license" checked onchange="updatePostPreview()"> Haydovchilik guvohnomasi (Prava)
+                </label>
+              </div>
+            </div>
+
+            <div class="field form-span-2">
+              <label for="post-note" class="field-label" id="lbl-post-note">Qo'shimcha izoh / Yuklash sanasi</label>
+              <textarea id="post-note" class="textarea" placeholder="Masalan: Bugun kechqurun ortishga tayyor, to'lov naqd..." oninput="updatePostPreview()"></textarea>
+            </div>
+
+            <div class="field form-span-2">
+              <label style="display:inline-flex; align-items:center; gap:var(--space-sm); cursor:pointer; min-height:44px;">
+                <input type="checkbox" id="post-urgent" onchange="updatePostPreview()">
+                <span id="lbl-post-urgent">SHOSHILINCH e'lon sifatida belgilash</span>
+              </label>
+            </div>
+          </div>
+
+          <div id="post-form-status" class="helper" style="margin:var(--space-sm) 0;"></div>
+
+          <div style="display:flex; gap:var(--space-sm); flex-wrap:wrap; margin-top:var(--space-md);">
+            <button type="submit" class="btn btn-primary" id="btn-submit-post">
+              <i class="ti ti-send"></i> <span id="txt-submit-post">Kanalga va Ro'yxatga Yuborish</span>
+            </button>
+            <button type="button" class="btn btn-ghost" onclick="resetPostForm()">
+              <span id="txt-clear-post">Tozalash</span>
+            </button>
+          </div>
+        </form>
+
+        <!-- Live Channel Preview -->
+        <aside class="layer">
+          <span class="label" id="lbl-tg-preview">Kanal e'loni ko'rinishi (@lagistika001)</span>
+          <h3 class="sub-heading" style="margin-top:var(--space-xs);" id="preview-card-title">Jonli Telegram Post</h3>
+          <div class="tg-preview" id="tg-live-preview"></div>
+          <div style="margin-top:var(--space-md); padding-top:var(--space-sm); border-top:var(--rule);">
+            <span class="label">Avto-repost navbati</span>
+            <p class="helper" id="preview-repost-note">Har 12 soatda avtomatik yangilanadi (jami 4 marta).</p>
+          </div>
+        </aside>
+      </div>
+    </section>
+
+    <!-- ============================================================ -->
+    <!-- VIEW 3: VIP, REKLAMA, TO'LOV VA SHAXSIY KABINET              -->
+    <!-- ============================================================ -->
+    <section class="view-panel" id="view-services">
+      <div class="section-head">
+        <div>
+          <h2 class="section-title" id="services-title">Xizmatlar, <strong>VIP & Shaxsiy Kabinet</strong></h2>
+          <p class="helper" id="services-subtitle">Logistlar uchun VIP tariflar, kanalda reklama joylashtirish, to'lov rekvizitlari va referal tizimi.</p>
+        </div>
+      </div>
+
+      <div class="split-grid-6-6">
+        <!-- Personal Profile & Referral -->
+        <div class="layer">
+          <span class="label" id="lbl-profile-sec">Shaxsiy Kabinet & Referal</span>
+          <h3 class="sub-heading" style="margin-top:var(--space-xs);" id="profile-user-name">Otamurod Mamarajabov</h3>
+          <div class="listing-meta-grid" style="margin-bottom:var(--space-md);">
+<div class="meta-item">
+              <span class="label">Telegram ID</span>
+              <span class="meta-val is-mono" id="profile-uid">8724843785</span>
+            </div>
+            <div class="meta-item">
+              <span class="label" id="lbl-prof-phone">Telefon</span>
+              <span class="meta-val is-mono" id="profile-phone">+998 90 123 45 67</span>
+            </div>
+            <div class="meta-item">
+              <span class="label" id="lbl-prof-status">Maqom</span>
+              <span class="meta-val" id="profile-vip-badge">Oddiy foydalanuvchi</span>
+            </div>
+            <div class="meta-item">
+              <span class="label" id="lbl-prof-balance">Balans</span>
+              <span class="meta-val is-mono" id="profile-balance">45,000 so'm</span>
+            </div>
+          </div>
+
+          <div class="layer" style="margin-bottom:var(--space-md);">
+            <span class="label" id="lbl-ref-title">Referal havola (+15,000 so'm har bir do'st uchun)</span>
+            <div style="display:flex; gap:var(--space-sm); align-items:center; margin-top:var(--space-xs); flex-wrap:wrap;">
+              <code class="meta-val is-mono" id="ref-link-text">t.me/YukMarkaziBot?start=ref_8724843785</code>
+              <button type="button" class="btn btn-secondary btn-sm" onclick="copyReferralLink()">
+                <i class="ti ti-copy"></i> <span id="btn-copy-ref">Nusxalash</span>
+              </button>
+              <button type="button" class="btn btn-primary btn-sm" onclick="simulateReferralBonus()">
+                <i class="ti ti-user-plus"></i> <span id="btn-sim-ref">+15,000 sinov referal</span>
+              </button>
+            </div>
+          </div>
+
+          <!-- Payment Card Info -->
+          <div class="notice-strip" style="margin-bottom:0;">
+            <div>
+              <span class="label" id="lbl-pay-card">To'lov kartasi (Uzcard / Humo)</span>
+              <div class="meta-val is-mono" style="font-size:1.125rem;">6262 9102 3678 2595</div>
+              <p class="helper">Karta egasi: <strong>Mamarajabov Otamurod</strong> · Aloqa: +998 77 613 12 03</p>
+            </div>
+            <button type="button" class="btn btn-secondary btn-sm" onclick="copyText('6262910236782595')">
+              <i class="ti ti-copy"></i> Karta
+            </button>
+          </div>
+        </div>
+
+        <!-- VIP Plans & Advertising -->
+        <div style="display:flex; flex-direction:column; gap:var(--space-md);">
+          <div class="layer">
+            <span class="label" id="lbl-vip-sec">VIP Tariflar (Logistlar uchun)</span>
+            <h3 class="sub-heading" style="margin-top:var(--space-xs);" id="vip-heading">Navbatsiz va cheklovsiz e'lonlar</h3>
+            <p class="helper" style="margin-bottom:var(--space-md);">Kanal (@lagistika001) va barcha ulangan logistika guruhlarida ustuvor ko'rinish.</p>
+            <div style="display:grid; grid-template-columns:repeat(2, minmax(0, 1fr)); gap:var(--space-sm);">
+              <div class="layer">
+                <span class="label">Kunlik VIP (1 kun)</span>
+                <div class="key-value" style="font-size:1.5rem;">20,000</div>
+                <p class="helper" style="margin-bottom:var(--space-sm);">so'm · 24 soat faol</p>
+                <button type="button" class="btn btn-secondary btn-sm" onclick="requestVipPlan('Kunlik VIP', 1, 20000)">
+                  <i class="ti ti-receipt"></i> Chek yuborish
+                </button>
+              </div>
+              <div class="layer" style="border-bottom:var(--indicator);">
+                <span class="label">Oylik VIP (30 kun)</span>
+                <div class="key-value" style="font-size:1.5rem;">150,000</div>
+                <p class="helper" style="margin-bottom:var(--space-sm);">so'm · Eng tejamkor</p>
+                <button type="button" class="btn btn-primary btn-sm" onclick="requestVipPlan('Oylik VIP', 30, 150000)">
+                  <i class="ti ti-crown"></i> Chek yuborish
+                </button>
+              </div>
+            </div>
+          </div>
+
+          <div class="layer">
+            <span class="label" id="lbl-ad-sec">Reklama Berish (200,000 so'm / 30 kun)</span>
+            <h3 class="sub-heading" style="margin-top:var(--space-xs);" id="ad-heading">Kanal va guruhlarda tijorat reklamasi</h3>
+            <div class="field" style="margin-bottom:var(--space-sm);">
+              <label for="ad-post-text" class="field-label" id="lbl-ad-text">Reklama matni</label>
+              <textarea id="ad-post-text" class="textarea" placeholder="Kompaniya nomi, xizmat turi va aloqa raqamingizni yozing..."></textarea>
+            </div>
+            <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:var(--space-sm);">
+              <span class="helper">Tekshiruv: Logist Admin (9199359305)</span>
+              <button type="button" class="btn btn-primary btn-sm" onclick="submitAdRequest()">
+                <i class="ti ti-speakerphone"></i> <span id="btn-submit-ad">Reklama va Chek yuborish</span>
+              </button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============================================================ -->
+    <!-- VIEW 4: DISPETCHER VA ADMIN BOSHQARUV PANELI                 -->
+    <!-- ============================================================ -->
+    <section class="view-panel" id="view-admin">
+      <div class="section-head">
+        <div>
+          <h2 class="section-title" id="admin-title">Dispetcher & <strong>Admin Boshqaruv Paneli</strong></h2>
+          <p class="helper" id="admin-subtitle">Logist Admin (ID: 9199359305) va Asosiy Admin (ID: 8724843785) uchun kengaytirilgan operatsion boshqaruv.</p>
+        </div>
+        <div class="seg-group">
+          <button type="button" class="seg-btn is-active" id="adm-tab-logist" onclick="setAdminSection('logist')">
+            Logist Paneli (9199359305)
+          </button>
+          <button type="button" class="seg-btn" id="adm-tab-owner" onclick="setAdminSection('owner')">
+            Asosiy Admin (8724843785)
+          </button>
+        </div>
+      </div>
+
+      <!-- LOGIST ADMIN WORKSPACE (9199359305) -->
+      <div id="admin-logist-panel">
+        <div class="split-grid-8-4" style="margin-bottom:var(--space-lg);">
+          <div class="layer">
+            <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:var(--space-sm); flex-wrap:wrap; gap:var(--space-sm);">
+              <div>
+                <span class="label">Logist Admin: @Dispechir_admin · ID 9199359305</span>
+                <h3 class="sub-heading" style="margin:0;" id="logist-table-title">E'lonlar statusi va moderatsiya</h3>
+              </div>
+              <select id="admin-status-filter" class="select" style="width:auto;" onchange="renderLogistTable()">
+                <option value="all">Barcha statuslar</option>
+                <option value="faol">Faol</option>
+                <option value="jarayonda">Jarayonda</option>
+                <option value="yakunlandi">Yakunlandi</option>
+                <option value="arxiv">Arxiv</option>
+              </select>
+            </div>
+
+            <div class="table-wrap">
+              <table class="data-table">
+                <thead>
+                  <tr>
+                    <th>ID</th>
+                    <th>Tur</th>
+                    <th>Yo'nalish / Fura</th>
+                    <th>Narx</th>
+                    <th>Status</th>
+                    <th>Amallar</th>
+                  </tr>
+                </thead>
+                <tbody id="logist-listings-tbody"></tbody>
+              </table>
+            </div>
+          </div>
+
+          <!-- Cargo <-> Truck Matcher & Quick Reply -->
+          <div style="display:flex; flex-direction:column; gap:var(--space-md);">
+            <div class="layer">
+              <span class="label">Mijozlarni bog'lash vositasi</span>
+              <h3 class="sub-heading" style="margin-top:var(--space-xs);">Yuk va Furani biriktirish</h3>
+              <div class="field" style="margin-bottom:var(--space-sm);">
+                <label for="match-cargo-select" class="field-label">Faol yukni tanlang</label>
+                <select id="match-cargo-select" class="select"></select>
+              </div>
+              <div class="field" style="margin-bottom:var(--space-md);">
+                <label for="match-truck-select" class="field-label">Mos bo'sh furani tanlang</label>
+                <select id="match-truck-select" class="select"></select>
+              </div>
+              <button type="button" class="btn btn-primary btn-sm" onclick="connectCargoAndTruck()">
+                <i class="ti ti-link"></i> Mijozlarni Bog'lash (Jarayonga o'tkazish)
+              </button>
+              <div id="match-history-list" style="margin-top:var(--space-md); border-top:var(--rule); padding-top:var(--space-sm);"></div>
+            </div>
+
+            <div class="layer">
+              <span class="label">Reklama & Murojaat navbati</span>
+              <h3 class="sub-heading" style="margin-top:var(--space-xs);">Kutilayotgan so'rovlar</h3>
+              <div id="logist-requests-list"></div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- OWNER ADMIN WORKSPACE (8724843785) -->
+      <div id="admin-owner-panel" style="display:none;">
+        <div class="kpi-grid">
+          <div class="kpi-tile is-primary">
+            <span class="label">Jami foydalanuvchilar</span>
+            <div class="key-value" id="owner-kpi-users">14,820</div>
+            <p class="helper" id="owner-kpi-blocked">Bloklaganlar: 312</p>
+          </div>
+          <div class="kpi-tile">
+            <span class="label">Ulangan guruhlar</span>
+            <div class="key-value" id="owner-kpi-groups">48</div>
+            <p class="helper">Avto-tarqatish faol</p>
+          </div>
+          <div class="kpi-tile">
+            <span class="label">VIP foydalanuvchilar</span>
+            <div class="key-value" id="owner-kpi-vips">126</div>
+            <p class="helper">Faol obunachilar</p>
+          </div>
+          <div class="kpi-tile">
+            <span class="label">Repost navbati</span>
+            <div class="key-value" id="owner-kpi-repost">0</div>
+            <p class="helper">12 soat interval · 4x sikl</p>
+          </div>
+        </div>
+
+        <div class="split-grid-8-4" style="margin-bottom:var(--space-lg);">
+          <!-- Analytics Chart -->
+          <div class="layer">
+            <span class="label">Oxirgi 24 soat logistika dinamikasi</span>
+            <h3 class="sub-heading" style="margin-top:var(--space-xs);">Soatlik yuk va fura e'lonlari</h3>
+            <div class="chart-box">
+              <canvas id="admin-activity-chart"></canvas>
+            </div>
+          </div>
+
+          <!-- VIP & Balance Control + Broadcast -->
+          <div style="display:flex; flex-direction:column; gap:var(--space-md);">
+            <div class="layer">
+              <span class="label">VIP va Balans boshqaruvi</span>
+              <h3 class="sub-heading" style="margin-top:var(--space-xs);">Foydalanuvchiga qo'shish</h3>
+              <div class="field" style="margin-bottom:var(--space-sm);">
+                <label for="owner-target-uid" class="field-label">Telegram ID</label>
+                <input type="text" id="owner-target-uid" class="input" value="9199359305">
+              </div>
+              <div class="form-grid" style="margin-bottom:var(--space-sm);">
+                <div class="field">
+                  <label for="owner-vip-days" class="field-label">VIP kunlari</label>
+                  <input type="number" id="owner-vip-days" class="input" value="30" min="1">
+                </div>
+                <div class="field">
+                  <label for="owner-bal-amount" class="field-label">Balans (so'm)</label>
+                  <input type="number" id="owner-bal-amount" class="input" value="50000" step="5000">
+                </div>
+              </div>
+              <div style="display:flex; gap:var(--space-sm); flex-wrap:wrap;">
+                <button type="button" class="btn btn-primary btn-sm" onclick="ownerGrantVip()">
+                  <i class="ti ti-crown"></i> VIP berish
+                </button>
+                <button type="button" class="btn btn-secondary btn-sm" onclick="ownerAddBalance()">
+                  <i class="ti ti-wallet"></i> Balans qo'shish
+                </button>
+              </div>
+            </div>
+
+            <div class="layer">
+              <span class="label">Ommaviy xabar (Broadcast)</span>
+              <h3 class="sub-heading" style="margin-top:var(--space-xs);">Barcha faol foydalanuvchilarga</h3>
+              <div class="field" style="margin-bottom:var(--space-sm);">
+                <label for="owner-broadcast-text" class="field-label">Xabar matni</label>
+                <textarea id="owner-broadcast-text" class="textarea" placeholder="Yangi yuklar va aksiyalar haqida xabar yozing..."></textarea>
+              </div>
+              <button type="button" class="btn btn-primary btn-sm" onclick="ownerSendBroadcast()">
+                <i class="ti ti-broadcast"></i> Barchaga Yuborish
+              </button>
+              <p class="helper" id="owner-broadcast-result" style="margin-top:var(--space-xs);"></p>
+            </div>
+          </div>
+        </div>
+
+        <!-- Auto-Repost Queue & VIP Receipts -->
+        <div class="split-grid-6-6">
+          <div class="layer">
+            <span class="label">repost_queue jadvali nazorati</span>
+            <h3 class="sub-heading" style="margin-top:var(--space-xs);">Avto-repost navbati</h3>
+            <div class="table-wrap">
+              <table class="data-table">
+                <thead>
+                  <tr>
+                    <th>E'lon</th>
+                    <th>Qolgan repost</th>
+                    <th>Keyingi vaqt</th>
+                    <th>Amal</th>
+                  </tr>
+                </thead>
+                <tbody id="owner-repost-tbody"></tbody>
+              </table>
+            </div>
+          </div>
+
+          <div class="layer">
+            <span class="label">VIP to'lov cheklari</span>
+            <h3 class="sub-heading" style="margin-top:var(--space-xs);">Tasdiqlash navbati</h3>
+            <div id="owner-vip-receipts"></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============================================================ -->
+    <!-- VIEW 5: KENG SOZLAMALAR (SETTINGS)                           -->
+    <!-- ============================================================ -->
+    <section class="view-panel" id="view-settings">
+      <div class="section-head">
+        <div>
+          <h2 class="section-title" id="settings-title">Kengaytirilgan <strong>Sozlamalar</strong></h2>
+          <p class="helper" id="settings-subtitle">Foydalanuvchi, dispetcher interfeysi va bot tizimi parametrlarini boshqarish.</p>
+        </div>
+        <div style="display:flex; gap:var(--space-sm); flex-wrap:wrap;">
+          <button type="button" class="btn btn-secondary btn-sm" onclick="exportAllDataCsv()">
+            <i class="ti ti-download"></i> CSV Eksport
+          </button>
+          <button type="button" class="btn btn-ghost btn-sm" id="btn-reset-app" onclick="resetAppData(this)">
+            <i class="ti ti-rotate"></i> Standart holatga qaytarish
+          </button>
+        </div>
+      </div>
+
+      <div class="split-grid-6-6">
+        <!-- User & Dispatcher Settings -->
+        <div class="layer">
+          <span class="label" id="lbl-set-user">Foydalanuvchi & Dispetcher Sozlamalari</span>
+          <h3 class="sub-heading" style="margin-top:var(--space-xs);" id="set-user-heading">Interfeys, birliklar va bildirishnomalar</h3>
+
+          <div class="form-grid" style="margin-bottom:var(--space-md);">
+            <div class="field">
+              <label for="set-lang-select" class="field-label" id="lbl-set-lang">Ilova tili</label>
+              <select id="set-lang-select" class="select" onchange="setLanguage(this.value)">
+                <option value="uz">O'zbekcha (UZ)</option>
+                <option value="ru">Русский (RU)</option>
+                <option value="en">English (EN)</option>
+              </select>
+            </div>
+            <div class="field">
+              <label for="set-currency" class="field-label" id="lbl-set-currency">Asosiy valyuta</label>
+              <select id="set-currency" class="select" onchange="updateSetting('currency', this.value)">
+                <option value="UZS">O'zbek so'mi (UZS)</option>
+                <option value="USD">AQSh dollari (USD $)</option>
+                <option value="RUB">Rossiya rubli (RUB)</option>
+              </select>
+            </div>
+            <div class="field">
+              <label for="set-unit" class="field-label" id="lbl-set-unit">Vazn / Hajm o'lchovi</label>
+              <select id="set-unit" class="select" onchange="updateSetting('weightUnit', this.value)">
+                <option value="tonna">Tonna (t) / kub m³</option>
+                <option value="kg">Kilogramm (kg)</option>
+              </select>
+            </div>
+            <div class="field">
+              <label for="set-density" class="field-label" id="lbl-set-density">Ko'rinish tartibi</label>
+              <select id="set-density" class="select" onchange="updateSetting('density', this.value)">
+                <option value="detailed">Batafsil kartalar</option>
+                <option value="compact">Ixcham ro'yxat</option>
+              </select>
+            </div>
+            <div class="field form-span-2">
+              <label for="set-refresh" class="field-label" id="lbl-set-refresh">Avtomatik yangilanish vaqti</label>
+              <select id="set-refresh" class="select" onchange="updateSetting('refreshIntervalSec', Number(this.value))">
+                <option value="15">Har 15 soniyada</option>
+                <option value="30">Har 30 soniyada</option>
+                <option value="60">Har 60 soniyada</option>
+                <option value="0">Qo'lda yangilash</option>
+              </select>
+            </div>
+          </div>
+
+          <span class="label" style="margin-bottom:var(--space-xs);">Bildirishnomalar</span>
+          <div class="toggle-row">
+            <div>
+              <strong>Yangi 24 soatlik yuklar</strong>
+              <p class="helper">Yo'nalishga mos yangi yuk tushganda xabar berish</p>
+            </div>
+            <button type="button" class="switch-btn is-on" id="sw-notif-loads" aria-label="Yangi yuklar bildirishnomasi" onclick="toggleBooleanSetting('notifLoads')"></button>
+          </div>
+          <div class="toggle-row">
+            <div>
+              <strong>Shoshilinch buyurtmalar signali</strong>
+              <p class="helper">Shoshilinch flagli e'lonlarni tepaga chiqarish</p>
+            </div>
+            <button type="button" class="switch-btn is-on" id="sw-notif-urgent" aria-label="Shoshilinch bildirishnoma" onclick="toggleBooleanSetting('notifUrgent')"></button>
+          </div>
+          <div class="toggle-row">
+            <div>
+              <strong>Avto-repost eslatmalari</strong>
+              <p class="helper">E'lon qayta chop etilganda bildirishnoma olish</p>
+            </div>
+            <button type="button" class="switch-btn is-on" id="sw-notif-repost" aria-label="Repost eslatmasi" onclick="toggleBooleanSetting('notifRepost')"></button>
+          </div>
+        </div>
+
+        <!-- Admin System Settings -->
+        <div class="layer">
+          <span class="label" id="lbl-set-admin">Admin Tizim Sozlamalari (Bot & Kanal)</span>
+          <h3 class="sub-heading" style="margin-top:var(--space-xs);" id="set-admin-heading">Majburiy obuna, Avto-repost va Aloqa</h3>
+
+          <div class="toggle-row" style="margin-bottom:var(--space-md);">
+            <div>
+              <strong>Majburiy kanal obunasi (forced_sub)</strong>
+              <p class="helper">Foydalanuvchi @lagistika001 kanaliga a'zo bo'lmasa bot menyusini bloklash</p>
+            </div>
+            <button type="button" class="switch-btn is-on" id="sw-forced-sub" aria-label="Majburiy obuna" onclick="toggleBooleanSetting('forcedSub')"></button>
+          </div>
+
+          <div class="form-grid">
+            <div class="field">
+              <label for="set-repost-hours" class="field-label">Avto-repost intervali (soat)</label>
+              <select id="set-repost-hours" class="select" onchange="updateSetting('repostHours', Number(this.value))">
+                <option value="4">4 soat</option>
+                <option value="6">6 soat</option>
+                <option value="12">12 soat (Standart)</option>
+                <option value="24">24 soat</option>
+              </select>
+            </div>
+            <div class="field">
+              <label for="set-repost-max" class="field-label">Qayta chop etishlar soni</label>
+              <input type="number" id="set-repost-max" class="input" min="1" max="10" value="4" onchange="updateSetting('repostMax', Number(this.value))">
+            </div>
+            <div class="field">
+              <label for="set-channel-handle" class="field-label">Rasmiy Telegram kanal</label>
+              <input type="text" id="set-channel-handle" class="input" value="@lagistika001" onchange="updateSetting('channel', this.value)">
+            </div>
+            <div class="field">
+              <label for="set-admin-phone" class="field-label">Logist aloqa telefoni</label>
+              <input type="text" id="set-admin-phone" class="input" value="+998 77 613 12 03" onchange="updateSetting('adminPhone', this.value)">
+            </div>
+            <div class="field form-span-2">
+              <label for="set-logist-user" class="field-label">Logist Admin username & ID</label>
+              <input type="text" id="set-logist-user" class="input" value="@Dispechir_admin (ID: 9199359305)" onchange="updateSetting('logistDisplay', this.value)">
+            </div>
+          </div>
+
+          <div class="notice-strip is-success" style="margin-top:var(--space-md); margin-bottom:0;">
+            <div>
+              <span class="label">Admin rollari</span>
+              <p class="helper">Asosiy Admin ID: <strong>8724843785</strong> · Logist Admin ID: <strong>9199359305</strong></p>
+            </div>
+            <span class="tag tag-success">Sinov rejimi faol</span>
+          </div>
+        </div>
+      </div>
+    </section>
+  </div>
+
+  <!-- SLIDE-OVER DRAWER: LOGIST CONTACT / DIRECT REPLY -->
+  <div class="drawer-backdrop" id="contact-drawer-backdrop" onclick="closeContactDrawerOnBackdrop(event)">
+    <div class="drawer-panel" role="dialog" aria-modal="true" aria-labelledby="drawer-title">
+      <div style="display:flex; justify-content:space-between; align-items:center; border-bottom:var(--rule); padding-bottom:var(--space-sm);">
+        <div>
+          <span class="label" id="drawer-kicker">Logist Admin Aloqasi</span>
+          <h3 class="sub-heading" id="drawer-title" style="margin:0;">Bog'lanish va Tezkor Xabar</h3>
+        </div>
+        <button type="button" class="btn btn-ghost btn-sm" onclick="closeContactDrawer()">
+          <i class="ti ti-x"></i> Yopish
+        </button>
+      </div>
+
+      <div class="layer">
+        <span class="label">Mas'ul Dispetcher</span>
+        <div style="font-weight:600; font-size:1.0625rem; margin:var(--space-xs) 0;">@Dispechir_admin · ID: 9199359305</div>
+        <div class="meta-val is-mono" id="drawer-logist-phone" style="margin-bottom:var(--space-sm);">+998 77 613 12 03</div>
+        <div style="display:flex; gap:var(--space-sm); flex-wrap:wrap;">
+          <button type="button" class="btn btn-secondary btn-sm" onclick="copyText('+998 77 613 12 03')">
+            <i class="ti ti-phone"></i> Raqamni nusxalash
+          </button>
+          <button type="button" class="btn btn-secondary btn-sm" onclick="copyText('@Dispechir_admin')">
+            <i class="ti ti-brand-telegram"></i> @Dispechir_admin
+          </button>
+        </div>
+      </div>
+
+      <div class="layer" id="drawer-listing-summary"></div>
+<form onsubmit="sendDrawerMessage(event)" style="display:flex; flex-direction:column; gap:var(--space-sm);">
+        <div class="field">
+          <label for="drawer-msg-input" class="field-label" id="drawer-msg-label">Logist Adminga xabar yuborish</label>
+          <textarea id="drawer-msg-input" class="textarea" placeholder="Salom! Ushbu e'lon bo'yicha bog'lanmoqchi edim..."></textarea>
+        </div>
+        <button type="submit" class="btn btn-primary">
+          <i class="ti ti-send"></i> <span id="drawer-send-btn">Xabar Yuborish</span>
+        </button>
+      </form>
+
+      <div id="drawer-thread" style="border-top:var(--rule); padding-top:var(--space-sm);"></div>
     </div>
   </div>
 
-  <div class="toast" id="toast"></div>
+  <div class="toast-bar" id="toast-bar" role="status" aria-live="polite"></div>
 
+  <api-shim></api-shim>
   <script>
-    const tg = window.Telegram && window.Telegram.WebApp ? window.Telegram.WebApp : null;
-    if (tg) {
-      tg.ready();
-      tg.expand();
-    }
-
-    let mode = "yuk";
-
-    const modeText = {
-      yuk: {
-        routeLbl: "Qayerdan -> Qayerga *",
-        routePh: "Masalan: Toshkent -> Jizzax",
-        detailsLbl: "Yuk turi *",
-        detailsPh: "Masalan: Qurilish mollari",
-        weightLbl: "Vazni / Hajmi",
-        weightPh: "Masalan: 10 tonna, 86 kub",
-        priceLbl: "Narx / Taklif",
-        pricePh: "Kelishiladi / 2 500 000",
-        noteLbl: "Qo‘shimcha izoh / Manzil",
-        notePh: "Yuklash vaqti, manzil, hujjatlar..."
+    /* ==============================================================
+       KO'P TILLILIK (UZ / RU / EN)
+       ============================================================== */
+    const I18N = {
+      uz: {
+        brandSubtitle: `O'zbekiston va Xalqaro Logistika Mini Ilovasi`,
+        roleUser: `Foydalanuvchi`,
+        roleLogist: `Logist Admin (9199359305)`,
+        roleOwner: `Asosiy Admin (8724843785)`,
+        subVerified: `Tasdiqlangan`,
+        subUnverified: `Obuna kutilmoqda`,
+        navBoard: `24 soatlik E'lonlar`,
+        navPost: `E'lon joylash`,
+        navServices: `VIP, Reklama & Kabinet`,
+        navAdmin: `Dispetcher & Admin`,
+        navSettings: `Sozlamalar`,
+        kpiLoads: `24 soatlik yuklar`,
+        kpiTrucks: `24 soatlik furalar`,
+        kpiUrgent: `Shoshilinch buyurtmalar`,
+        kpiLogist: `24/7 Logist Admin`,
+        boardTitle: `Oxirgi 24 soat <strong>E'lonlari</strong>`,
+        boardSub: `Yuk egasi yoki haydovchi bilan bog'lanish uchun har bir e'londagi Logist Admin tugmasidan foydalaning.`,
+        tabAll: `Barchasi`,
+        tabLoads: `Oxirgi 24 soat yuklari`,
+        tabTrucks: `Oxirgi 24 soat furalari`,
+        tabIntl: `Xalqaro (TIR)`,
+        contactLogist: `Logist bilan bog'lanish`,
+        postTitle: `Yangi <strong>E'lon Joylash</strong>`,
+        servicesTitle: `Xizmatlar, <strong>VIP & Shaxsiy Kabinet</strong>`,
+        adminTitle: `Dispetcher & <strong>Admin Boshqaruv Paneli</strong>`,
+        settingsTitle: `Kengaytirilgan <strong>Sozlamalar</strong>`,
+        statusFaol: `Faol`,
+        statusJarayonda: `Jarayonda`,
+        statusYakunlandi: `Yakunlandi`,
+        statusArxiv: `Arxiv`,
+        emptyTitle: `Qidiruv bo'yicha e'lon topilmadi`,
+        emptyDesc: `Filtrlarni o'zgartiring yoki yangi yuk/fura e'lonini qo'shing.`,
+        compactOn: `Batafsil ko'rinish`,
+        compactOff: `Ixcham ko'rinish`
       },
-      mashina: {
-        routeLbl: "Qayerdan -> Qayerga (Bo‘sh mashina) *",
-        routePh: "Masalan: Jizzax -> Toshkent",
-        detailsLbl: "Mashina rusumi / raqami *",
-        detailsPh: "Masalan: Isuzu / 01A777AA",
-        weightLbl: "Yuk ko‘tarishi",
-        weightPh: "Masalan: 10 tonna",
-        priceLbl: "Kutilayotgan narx",
-        pricePh: "Kelishiladi / 2 000 000",
-        noteLbl: "Qachon bo‘sh / izoh",
-        notePh: "Bugun soat 16:00 da bo‘sh..."
+      ru: {
+        brandSubtitle: `Логистическое Мини-приложение Узбекистана и СНГ`,
+        roleUser: `Пользователь`,
+        roleLogist: `Логист Админ (9199359305)`,
+        roleOwner: `Главный Админ (8724843785)`,
+        subVerified: `Подтверждена`,
+        subUnverified: `Требуется подписка`,
+        navBoard: `Объявления за 24ч`,
+        navPost: `Подать объявление`,
+        navServices: `VIP, Реклама и Кабинет`,
+        navAdmin: `Диспетчер и Админ`,
+        navSettings: `Настройки`,
+        kpiLoads: `Грузы за 24 часа`,
+        kpiTrucks: `Фуры за 24 часа`,
+        kpiUrgent: `Срочные заказы`,
+        kpiLogist: `Логист 24/7`,
+        boardTitle: `Объявления за <strong>последние 24 часа</strong>`,
+        boardSub: `Для связи с грузовладельцем или водителем используйте кнопку Логист Админа в карточке.`,
+        tabAll: `Все`,
+        tabLoads: `Грузы за 24 часа`,
+        tabTrucks: `Фуры за 24 часа`,
+        tabIntl: `Международные (TIR)`,
+        contactLogist: `Связаться с логистом`,
+        postTitle: `Разместить <strong>объявление</strong>`,
+        servicesTitle: `Услуги, <strong>VIP и Личный кабинет</strong>`,
+        adminTitle: `Панель <strong>Диспетчера и Админа</strong>`,
+        settingsTitle: `Расширенные <strong>Настройки</strong>`,
+        statusFaol: `Активно`,
+        statusJarayonda: `В работе`,
+        statusYakunlandi: `Завершено`,
+        statusArxiv: `Архив`,
+        emptyTitle: `Объявления не найдены`,
+        emptyDesc: `Измените параметры фильтра или добавьте новое объявление.`,
+        compactOn: `Подробный вид`,
+        compactOff: `Компактный вид`
       },
-      qaytish: {
-        routeLbl: "Hozirgi joy -> Qaytish manzili *",
-        routePh: "Masalan: Samarqand -> Toshkent",
-        detailsLbl: "Bo‘sh fura ma’lumoti *",
-        detailsPh: "Masalan: Tent qaytishga",
-        weightLbl: "Vazn / Hajm",
-        weightPh: "Masalan: 20 tonnagacha",
-        priceLbl: "Narx / Kelishuv",
-        pricePh: "Kelishiladi (qaytish reys)",
-        noteLbl: "Qo‘shimcha izoh",
-        notePh: "Qaytish yo‘lida yuk olamiz..."
-      },
-      xalqaro: {
-        routeLbl: "Davlat / Shahar (Qayerdan -> Qayerga) *",
-        routePh: "Masalan: Toshkent -> Olmaota / Moskva",
-        detailsLbl: "Xalqaro yuk (TIR) *",
-        detailsPh: "Masalan: Sanoat / Oziq-ovqat",
-        weightLbl: "Vazni / Hajmi",
-        weightPh: "Masalan: 20 tonna, 96 kub",
-        priceLbl: "Taklif narx ($ / so‘m)",
-        pricePh: "Masalan: 3 500$ / Kelishiladi",
-        noteLbl: "Bojxona / TIR / CMR izoh",
-        notePh: "TIR / CMR hujjatlari tayyor..."
+      en: {
+        brandSubtitle: `Uzbekistan & International Logistics Mini App`,
+        roleUser: `User Mode`,
+        roleLogist: `Logist Admin (9199359305)`,
+        roleOwner: `Owner Admin (8724843785)`,
+        subVerified: `Verified`,
+        subUnverified: `Subscription needed`,
+        navBoard: `24h Listings`,
+        navPost: `Post Listing`,
+        navServices: `VIP, Ads & Profile`,
+        navAdmin: `Dispatcher & Admin`,
+        navSettings: `Settings`,
+        kpiLoads: `24h Cargo Loads`,
+        kpiTrucks: `24h Free Trucks`,
+        kpiUrgent: `Urgent Orders`,
+        kpiLogist: `24/7 Logist Admin`,
+        boardTitle: `Last 24 Hours <strong>Logistics Board</strong>`,
+        boardSub: `Use the Logist Admin contact action on any listing to connect with the cargo owner or driver.`,
+        tabAll: `All`,
+        tabLoads: `Cargo (Last 24h)`,
+        tabTrucks: `Trucks (Last 24h)`,
+        tabIntl: `International (TIR)`,
+        contactLogist: `Contact Logist Admin`,
+        postTitle: `Create <strong>New Listing</strong>`,
+        servicesTitle: `Services, <strong>VIP & Profile</strong>`,
+        adminTitle: `Dispatcher & <strong>Admin Console</strong>`,
+        settingsTitle: `System & <strong>User Settings</strong>`,
+        statusFaol: `Active`,
+        statusJarayonda: `In Progress`,
+        statusYakunlandi: `Completed`,
+        statusArxiv: `Archived`,
+        emptyTitle: `No matching listings found`,
+        emptyDesc: `Adjust your filters or publish a new cargo or truck listing.`,
+        compactOn: `Detailed view`,
+        compactOff: `Compact view`
       }
     };
 
-    function toast(msg) {
-      const el = document.getElementById("toast");
-      el.textContent = msg;
-      el.style.display = "block";
-      clearTimeout(window._tTimer);
-      window._tTimer = setTimeout(() => { el.style.display = "none"; }, 1800);
-    }
-
-    function copyVal(v) {
-      if (navigator.clipboard && navigator.clipboard.writeText) {
-        navigator.clipboard.writeText(v).catch(() => {});
-      }
-      toast("Nusxalandi: " + v);
-    }
-
-    function setMode(newMode) {
-      mode = newMode;
-      ["yuk", "mashina", "qaytish", "xalqaro"].forEach(k => {
-        document.getElementById("m_" + k).classList.toggle("active", k === newMode);
-      });
-      const cfg = modeText[newMode] || modeText.yuk;
-      document.getElementById("lbl_route").textContent = cfg.routeLbl;
-      document.getElementById("route").placeholder = cfg.routePh;
-      document.getElementById("lbl_details").textContent = cfg.detailsLbl;
-      document.getElementById("details").placeholder = cfg.detailsPh;
-      document.getElementById("lbl_weight").textContent = cfg.weightLbl;
-      document.getElementById("weight").placeholder = cfg.weightPh;
-      document.getElementById("lbl_price").textContent = cfg.priceLbl;
-      document.getElementById("price").placeholder = cfg.pricePh;
-      document.getElementById("lbl_note").textContent = cfg.noteLbl;
-      document.getElementById("note").placeholder = cfg.notePh;
-      hideErr();
-      updatePreview();
-    }
-
-    function togglePanel(panelId, tabId) {
-      const panel = document.getElementById(panelId);
-      const isOpen = panel.classList.contains("active");
-      document.querySelectorAll(".panel").forEach(p => p.classList.remove("active"));
-      document.querySelectorAll(".tab-btn").forEach(b => b.classList.remove("active"));
-      if (!isOpen) {
-        panel.classList.add("active");
-        document.getElementById(tabId).classList.add("active");
-        updatePreview();
-      }
-    }
-
-    function setVal(id, v) {
-      const el = document.getElementById(id);
-      el.value = v;
-      el.classList.remove("err-input");
-      hideErr();
-      updatePreview();
-    }
-
-    function addVal(id, v) {
-      const el = document.getElementById(id);
-      const cur = el.value.trim();
-      if (!cur) el.value = v;
-      else if (!cur.toLowerCase().includes(v.toLowerCase())) el.value = cur + ", " + v;
-      hideErr();
-      updatePreview();
-    }
-
-    function showErr(msg) {
-      const box = document.getElementById("errBox");
-      box.textContent = msg;
-      box.style.display = "block";
-    }
-
-    function hideErr() {
-      document.getElementById("errBox").style.display = "none";
-    }
-
-    function clearForm() {
-      ["route", "details", "weight", "price", "note"].forEach(id => {
-        document.getElementById(id).value = "";
-        document.getElementById(id).classList.remove("err-input");
-      });
-      document.getElementById("urgent").checked = false;
-      hideErr();
-      updatePreview();
-      toast("Maydonlar tozalandi");
-    }
-
-    function restoreDraft() {
-      try {
-        const raw = localStorage.getItem("ym_last_draft");
-        if (!raw) {
-          toast("Saqlangan oxirgi e'lon topilmadi");
-          return;
-        }
-        const d = JSON.parse(raw);
-        if (d.mode) setMode(d.mode);
-        if (d.route) document.getElementById("route").value = d.route;
-        if (d.details) document.getElementById("details").value = d.details;
-        if (d.weight) document.getElementById("weight").value = d.weight;
-        if (d.truck_type) document.getElementById("truckType").value = d.truck_type;
-        if (d.price) document.getElementById("price").value = d.price;
-        if (d.phone) document.getElementById("phone").value = d.phone;
-        if (d.note) document.getElementById("note").value = d.note;
-        document.getElementById("urgent").checked = Boolean(d.urgent);
-        updatePreview();
-        toast("Oxirgi e'lon tiklandi ✅");
-      } catch (e) {
-        toast("Tiklashda xatolik");
-      }
-    }
-
-    function updatePreview() {
-      const route = document.getElementById("route").value.trim() || "-";
-      const details = document.getElementById("details").value.trim() || "-";
-      const weight = document.getElementById("weight").value.trim();
-      const truckType = document.getElementById("truckType").value;
-      const price = document.getElementById("price").value.trim() || "Kelishiladi";
-      const note = document.getElementById("note").value.trim();
-      const urgent = document.getElementById("urgent").checked;
-
-      const detFull = weight ? `${details} (${weight})` : details;
-      const lines = [
-        urgent ? "🔥 SHOSHILINCH E'LON" : "",
-        `Rejim: ${mode.toUpperCase()}`,
-        `Yo‘nalish: ${route}`,
-        `Ma’lumot: ${detFull}`,
-        `Kuzov: ${truckType}`,
-        `Narx: ${price}`,
-        note ? `Izoh: ${note}` : "",
-        "Logist: +998 77 613 12 03"
-      ].filter(Boolean);
-
-      document.getElementById("livePreview").textContent = lines.join("\n");
-    }
-
-    function initTgUser() {
-      try {
-        const phone = localStorage.getItem("ym_phone");
-        if (phone) document.getElementById("phone").value = phone;
-
-        const u = tg && tg.initDataUnsafe && tg.initDataUnsafe.user ? tg.initDataUnsafe.user : null;
-        if (u) {
-          const name = [u.first_name, u.last_name].filter(Boolean).join(" ") || u.username || "Foydalanuvchi";
-          document.getElementById("tgUserBadge").textContent = `👤 ${name}`;
-        }
-      } catch (e) {}
-      updatePreview();
-    }
-
-    function handleSend(e) {
-      e.preventDefault();
-      hideErr();
-
-      const routeEl = document.getElementById("route");
-      const detailsEl = document.getElementById("details");
-      const weightEl = document.getElementById("weight");
-      const truckEl = document.getElementById("truckType");
-      const priceEl = document.getElementById("price");
-      const phoneEl = document.getElementById("phone");
-      const noteEl = document.getElementById("note");
-      const urgentEl = document.getElementById("urgent");
-      const saveLocalEl = document.getElementById("saveLocal");
-
-      [routeEl, detailsEl, phoneEl].forEach(el => el.classList.remove("err-input"));
-
-      const route = routeEl.value.trim();
-      const details = detailsEl.value.trim();
-      const weight = weightEl.value.trim();
-      const truckType = truckEl.value;
-      const price = priceEl.value.trim() || "Kelishiladi";
-      const phone = phoneEl.value.trim();
-      const note = noteEl.value.trim();
-      const urgent = urgentEl.checked;
-
-      if (route.length < 3) {
-        routeEl.classList.add("err-input");
-        showErr("⚠️ Yo‘nalishni kiriting (masalan: Toshkent -> Jizzax).");
-        return;
-      }
-
-      if (details.length < 2) {
-        detailsEl.classList.add("err-input");
-        showErr("⚠️ Yuk yoki mashina ma’lumotini kiriting.");
-        return;
-      }
-
-      const digits = phone.replace(/\D/g, "").length;
-      if (digits < 9) {
-        phoneEl.classList.add("err-input");
-        showErr("⚠️ To‘g‘ri telefon raqam kiriting (kamida 9 ta raqam).");
-        return;
-      }
-
-      const combinedDetails = weight ? `${details}, ${weight}` : details;
-
-      const payload = {
-        source: "miniapp",
-        mode: mode,
-        urgent: urgent,
-        route: route,
-        details: combinedDetails,
-        truck_type: truckType,
-        price: price,
-        phone: phone,
-        note: note,
-        channel: "@lagistika001",
-        logist_phone: "+998 77 613 12 03"
+    /* ==============================================================
+       DEFAULT SEED STATE (24-HOUR LOGISTICS DATA)
+       ============================================================== */
+    function buildDefaultState() {
+      const now = Date.now();
+      return {
+        lang: `uz`,
+        role: `user`,
+        activeView: `board`,
+        adminSection: `logist`,
+        boardFeed: `all`,
+        postMode: `cargo`,
+        memberCount: 14820,
+        blockedCount: 312,
+        groupsCount: 48,
+        vipCount: 126,
+        isSubscribed: true,
+        profile: {
+          uid: `8724843785`,
+          name: `Otamurod Mamarajabov`,
+          phone: `+998 90 123 45 67`,
+          balance: 45000,
+          vipDays: 0,
+          referrals: 3
+        },
+        settings: {
+          currency: `UZS`,
+          weightUnit: `tonna`,
+          density: `detailed`,
+          refreshIntervalSec: 30,
+          notifLoads: true,
+          notifUrgent: true,
+          notifRepost: true,
+          forcedSub: true,
+          repostHours: 12,
+          repostMax: 4,
+          channel: `@lagistika001`,
+          adminPhone: `+998 77 613 12 03`,
+          logistDisplay: `@Dispechir_admin (ID: 9199359305)`
+        },
+        cargos: [
+          {
+            id: 412,
+            kind: `cargo`,
+            route: `Toshkent — Samarqand`,
+            cargoType: `Oziq-ovqat / Tovar`,
+            weightTons: 20,
+            volumeM3: 86,
+            truckNeeded: `Tent (90-120 kub)`,
+            priceUzs: 4800000,
+            priceText: `4,800,000 so'm`,
+            location: `Sergeli logistika terminali`,
+            phone: `+998 90 441 22 10`,
+            ownerName: `Jasur Alimov`,
+            ownerUid: `71204451`,
+            isIntl: false,
+            urgent: true,
+            status: `faol`,
+            hoursAgo: 1
+          },
+          {
+            id: 411,
+            kind: `cargo`,
+            route: `Farg'ona — Moskva (TIR)`,
+            cargoType: `Meva-sabzavot`,
+            weightTons: 22,
+            volumeM3: 92,
+            truckNeeded: `Ref (Muzlatkich)`,
+            priceUzs: 54000000,
+            priceText: `$4,200`,
+            location: `Quva eksport bazasi`,
+            phone: `+998 91 655 09 80`,
+            ownerName: `Sardor Agro`,
+            ownerUid: `66312098`,
+            isIntl: true,
+            urgent: true,
+            status: `faol`,
+            hoursAgo: 2
+          },
+          {
+            id: 410,
+            kind: `cargo`,
+            route: `Buxoro — Navoiy`,
+            cargoType: `Qurilish mollari`,
+            weightTons: 18,
+            volumeM3: 60,
+            truckNeeded: `Bortovoy / Flatbed`,
+            priceUzs: 3200000,
+            priceText: `3,200,000 so'm`,
+            location: `Kogon sanoat zonasi`,
+            phone: `+998 93 388 14 77`,
+            ownerName: `Buxoro Stroy`,
+            ownerUid: `55201944`,
+            isIntl: false,
+            urgent: false,
+            status: `faol`,
+            hoursAgo: 4
+          },
+          {
+            id: 409,
+            kind: `cargo`,
+            route: `Toshkent — Olmaota (TIR)`,
+            cargoType: `Texnika / Uskuna`,
+            weightTons: 14,
+            volumeM3: 82,
+            truckNeeded: `Tent (90-120 kub)`,
+            priceUzs: 21800000,
+            priceText: `$1,700`,
+            location: `Chilonzor ombori`,
+            phone: `+998 99 811 45 20`,
+            ownerName: `TechnoTrade UZ`,
+            ownerUid: `49102231`,
+            isIntl: true,
+            urgent: false,
+            status: `jarayonda`,
+            hoursAgo: 6
+          },
+          {
+            id: 408,
+            kind: `cargo`,
+            route: `Andijon — Toshkent`,
+            cargoType: `Oziq-ovqat / Tovar`,
+            weightTons: 9,
+            volumeM3: 45,
+            truckNeeded: `Izoterm`,
+            priceUzs: 4100000,
+            priceText: `4,100,000 so'm`,
+            location: `Asaka shahri`,
+            phone: `+998 94 702 18 90`,
+            ownerName: `Vodiy Savdo`,
+            ownerUid: `31904412`,
+            isIntl: false,
+            urgent: false,
+            status: `faol`,
+            hoursAgo: 8
+          },
+          {
+            id: 407,
+            kind: `cargo`,
+            route: `Jizzax — Urganch`,
+            cargoType: `Qurilish mollari`,
+            weightTons: 24,
+            volumeM3: 105,
+            truckNeeded: `Konteynerovoz`,
+            priceUzs: 11500000,
+            priceText: `11,500,000 so'm`,
+            location: `Jizzax EIZ`,
+            phone: `+998 97 224 55 01`,
+            ownerName: `Xorazm Impex`,
+            ownerUid: `88412093`,
+            isIntl: false,
+            urgent: false,
+            status: `faol`,
+            hoursAgo: 11
+          },
+          {
+            id: 406,
+            kind: `cargo`,
+            route: `Namangan — Termiz`,
+            cargoType: `Meva-sabzavot`,
+            weightTons: 19,
+            volumeM3: 86,
+            truckNeeded: `Ref (Muzlatkich)`,
+            priceUzs: 9800000,
+            priceText: `9,800,000 so'm`,
+            location: `Chortoq bog'lari`,
+            phone: `+998 90 551 77 32`,
+            ownerName: `Surxon Meva`,
+            ownerUid: `73019922`,
+            isIntl: false,
+            urgent: false,
+            status: `faol`,
+            hoursAgo: 15
+          },
+          {
+            id: 405,
+            kind: `cargo`,
+            route: `Qarshi — Toshkent`,
+            cargoType: `Texnika / Uskuna`,
+            weightTons: 12,
+            volumeM3: 70,
+            truckNeeded: `Tent (90-120 kub)`,
+            priceUzs: 0,
+            priceText: `Kelishiladi`,
+            location: `Qarshi markaz`,
+            phone: `+998 91 440 88 19`,
+            ownerName: `Nasaf Logistika`,
+            ownerUid: `61094481`,
+            isIntl: false,
+            urgent: false,
+            status: `yakunlandi`,
+            hoursAgo: 19
+          }
+        ],
+        trucks: [
+          {
+            id: 218,
+            kind: `truck`,
+            route: `Samarqand — Toshkent (Qaytish)`,
+            truckType: `Tent (90-120 kub)`,
+            plate: `30 A 814 BA`,
+            driverName: `Dilshod Karimov`,
+            driverUid: `50291844`,
+            weightTons: 22,
+            volumeM3: 96,
+            priceUzs: 4200000,
+            priceText: `4,200,000 so'm`,
+            phone: `+998 90 778 12 34`,
+            isReturn: true,
+            docsVerified: true,
+            urgent: true,
+            status: `faol`,
+            hoursAgo: 1
+          },
+          {
+            id: 217,
+            kind: `truck`,
+            route: `Toshkent — Istalgan yo'nalish (TIR)`,
+            truckType: `Ref (Muzlatkich)`,
+            plate: `01 Z 905 OA`,
+            driverName: `Botir Rustamov`,
+            driverUid: `41902210`,
+            weightTons: 22,
+            volumeM3: 88,
+            priceUzs: 0,
+            priceText: `Kelishiladi`,
+            phone: `+998 99 301 55 44`,
+            isReturn: false,
+            docsVerified: true,
+            urgent: false,
+            status: `faol`,
+            hoursAgo: 3
+          },
+          {
+            id: 216,
+            kind: `truck`,
+            route: `Navoiy — Toshkent / Farg'ona`,
+            truckType: `Bortovoy / Flatbed`,
+            plate: `85 H 412 KA`,
+            driverName: `Akmal Tursunov`,
+            driverUid: `39011284`,
+            weightTons: 20,
+            volumeM3: 65,
+            priceUzs: 5500000,
+            priceText: `5,500,000 so'm`,
+            phone: `+998 93 901 66 77`,
+            isReturn: true,
+            docsVerified: true,
+            urgent: false,
+            status: `faol`,
+            hoursAgo: 5
+          },
+          {
+            id: 215,
+            kind: `truck`,
+            route: `Toshkent — Andijon`,
+            truckType: `Izoterm`,
+            plate: `01 M 332 DA`,
+            driverName: `Shuhrat Yusupov`,
+            driverUid: `29104821`,
+            weightTons: 10,
+            volumeM3: 48,
+            priceUzs: 3800000,
+            priceText: `3,800,000 so'm`,
+            phone: `+998 94 212 90 01`,
+            isReturn: false,
+            docsVerified: true,
+            urgent: false,
+            status: `faol`,
+            hoursAgo: 9
+          },
+          {
+            id: 214,
+            kind: `truck`,
+            route: `Urganch — Toshkent (Bo'sh)`,
+            truckType: `Konteynerovoz`,
+            plate: `90 E 770 AA`,
+            driverName: `Farrux Matyoqubov`,
+            driverUid: `61094430`,
+            weightTons: 25,
+            volumeM3: 110,
+            priceUzs: 10500000,
+            priceText: `10,500,000 so'm`,
+            phone: `+998 97 505 11 29`,
+            isReturn: true,
+            docsVerified: true,
+            urgent: false,
+            status: `jarayonda`,
+            hoursAgo: 12
+          },
+          {
+            id: 213,
+            kind: `truck`,
+            route: `Toshkent — Buxoro`,
+            truckType: `Tent (90-120 kub)`,
+            plate: `01 K 601 FA`,
+            driverName: `Umidjon Xolmatov`,
+            driverUid: `77412008`,
+            weightTons: 20,
+            volumeM3: 90,
+            priceUzs: 6000000,
+            priceText: `6,000,000 so'm`,
+            phone: `+998 91 120 33 88`,
+            isReturn: false,
+            docsVerified: true,
+            urgent: false,
+            status: `faol`,
+            hoursAgo: 16
+          }
+        ],
+        repostQueue: [
+          { id: 1, title: `YUK #412: Toshkent — Samarqand`, remaining: 4, nextHours: 11 },
+          { id: 2, title: `TIR #411: Farg'ona — Moskva`, remaining: 3, nextHours: 8 },
+          { id: 3, title: `FURA #218: Samarqand — Toshkent`, remaining: 4, nextHours: 12 },
+          { id: 4, title: `YUK #407: Jizzax — Urganch`, remaining: 2, nextHours: 4 }
+        ],
+        vipReceipts: [
+          { id: `V-101`, uid: `55201944`, userName: `Buxoro Stroy`, plan: `Oylik VIP (30 kun)`, amount: `150,000 so'm`, status: `pending` },
+          { id: `V-102`, uid: `61094481`, userName: `Nasaf Logistika`, plan: `Kunlik VIP (1 kun)`, amount: `20,000 so'm`, status: `pending` }
+        ],
+        logistRequests: [
+          { id: `R-301`, type: `Reklama cheki`, from: `UzCargo Express (ID: 441209)`, detail: `200,000 so'm / 30 kun`, status: `pending` },
+          { id: `R-302`, type: `Murojaat`, from: `Dilshod Karimov`, detail: `Samarqandga ref fura kerak edi`, status: `pending` }
+        ],
+        matches: [
+          { id: `M-1`, cargoLabel: `YUK #409 (Toshkent — Olmaota)`, truckLabel: `FURA #214 (90 E 770 AA)`, time: `14:20` }
+        ],
+        messages: [
+          { sender: `Logist Admin`, text: `Assalomu alaykum! Qaysi yo'nalish bo'yicha yordam kerak?`, time: `10:05` }
+        ],
+        lastSavedAt: now
       };
+    }
 
-      if (saveLocalEl.checked) {
-        try {
-          localStorage.setItem("ym_phone", phone);
-          localStorage.setItem("ym_last_draft", JSON.stringify({
-            ...payload,
-            weight: weight
-          }));
-        } catch (err) {}
-      }
-      if (tg) tg.showAlert("2. sendData chaqirilmoqda");
+    let appState = buildDefaultState();
+    let activeDrawerItem = null;
+    let activityChartInstance = null;
+    let refreshTimerId = null;
 
-      if (tg && typeof tg.sendData === "function") {
-        tg.sendData(JSON.stringify(payload));
-      } else {
-        alert("Telegram WebApp tashqarisida ochildi:\n" + JSON.stringify(payload, null, 2));
+    /* ==============================================================
+       PERSISTENCE (notebookAppApi)
+       ============================================================== */
+    async function saveState() {
+      try {
+        if (window.notebookAppApi && typeof window.notebookAppApi.setAppState === 'function') {
+          appState.lastSavedAt = Date.now();
+          await window.notebookAppApi.setAppState(appState);
+        }
+      } catch (err) {
+        console.warn(`State save skipped:`, err);
       }
     }
 
-    initTgUser();
+    async function loadInitialState() {
+      try {
+        if (window.notebookAppApi && typeof window.notebookAppApi.getAppState === 'function') {
+          const saved = await window.notebookAppApi.getAppState();
+          if (saved && Array.isArray(saved.cargos) && Array.isArray(saved.trucks)) {
+            appState = saved;
+          }
+        }
+      } catch (err) {
+        console.warn(`State load fallback:`, err);
+      }
+      syncAllControlsFromState();
+      renderEverything();
+      startAutoRefreshLoop();
+      if (window.notebookAppApi && typeof window.notebookAppApi.notifyAppReady === 'function') {
+        window.notebookAppApi.notifyAppReady();
+      }
+    }
+
+    /* ==============================================================
+       HELPERS & FORMATTING
+       ============================================================== */
+    function showToast(msg) {
+      const toast = document.getElementById(`toast-bar`);
+      if (!toast) return;
+      toast.textContent = msg;
+      toast.classList.add(`is-show`);
+      clearTimeout(toast._timer);
+      toast._timer = setTimeout(function() {
+        toast.classList.remove(`is-show`);
+      }, 3200);
+    }
+
+    function copyText(text) {
+      if (navigator.clipboard && navigator.clipboard.writeText) {
+        navigator.clipboard.writeText(text).then(function() {
+          showToast(`Nusxalandi: ${text}`);
+        }).catch(function() {
+          showToast(`Tayyor: ${text}`);
+        });
+      } else {
+        showToast(`Tayyor: ${text}`);
+      }
+    }
+
+    function formatPrice(item) {
+      if (!item.priceUzs || item.priceUzs <= 0) return item.priceText || `Kelishiladi`;
+      const cur = appState.settings.currency || `UZS`;
+      if (cur === `USD`) {
+        const usd = Math.round(item.priceUzs / 12800);
+        return `$${usd.toLocaleString(`en-US`)}`;
+      }
+      if (cur === `RUB`) {
+        const rub = Math.round(item.priceUzs / 132);
+        return `${rub.toLocaleString(`en-US`)} RUB`;
+      }
+      return `${Number(item.priceUzs).toLocaleString(`en-US`)} so'm`;
+    }
+
+    function formatWeight(item) {
+      const unit = appState.settings.weightUnit || `tonna`;
+      if (unit === `kg`) {
+        return `${(item.weightTons * 1000).toLocaleString(`en-US`)} kg · ${item.volumeM3} m³`;
+      }
+      return `${item.weightTons} t · ${item.volumeM3} m³`;
+    }
+
+    function getStatusTagHtml(status) {
+      const dict = I18N[appState.lang] || I18N.uz;
+      if (status === `faol`) return `<span class="tag tag-success">${dict.statusFaol}</span>`;
+      if (status === `jarayonda`) return `<span class="tag tag-warning">${dict.statusJarayonda}</span>`;
+      if (status === `yakunlandi`) return `<span class="tag">${dict.statusYakunlandi}</span>`;
+      return `<span class="tag tag-neutral">${dict.statusArxiv}</span>`;
+    }
+
+    function escapeHtml(str) {
+      return String(str || ``)
+        .replace(/&/g, `&amp;`)
+        .replace(/</g, `&lt;`)
+        .replace(/>/g, `&gt;`)
+        .replace(/"/g, `&quot;`);
+    }
+
+    /* ==============================================================
+       LANGUAGE, ROLE & SUBSCRIPTION INDICATOR
+       ============================================================== */
+    function setLanguage(lang) {
+      if (!I18N[lang]) lang = `uz`;
+      appState.lang = lang;
+      applyTranslations();
+      renderEverything();
+      saveState();
+    }
+
+    function applyTranslations() {
+      const lang = appState.lang || `uz`;
+      const d = I18N[lang];
+      document.documentElement.lang = lang;
+
+      [`uz`, `ru`, `en`].forEach(function(code) {
+        const btn = document.getElementById(`lang-btn-${code}`);
+        if (btn) btn.classList.toggle(`is-active`, code === lang);
+      });
+      const selLang = document.getElementById(`set-lang-select`);
+      if (selLang) selLang.value = lang;
+
+      const mapText = {
+        'brand-subtitle': d.brandSubtitle,
+        'opt-role-user': d.roleUser,
+        'opt-role-logist': d.roleLogist,
+        'opt-role-owner': d.roleOwner,
+        'nav-txt-board': d.navBoard,
+        'nav-txt-post': d.navPost,
+        'nav-txt-services': d.navServices,
+'nav-txt-admin': d.navAdmin,
+        'nav-txt-settings': d.navSettings,
+        'kpi-lbl-loads': d.kpiLoads,
+        'kpi-lbl-trucks': d.kpiTrucks,
+        'kpi-lbl-urgent': d.kpiUrgent,
+        'kpi-lbl-logist': d.kpiLogist,
+        'board-subtitle': d.boardSub,
+        'txt-tab-all': d.tabAll,
+        'txt-tab-loads': d.tabLoads,
+        'txt-tab-trucks': d.tabTrucks,
+        'txt-tab-intl': d.tabIntl
+      };
+      Object.keys(mapText).forEach(function(id) {
+        const el = document.getElementById(id);
+        if (el) el.textContent = mapText[id];
+      });
+
+      const mapHtml = {
+        'board-title': d.boardTitle,
+        'post-title': d.postTitle,
+        'services-title': d.servicesTitle,
+        'admin-title': d.adminTitle,
+        'settings-title': d.settingsTitle
+      };
+      Object.keys(mapHtml).forEach(function(id) {
+        const el = document.getElementById(id);
+        if (el) el.innerHTML = mapHtml[id];
+      });
+
+      updateSubscriptionUi();
+      updateDensityButtonText();
+    }
+
+    function setUserRole(role) {
+      appState.role = role;
+      if (role === `logist`) {
+        appState.adminSection = `logist`;
+        switchView(`admin`);
+      } else if (role === `owner`) {
+        appState.adminSection = `owner`;
+        switchView(`admin`);
+      }
+      renderAdminSectionTabs();
+      saveState();
+      showToast(`Rejim almashtirildi: ${role === 'owner' ? 'Asosiy Admin' : role === 'logist' ? 'Logist Admin' : 'Foydalanuvchi'}`);
+    }
+
+    function toggleSubscriptionCheck() {
+      appState.isSubscribed = !appState.isSubscribed;
+      updateSubscriptionUi();
+      saveState();
+    }
+
+    function verifySubscriptionNow() {
+      appState.isSubscribed = true;
+      updateSubscriptionUi();
+      saveState();
+      showToast(`✅ ${appState.settings.channel} kanaliga obuna tasdiqlandi!`);
+    }
+
+    function updateSubscriptionUi() {
+      const lang = appState.lang || `uz`;
+      const d = I18N[lang];
+      const ch = appState.settings.channel || `@lagistika001`;
+      const btn = document.getElementById(`sub-indicator-btn`);
+      const icon = document.getElementById(`sub-indicator-icon`);
+      const txt = document.getElementById(`sub-indicator-text`);
+      const gate = document.getElementById(`sub-gate-strip`);
+
+      const showGate = !appState.isSubscribed && appState.settings.forcedSub;
+      if (btn) btn.classList.toggle(`is-unverified`, !appState.isSubscribed);
+      if (icon) icon.className = appState.isSubscribed ? `ti ti-shield-check` : `ti ti-alert-triangle`;
+      if (txt) txt.textContent = `${ch}: ${appState.isSubscribed ? d.subVerified : d.subUnverified}`;
+      if (gate) gate.classList.toggle(`is-visible`, showGate);
+
+      const hCh = document.getElementById(`header-channel-text`);
+      const hPh = document.getElementById(`header-phone-text`);
+      const kPh = document.getElementById(`kpi-val-logist`);
+      const mCnt = document.getElementById(`compact-member-count`);
+      if (hCh) hCh.textContent = ch;
+      if (hPh) hPh.textContent = appState.settings.adminPhone;
+      if (kPh) kPh.textContent = appState.settings.adminPhone;
+      if (mCnt) mCnt.textContent = `${appState.memberCount.toLocaleString('en-US')} a'zo`;
+    }
+
+    /* ==============================================================
+       VIEW NAVIGATION
+       ============================================================== */
+    function switchView(viewName) {
+      appState.activeView = viewName;
+      const views = [`board`, `post`, `services`, `admin`, `settings`];
+      views.forEach(function(v) {
+        const panel = document.getElementById(`view-${v}`);
+        const tab = document.getElementById(`nav-${v}`);
+        if (panel) panel.classList.toggle(`is-active`, v === viewName);
+        if (tab) tab.classList.toggle(`is-active`, v === viewName);
+      });
+      if (viewName === `admin` && appState.adminSection === `owner`) {
+        setTimeout(renderOwnerChart, 30);
+      }
+      saveState();
+    }
+
+    /* ==============================================================
+       BOARD FEED, SEARCH & FILTERS (24H CARGOS & TRUCKS)
+       ============================================================== */
+    function setBoardFeed(feed) {
+      appState.boardFeed = feed;
+      [`all`, `loads`, `trucks`, `intl`].forEach(function(f) {
+        const btn = document.getElementById(`board-tab-${f}`);
+        if (btn) btn.classList.toggle(`is-active`, f === feed);
+      });
+      renderBoardListings();
+      saveState();
+    }
+
+    function applyBoardFilters() {
+      renderBoardListings();
+    }
+
+    function resetBoardFilters() {
+      const q = document.getElementById(`filter-query`);
+      const tr = document.getElementById(`filter-truck`);
+      const wt = document.getElementById(`filter-weight`);
+      const pr = document.getElementById(`filter-price`);
+      const st = document.getElementById(`filter-sort`);
+      if (q) q.value = ``;
+      if (tr) tr.value = `all`;
+      if (wt) wt.value = `all`;
+      if (pr) pr.value = `all`;
+      if (st) st.value = `newest`;
+      renderBoardListings();
+    }
+
+    function toggleCompactMode() {
+      appState.settings.density = appState.settings.density === `compact` ? `detailed` : `compact`;
+      const sel = document.getElementById(`set-density`);
+      if (sel) sel.value = appState.settings.density;
+      updateDensityButtonText();
+      renderBoardListings();
+      saveState();
+    }
+
+    function updateDensityButtonText() {
+      const d = I18N[appState.lang || `uz`];
+      const btn = document.getElementById(`btn-toggle-density`);
+      if (btn) {
+        btn.textContent = appState.settings.density === `compact` ? d.compactOn : d.compactOff;
+      }
+    }
+
+    function manualRefreshBoard() {
+      renderEverything();
+      showToast(`24 soatlik e'lonlar yangilandi`);
+    }
+
+    function startAutoRefreshLoop() {
+      if (refreshTimerId) clearInterval(refreshTimerId);
+      const sec = Number(appState.settings.refreshIntervalSec || 0);
+      const lbl = document.getElementById(`refresh-status-label`);
+      if (lbl) lbl.textContent = sec > 0 ? `Yangilanish: ${sec}s` : `Yangilanish: Qo'lda`;
+      if (sec > 0) {
+        refreshTimerId = setInterval(function() {
+          renderBoardKpis();
+        }, sec * 1000);
+      }
+    }
+
+    function renderBoardKpis() {
+      const loads = appState.cargos.filter(function(c) { return c.status !== `arxiv`; });
+      const trucks = appState.trucks.filter(function(t) { return t.status !== `arxiv`; });
+      const urgentCount = loads.filter(function(c) { return c.urgent; }).length + trucks.filter(function(t) { return t.urgent; }).length;
+
+      const elLoads = document.getElementById(`kpi-val-loads`);
+      const elTrucks = document.getElementById(`kpi-val-trucks`);
+      const elUrg = document.getElementById(`kpi-val-urgent`);
+      const badgeBoard = document.getElementById(`badge-board-count`);
+
+      if (elLoads) elLoads.textContent = String(loads.length);
+      if (elTrucks) elTrucks.textContent = String(trucks.length);
+      if (elUrg) elUrg.textContent = String(urgentCount);
+      if (badgeBoard) badgeBoard.textContent = String(loads.length + trucks.length);
+    }
+
+    function renderBoardListings() {
+      const container = document.getElementById(`board-listings-container`);
+      if (!container) return;
+
+      const q = (document.getElementById(`filter-query`)?.value || ``).trim().toLowerCase();
+      const truckF = document.getElementById(`filter-truck`)?.value || `all`;
+      const weightF = document.getElementById(`filter-weight`)?.value || `all`;
+      const priceF = document.getElementById(`filter-price`)?.value || `all`;
+      const sortF = document.getElementById(`filter-sort`)?.value || `newest`;
+
+      let combined = [];
+      if (appState.boardFeed === `all` || appState.boardFeed === `loads` || appState.boardFeed === `intl`) {
+        appState.cargos.forEach(function(c) {
+          if (appState.boardFeed === `intl` && !c.isIntl) return;
+          combined.push(c);
+        });
+      }
+      if (appState.boardFeed === `all` || appState.boardFeed === `trucks`) {
+        appState.trucks.forEach(function(t) { combined.push(t); });
+      }
+
+      combined = combined.filter(function(item) {
+        if (item.status === `arxiv`) return false;
+        const searchable = `${item.route} ${item.cargoType || ''} ${item.truckNeeded || item.truckType || ''} ${item.location || ''} ${item.plate || ''}`.toLowerCase();
+        if (q && searchable.indexOf(q) === -1) return false;
+
+        const tType = item.truckNeeded || item.truckType || ``;
+        if (truckF !== `all` && tType.indexOf(truckF) === -1) return false;
+
+        if (weightF === `light` && item.weightTons > 10) return false;
+        if (weightF === `medium` && (item.weightTons < 11 || item.weightTons > 20)) return false;
+        if (weightF === `heavy` && item.weightTons <= 20 && item.volumeM3 < 90) return false;
+
+        if (priceF === `low` && (item.priceUzs === 0 || item.priceUzs > 5000000)) return false;
+        if (priceF === `mid` && (item.priceUzs < 5000000 || item.priceUzs > 15000000)) return false;
+        if (priceF === `high` && item.priceUzs <= 15000000) return false;
+        if (priceF === `neg` && item.priceUzs > 0) return false;
+
+        return true;
+      });
+
+      if (sortF === `urgent`) {
+        combined.sort(function(a, b) { return (b.urgent ? 1 : 0) - (a.urgent ? 1 : 0) || a.hoursAgo - b.hoursAgo; });
+      } else if (sortF === `price_desc`) {
+        combined.sort(function(a, b) { return (b.priceUzs || 0) - (a.priceUzs || 0); });
+      } else {
+        combined.sort(function(a, b) { return a.hoursAgo - b.hoursAgo; });
+      }
+
+      const d = I18N[appState.lang || `uz`];
+      if (!combined.length) {
+        container.innerHTML = `
+          <div class="empty-state">
+            <h3 class="sub-heading">${d.emptyTitle}</h3>
+            <p class="helper" style="margin-bottom:var(--space-md);">${d.emptyDesc}</p>
+            <button type="button" class="btn btn-secondary btn-sm" onclick="resetBoardFilters()">Filtrlarni tozalash</button>
+          </div>
+        `;
+        return;
+      }
+
+      const isCompact = appState.settings.density === `compact`;
+      container.innerHTML = combined.map(function(item) {
+        const isCargo = item.kind === `cargo`;
+        const codeTag = isCargo ? (item.isIntl ? `TIR #${item.id}` : `YUK #${item.id}`) : `FURA #${item.id}`;
+        const urgentBadge = item.urgent ? `<span class="tag tag-error">SHOSHILINCH</span>` : ``;
+        const returnBadge = (!isCargo && item.isReturn) ? `<span class="tag">Qaytish reysi</span>` : ``;
+        const docsBadge = (!isCargo && item.docsVerified) ? `<span class="tag tag-success">Hujjat tasdiqlangan</span>` : ``;
+        const cardClasses = [
+          `listing-card`,
+          item.urgent ? `is-urgent` : ``,
+          item.isIntl ? `is-intl` : ``,
+          isCompact ? `is-compact` : ``
+        ].filter(Boolean).join(` `);
+
+        return `
+          <article class="${cardClasses}">
+            <div class="listing-top">
+              <div>
+                <span class="label">${codeTag} · ${item.hoursAgo} soat oldin</span>
+                <h3 class="listing-route">${escapeHtml(item.route)}</h3>
+              </div>
+              <div style="display:flex; gap:var(--space-xs); flex-wrap:wrap; justify-content:flex-end;">
+                ${urgentBadge}
+                ${returnBadge}
+                ${getStatusTagHtml(item.status)}
+              </div>
+            </div>
+
+            <div class="listing-meta-grid">
+              <div class="meta-item">
+                <span class="label">${isCargo ? 'Yuk turi' : 'Haydovchi / Raqam'}</span>
+                <span class="meta-val">${escapeHtml(isCargo ? item.cargoType : `${item.driverName} (${item.plate})`)}</span>
+              </div>
+              <div class="meta-item">
+                <span class="label">${isCargo ? 'Kerakli fura' : 'Fura turi'}</span>
+                <span class="meta-val">${escapeHtml(isCargo ? item.truckNeeded : item.truckType)}</span>
+              </div>
+              <div class="meta-item">
+                <span class="label">Vazn / Hajm</span>
+                <span class="meta-val is-mono">${formatWeight(item)}</span>
+              </div>
+              <div class="meta-item">
+                <span class="label">Narx</span>
+                <span class="meta-val is-mono">${escapeHtml(formatPrice(item))}</span>
+              </div>
+            </div>
+
+            <div class="listing-note helper">
+              ${isCargo ? `Manzil: ${escapeHtml(item.location)}` : `Hujjatlar: Pasport va Prava tekshirilgan`} ${docsBadge}
+            </div>
+
+            <div class="listing-actions">
+              <span class="label" style="margin:0;">Logist: ${escapeHtml(appState.settings.adminPhone)}</span>
+              <button type="button" class="btn btn-primary btn-sm" onclick="openContactDrawer('${item.kind}', ${item.id})">
+                <i class="ti ti-phone-call"></i> ${d.contactLogist}
+              </button>
+            </div>
+          </article>
+        `;
+      }).join(``);
+    }
+
+    /* ==============================================================
+       POST NEW LISTING (VIEW 2)
+       ============================================================== */
+    function setPostMode(mode) {
+      appState.postMode = mode;
+      [`cargo`, `driver`, `return`, `intl`].forEach(function(m) {
+        const btn = document.getElementById(`post-mode-${m}`);
+        if (btn) btn.classList.toggle(`is-active`, m === mode);
+      });
+
+      const isDriver = mode === `driver`;
+      const isTruck = mode === `driver` || mode === `return`;
+      const wrapCargoType = document.getElementById(`wrap-cargo-type`);
+      const wrapPlate = document.getElementById(`wrap-plate`);
+      const wrapDocs = document.getElementById(`wrap-docs`);
+      const wrapWeight = document.getElementById(`wrap-weight`);
+      const cargoSelect = document.getElementById(`post-cargo-type`);
+
+      if (wrapCargoType) wrapCargoType.style.display = isTruck ? `none` : `flex`;
+      if (wrapPlate) wrapPlate.style.display = isDriver ? `flex` : `none`;
+      if (wrapDocs) wrapDocs.style.display = isDriver ? `flex` : `none`;
+      if (wrapWeight) wrapWeight.style.display = isDriver ? `none` : `flex`;
+      if (mode === `intl` && cargoSelect) cargoSelect.value = `Xalqaro (TIR)`;
+
+      updatePostPreview();
+      saveState();
+    }
+
+    function updatePostPreview() {
+      const box = document.getElementById(`tg-live-preview`);
+      if (!box) return;
+      const mode = appState.postMode || `cargo`;
+      const route = document.getElementById(`post-route`)?.value.trim() || `Toshkent — Samarqand`;
+      const cargoType = document.getElementById(`post-cargo-type`)?.value || `Oziq-ovqat / Tovar`;
+      const truckType = document.getElementById(`post-truck-type`)?.value || `Tent (90-120 kub)`;
+      const weight = document.getElementById(`post-weight`)?.value.trim() || `20 tonna, 86 kub`;
+      const plate = document.getElementById(`post-plate`)?.value.trim() || `01 A 777 AA`;
+      const price = document.getElementById(`post-price`)?.value.trim() || `Kelishiladi`;
+      const note = document.getElementById(`post-note`)?.value.trim() || ``;
+      const urgent = document.getElementById(`post-urgent`)?.checked;
+
+      const urgentLine = urgent ? `SHOSHILINCH!\n` : ``;
+      const noteLine = note ? `\nIzoh: ${note}` : ``;
+      let header = `YANGI YUK E'LONI`;
+      if (mode === `driver`) header = `YANGI BO'SH FURA`;
+      if (mode === `return`) header = `BO'SH FURA (QAYTISH REYSI)`;
+      if (mode === `intl`) header = `XALQARO YUK E'LONI (TIR)`;
+
+      if (mode === `driver`) {
+        box.textContent = `${urgentLine}${header}\n\nYo'nalish: ${route}\nFura turi: ${truckType}\nRaqami: ${plate}\nNarx: ${price}\nHujjatlari tekshirilgan${noteLine}\n\nBand qilish uchun logist: ${appState.settings.adminPhone}`;
+      } else if (mode === `return`) {
+        box.textContent = `${urgentLine}${header}\n\nFura: ${truckType}\nYo'nalish: ${route}\nHajm/Vazn: ${weight}\nNarx: ${price}${noteLine}\n\nLogist admin: ${appState.settings.adminPhone}`;
+      } else {
+        box.textContent = `${urgentLine}${header}\n\nMarshrut: ${route}\nYuk turi: ${cargoType}\nVazni/hajmi: ${weight}\nKerakli fura: ${truckType}\nSumma: ${price}${noteLine}\n\nYukni olish uchun logist: ${appState.settings.adminPhone}`;
+      }
+    }
+
+    function submitListingForm(e) {
+      e.preventDefault();
+      const routeEl = document.getElementById(`post-route`);
+      const phoneEl = document.getElementById(`post-phone`);
+      const plateEl = document.getElementById(`post-plate`);
+      const errRoute = document.getElementById(`err-post-route`);
+      const errPhone = document.getElementById(`err-post-phone`);
+      const errPlate = document.getElementById(`err-post-plate`);
+
+      if (errRoute) errRoute.textContent = ``;
+      if (errPhone) errPhone.textContent = ``;
+      if (errPlate) errPlate.textContent = ``;
+      if (routeEl) routeEl.classList.remove(`is-error`);
+      if (phoneEl) phoneEl.classList.remove(`is-error`);
+      if (plateEl) plateEl.classList.remove(`is-error`);
+
+      const routeVal = routeEl ? routeEl.value.trim() : ``;
+      const phoneVal = phoneEl ? phoneEl.value.trim() : ``;
+      const plateVal = plateEl ? plateEl.value.trim() : ``;
+
+      let hasErr = false;
+      if (routeVal.length < 3) {
+        if (errRoute) errRoute.textContent = `Marshrutni kiriting (kamida 3 ta belgi).`;
+        if (routeEl) routeEl.classList.add(`is-error`);
+        hasErr = true;
+      }
+      if (phoneVal.replace(/\D/g, ``).length < 9) {
+        if (errPhone) errPhone.textContent = `To'g'ri telefon raqamini kiriting.`;
+        if (phoneEl) phoneEl.classList.add(`is-error`);
+        hasErr = true;
+      }
+      if (appState.postMode === `driver` && plateVal.length < 4) {
+        if (errPlate) errPlate.textContent = `Fura davlat raqamini kiriting.`;
+        if (plateEl) plateEl.classList.add(`is-error`);
+        hasErr = true;
+      }
+      if (hasErr) return;
+
+      const truckType = document.getElementById(`post-truck-type`)?.value || `Tent (90-120 kub)`;
+      const cargoType = document.getElementById(`post-cargo-type`)?.value || `Oziq-ovqat / Tovar`;
+      const weightRaw = document.getElementById(`post-weight`)?.value.trim() || `20 tonna`;
+      const priceRaw = document.getElementById(`post-price`)?.value.trim() || `Kelishiladi`;
+      const noteRaw = document.getElementById(`post-note`)?.value.trim() || `Yangi e'lon`;
+      const urgent = Boolean(document.getElementById(`post-urgent`)?.checked);
+
+      const numMatch = priceRaw.replace(/[\s,]/g, ``).match(/\d+/);
+      let priceUzs = 0;
+      if (numMatch) {
+        const val = Number(numMatch[0]);
+        priceUzs = priceRaw.includes(`$`) ? val * 12800 : val;
+      }
+      const weightMatch = weightRaw.match(/\d+/);
+      const weightTons = weightMatch ? Number(weightMatch[0]) : 20;
+
+      let newTitle = ``;
+      if (appState.postMode === `driver` || appState.postMode === `return`) {
+        const nextId = appState.trucks.reduce(function(m, x) { return Math.max(m, x.id); }, 200) + 1;
+        appState.trucks.unshift({
+          id: nextId,
+          kind: `truck`,
+          route: routeVal,
+          truckType: truckType,
+          plate: appState.postMode === `return` ? `Qaytish reysi` : plateVal,
+          driverName: appState.profile.name,
+          driverUid: appState.profile.uid,
+          weightTons: weightTons,
+          volumeM3: 90,
+          priceUzs: priceUzs,
+          priceText: priceRaw,
+          phone: phoneVal,
+          isReturn: appState.postMode === `return`,
+          docsVerified: true,
+          urgent: urgent,
+          status: `faol`,
+          hoursAgo: 0
+        });
+        newTitle = `FURA #${nextId}: ${routeVal}`;
+      } else {
+        const nextId = appState.cargos.reduce(function(m, x) { return Math.max(m, x.id); }, 400) + 1;
+        appState.cargos.unshift({
+          id: nextId,
+          kind: `cargo`,
+          route: routeVal,
+          cargoType: appState.postMode === `intl` ? `Xalqaro (TIR)` : cargoType,
+          weightTons: weightTons,
+          volumeM3: 86,
+          truckNeeded: truckType,
+          priceUzs: priceUzs,
+          priceText: priceRaw,
+          location: noteRaw,
+          phone: phoneVal,
+          ownerName: appState.profile.name,
+          ownerUid: appState.profile.uid,
+          isIntl: appState.postMode === `intl`,
+          urgent: urgent,
+          status: `faol`,
+          hoursAgo: 0
+        });
+        newTitle = `${appState.postMode === 'intl' ? 'TIR' : 'YUK'} #${nextId}: ${routeVal}`;
+      }
+
+      appState.repostQueue.unshift({
+        id: Date.now(),
+        title: newTitle,
+        remaining: appState.settings.repostMax || 4,
+        nextHours: appState.settings.repostHours || 12
+      });
+
+      const statusBox = document.getElementById(`post-form-status`);
+      if (statusBox) statusBox.textContent = `E'lon muvaffaqiyatli qo'shildi va repost navbatiga joylandi!`;
+
+      resetPostForm();
+      renderEverything();
+      saveState();
+      switchView(`board`);
+      showToast(`✅ ${newTitle} e'loni qabul qilindi!`);
+    }
+
+    function resetPostForm() {
+      const ids = [`post-route`, `post-weight`, `post-plate`, `post-price`, `post-note`];
+      ids.forEach(function(id) {
+        const el = document.getElementById(id);
+        if (el) el.value = ``;
+      });
+      const urg = document.getElementById(`post-urgent`);
+      if (urg) urg.checked = false;
+      updatePostPreview();
+    }
+
+    /* ==============================================================
+       SERVICES, VIP, AD & PROFILE (VIEW 3)
+       ============================================================== */
+    function renderProfile() {
+      const p = appState.profile;
+      const elName = document.getElementById(`profile-user-name`);
+      const elUid = document.getElementById(`profile-uid`);
+      const elPhone = document.getElementById(`profile-phone`);
+      const elVip = document.getElementById(`profile-vip-badge`);
+      const elBal = document.getElementById(`profile-balance`);
+      const elRef = document.getElementById(`ref-link-text`);
+
+      if (elName) elName.textContent = p.name;
+      if (elUid) elUid.textContent = p.uid;
+      if (elPhone) elPhone.textContent = p.phone;
+      if (elVip) {
+        elVip.innerHTML = p.vipDays > 0
+          ? `<span class="tag tag-success">VIP Faol (${p.vipDays} kun)</span>`
+          : `Oddiy foydalanuvchi`;
+      }
+      if (elBal) elBal.textContent = `${Number(p.balance).toLocaleString('en-US')} so'm`;
+      if (elRef) elRef.textContent = `t.me/YukMarkaziBot?start=ref_${p.uid}`;
+    }
+
+    function copyReferralLink() {
+      copyText(`t.me/YukMarkaziBot?start=ref_${appState.profile.uid}`);
+    }
+
+    function simulateReferralBonus() {
+      appState.profile.balance += 15000;
+      appState.profile.referrals += 1;
+      appState.memberCount += 1;
+      renderProfile();
+      updateSubscriptionUi();
+      renderOwnerKpis();
+      saveState();
+      showToast(`🎉 Taklif bonusi: +15,000 so'm balansga qo'shildi!`);
+    }
+
+    function requestVipPlan(planName, days, price) {
+      const id = `V-${Math.floor(100 + Math.random() * 900)}`;
+      appState.vipReceipts.unshift({
+        id: id,
+        uid: appState.profile.uid,
+        userName: appState.profile.name,
+        plan: `${planName} (${days} kun)`,
+        amount: `${price.toLocaleString('en-US')} so'm`,
+        status: `pending`
+      });
+      renderOwnerVipReceipts();
+      updateAdminBadge();
+      saveState();
+      showToast(`Chek Asosiy Adminga (8724843785) yuborildi!`);
+    }
+
+    function submitAdRequest() {
+      const txtEl = document.getElementById(`ad-post-text`);
+      const val = txtEl ? txtEl.value.trim() : ``;
+      if (val.length < 5) {
+        showToast(`Iltimos, kamida 5 ta belgidan iborat reklama matnini kiriting.`);
+        return;
+      }
+      const id = `R-${Math.floor(400 + Math.random() * 500)}`;
+      appState.logistRequests.unshift({
+        id: id,
+        type: `Reklama cheki`,
+        from: `${appState.profile.name} (ID: ${appState.profile.uid})`,
+        detail: `${val} · 200,000 so'm`,
+        status: `pending`
+      });
+      if (txtEl) txtEl.value = ``;
+      renderLogistRequests();
+      updateAdminBadge();
+      saveState();
+      showToast(`Reklama so'rovi Logist Adminga (9199359305) yuborildi!`);
+    }
+
+    /* ==============================================================
+       DISPATCHER & ADMIN PANEL (VIEW 4)
+       ============================================================== */
+    function setAdminSection(section) {
+      appState.adminSection = section;
+      renderAdminSectionTabs();
+      if (section === `owner`) {
+        setTimeout(renderOwnerChart, 30);
+      }
+      saveState();
+    }
+
+    function renderAdminSectionTabs() {
+      const isOwner = appState.adminSection === `owner`;
+      const tLog = document.getElementById(`adm-tab-logist`);
+      const tOwn = document.getElementById(`adm-tab-owner`);
+      const pLog = document.getElementById(`admin-logist-panel`);
+      const pOwn = document.getElementById(`admin-owner-panel`);
+
+      if (tLog) tLog.classList.toggle(`is-active`, !isOwner);
+      if (tOwn) tOwn.classList.toggle(`is-active`, isOwner);
+      if (pLog) pLog.style.display = isOwner ? `none` : `block`;
+      if (pOwn) pOwn.style.display = isOwner ? `block` : `none`;
+    }
+
+    function updateAdminBadge() {
+      const pending = appState.vipReceipts.filter(function(x) { return x.status === `pending`; }).length
+        + appState.logistRequests.filter(function(x) { return x.status === `pending`; }).length;
+      const badge = document.getElementById(`badge-admin-pending`);
+      if (badge) badge.textContent = String(pending);
+}
+
+    function renderLogistTable() {
+      const tbody = document.getElementById(`logist-listings-tbody`);
+      if (!tbody) return;
+      const filterStatus = document.getElementById(`admin-status-filter`)?.value || `all`;
+      const allItems = appState.cargos.concat(appState.trucks).filter(function(item) {
+        return filterStatus === `all` || item.status === filterStatus;
+      });
+
+      tbody.innerHTML = allItems.map(function(item) {
+        const isCargo = item.kind === `cargo`;
+        const typeLabel = isCargo ? (item.isIntl ? `TIR` : `Yuk`) : `Fura`;
+        return `
+          <tr>
+            <td class="num-col">#${item.id}</td>
+            <td><span class="tag tag-neutral">${typeLabel}</span></td>
+            <td>
+              <strong>${escapeHtml(item.route)}</strong>
+              <div class="helper">${escapeHtml(isCargo ? item.ownerName : item.driverName)} · ${escapeHtml(item.phone)}</div>
+            </td>
+            <td class="is-mono">${escapeHtml(formatPrice(item))}</td>
+            <td>
+              <select class="select" style="min-height:36px; min-width:130px;" onchange="changeItemStatus('${item.kind}', ${item.id}, this.value)">
+                <option value="faol" ${item.status === 'faol' ? 'selected' : ''}>Faol</option>
+                <option value="jarayonda" ${item.status === 'jarayonda' ? 'selected' : ''}>Jarayonda</option>
+                <option value="yakunlandi" ${item.status === 'yakunlandi' ? 'selected' : ''}>Yakunlandi</option>
+                <option value="arxiv" ${item.status === 'arxiv' ? 'selected' : ''}>Arxiv</option>
+              </select>
+            </td>
+            <td>
+              <button type="button" class="btn btn-ghost btn-sm" onclick="openContactDrawer('${item.kind}', ${item.id})">
+                <i class="ti ti-message"></i> Javob
+              </button>
+            </td>
+          </tr>
+        `;
+      }).join(``);
+
+      populateMatcherSelects();
+    }
+
+    function changeItemStatus(kind, id, newStatus) {
+      const list = kind === `cargo` ? appState.cargos : appState.trucks;
+      const item = list.find(function(x) { return x.id === id; });
+      if (item) {
+        item.status = newStatus;
+        renderBoardKpis();
+        renderBoardListings();
+        populateMatcherSelects();
+        saveState();
+        showToast(`#${id} statusi "${newStatus}" ga o'zgartirildi.`);
+      }
+    }
+
+    function populateMatcherSelects() {
+      const cargoSel = document.getElementById(`match-cargo-select`);
+      const truckSel = document.getElementById(`match-truck-select`);
+      if (cargoSel) {
+        const activeCargos = appState.cargos.filter(function(c) { return c.status === `faol`; });
+        cargoSel.innerHTML = activeCargos.length
+          ? activeCargos.map(function(c) { return `<option value="${c.id}">YUK #${c.id}: ${escapeHtml(c.route)} (${escapeHtml(c.truckNeeded)})</option>`; }).join(``)
+          : `<option value="">Faol yuk yo'q</option>`;
+      }
+      if (truckSel) {
+        const activeTrucks = appState.trucks.filter(function(t) { return t.status === `faol`; });
+        truckSel.innerHTML = activeTrucks.length
+          ? activeTrucks.map(function(t) { return `<option value="${t.id}">FURA #${t.id}: ${escapeHtml(t.route)} (${escapeHtml(t.truckType)})</option>`; }).join(``)
+          : `<option value="">Bo'sh fura yo'q</option>`;
+      }
+      renderMatchHistory();
+    }
+
+    function connectCargoAndTruck() {
+      const cid = Number(document.getElementById(`match-cargo-select`)?.value || 0);
+      const tid = Number(document.getElementById(`match-truck-select`)?.value || 0);
+      const cargo = appState.cargos.find(function(c) { return c.id === cid; });
+      const truck = appState.trucks.find(function(t) { return t.id === tid; });
+      if (!cargo || !truck) {
+        showToast(`Bog'lash uchun faol yuk va fura tanlang.`);
+        return;
+      }
+      cargo.status = `jarayonda`;
+      truck.status = `jarayonda`;
+      const now = new Date();
+      const hhmm = `${String(now.getHours()).padStart(2, '0')}:${String(now.getMinutes()).padStart(2, '0')}`;
+      appState.matches.unshift({
+        id: `M-${Date.now()}`,
+        cargoLabel: `YUK #${cargo.id} (${cargo.route})`,
+        truckLabel: `FURA #${truck.id} (${truck.plate})`,
+        time: hhmm
+      });
+      renderLogistTable();
+      renderBoardListings();
+      renderBoardKpis();
+      saveState();
+      showToast(`✅ YUK #${cargo.id} va FURA #${truck.id} muvaffaqiyatli bog'landi!`);
+    }
+
+    function renderMatchHistory() {
+      const box = document.getElementById(`match-history-list`);
+      if (!box) return;
+      box.innerHTML = appState.matches.slice(0, 4).map(function(m) {
+        return `<div class="helper" style="padding:var(--space-xs) 0;"><strong>${m.time}</strong> · ${escapeHtml(m.cargoLabel)} ↔ ${escapeHtml(m.truckLabel)}</div>`;
+      }).join(``);
+    }
+
+    function renderLogistRequests() {
+      const box = document.getElementById(`logist-requests-list`);
+      if (!box) return;
+      box.innerHTML = appState.logistRequests.map(function(req) {
+        const badge = req.status === `approved`
+          ? `<span class="tag tag-success">Tasdiqlandi</span>`
+          : req.status === `rejected`
+            ? `<span class="tag tag-error">Rad etildi</span>`
+            : `<span class="tag tag-warning">Kutilmoqda</span>`;
+        const actions = req.status === `pending` ? `
+          <div style="display:flex; gap:var(--space-xs); margin-top:var(--space-xs);">
+            <button type="button" class="btn btn-primary btn-sm" onclick="decideLogistRequest('${req.id}', 'approved')">Tasdiqlash</button>
+            <button type="button" class="btn btn-ghost btn-sm" onclick="decideLogistRequest('${req.id}', 'rejected')">Rad etish</button>
+          </div>
+        ` : ``;
+        return `
+          <div style="padding:var(--space-sm) 0; border-bottom:var(--rule);">
+            <div style="display:flex; justify-content:space-between; align-items:center; gap:var(--space-xs);">
+              <strong>${escapeHtml(req.type)}</strong>
+              ${badge}
+            </div>
+            <div class="helper">${escapeHtml(req.from)}</div>
+            <div style="font-size:0.875rem;">${escapeHtml(req.detail)}</div>
+            ${actions}
+          </div>
+        `;
+      }).join(``);
+    }
+
+    function decideLogistRequest(id, status) {
+      const item = appState.logistRequests.find(function(x) { return x.id === id; });
+      if (item) {
+        item.status = status;
+        renderLogistRequests();
+        updateAdminBadge();
+        saveState();
+        showToast(`So'rov holati yangilandi.`);
+      }
+    }
+
+    /* ==============================================================
+       OWNER ADMIN WORKSPACE (8724843785)
+       ============================================================== */
+    function renderOwnerKpis() {
+      const elU = document.getElementById(`owner-kpi-users`);
+      const elB = document.getElementById(`owner-kpi-blocked`);
+      const elG = document.getElementById(`owner-kpi-groups`);
+      const elV = document.getElementById(`owner-kpi-vips`);
+      const elR = document.getElementById(`owner-kpi-repost`);
+
+      if (elU) elU.textContent = appState.memberCount.toLocaleString(`en-US`);
+      if (elB) elB.textContent = `Bloklaganlar: ${appState.blockedCount}`;
+      if (elG) elG.textContent = String(appState.groupsCount);
+      if (elV) elV.textContent = String(appState.vipCount);
+      if (elR) elR.textContent = String(appState.repostQueue.length);
+    }
+
+    function renderOwnerRepostTable() {
+      const tbody = document.getElementById(`owner-repost-tbody`);
+      if (!tbody) return;
+      tbody.innerHTML = appState.repostQueue.map(function(r) {
+        return `
+          <tr>
+            <td><strong>${escapeHtml(r.title)}</strong></td>
+            <td class="num-col">${r.remaining}x</td>
+            <td class="is-mono">${r.nextHours} soatdan keyin</td>
+            <td style="display:flex; gap:var(--space-xs);">
+              <button type="button" class="btn btn-secondary btn-sm" onclick="triggerRepostNow(${r.id})">Hozir repost</button>
+              <button type="button" class="btn btn-ghost btn-sm" onclick="removeFromRepost(${r.id})">O'chirish</button>
+            </td>
+          </tr>
+        `;
+      }).join(``);
+    }
+
+    function triggerRepostNow(id) {
+      const item = appState.repostQueue.find(function(x) { return x.id === id; });
+      if (!item) return;
+      if (item.remaining > 1) {
+        item.remaining -= 1;
+        item.nextHours = appState.settings.repostHours || 12;
+      } else {
+        appState.repostQueue = appState.repostQueue.filter(function(x) { return x.id !== id; });
+      }
+      renderOwnerRepostTable();
+      renderOwnerKpis();
+      saveState();
+      showToast(`Kanalga qayta chop etildi: ${item.title}`);
+    }
+
+    function removeFromRepost(id) {
+      appState.repostQueue = appState.repostQueue.filter(function(x) { return x.id !== id; });
+      renderOwnerRepostTable();
+      renderOwnerKpis();
+      saveState();
+      showToast(`Navbatdan o'chirildi.`);
+    }
+
+    function renderOwnerVipReceipts() {
+      const box = document.getElementById(`owner-vip-receipts`);
+      if (!box) return;
+      box.innerHTML = appState.vipReceipts.map(function(v) {
+        const badge = v.status === `approved`
+          ? `<span class="tag tag-success">TASDIQLANDI</span>`
+          : v.status === `rejected`
+            ? `<span class="tag tag-error">RAD ETILDI</span>`
+            : `<span class="tag tag-warning">Tekshiruvda</span>`;
+        const btns = v.status === `pending` ? `
+          <div style="display:flex; gap:var(--space-xs); margin-top:var(--space-xs);">
+            <button type="button" class="btn btn-primary btn-sm" onclick="decideVipReceipt('${v.id}', 'approved')">Tasdiqlash</button>
+            <button type="button" class="btn btn-danger btn-sm" onclick="decideVipReceipt('${v.id}', 'rejected')">Rad etish</button>
+          </div>
+        ` : ``;
+        return `
+          <div style="padding:var(--space-sm) 0; border-bottom:var(--rule);">
+            <div style="display:flex; justify-content:space-between; align-items:center;">
+              <strong>${escapeHtml(v.userName)} (ID: ${escapeHtml(v.uid)})</strong>
+              ${badge}
+            </div>
+            <div class="helper">${escapeHtml(v.plan)} · ${escapeHtml(v.amount)}</div>
+            ${btns}
+          </div>
+        `;
+      }).join(``);
+    }
+
+    function decideVipReceipt(id, status) {
+      const item = appState.vipReceipts.find(function(x) { return x.id === id; });
+      if (!item) return;
+      item.status = status;
+      if (status === `approved`) {
+        appState.vipCount += 1;
+        if (item.uid === appState.profile.uid) {
+          appState.profile.vipDays += item.plan.includes(`30`) ? 30 : 1;
+        }
+      }
+      renderOwnerVipReceipts();
+      renderOwnerKpis();
+      renderProfile();
+      updateAdminBadge();
+      saveState();
+      showToast(status === `approved` ? `✅ VIP tasdiqlandi!` : `❌ VIP cheki rad etildi.`);
+    }
+
+    function ownerGrantVip() {
+      const uid = document.getElementById(`owner-target-uid`)?.value.trim();
+      const days = Number(document.getElementById(`owner-vip-days`)?.value || 30);
+      if (!uid) return;
+      if (uid === appState.profile.uid) appState.profile.vipDays += days;
+      appState.vipCount += 1;
+      renderOwnerKpis();
+      renderProfile();
+      saveState();
+      showToast(`🎉 ID ${uid} ga ${days} kunlik VIP berildi!`);
+    }
+
+    function ownerAddBalance() {
+      const uid = document.getElementById(`owner-target-uid`)?.value.trim();
+      const amt = Number(document.getElementById(`owner-bal-amount`)?.value || 0);
+      if (!uid || amt <= 0) return;
+      if (uid === appState.profile.uid) appState.profile.balance += amt;
+      renderProfile();
+      saveState();
+      showToast(`💰 ID ${uid} hisobiga +${amt.toLocaleString('en-US')} so'm qo'shildi!`);
+    }
+
+    function ownerSendBroadcast() {
+      const txtEl = document.getElementById(`owner-broadcast-text`);
+      const resEl = document.getElementById(`owner-broadcast-result`);
+      const txt = txtEl ? txtEl.value.trim() : ``;
+      if (txt.length < 3) {
+        if (resEl) resEl.textContent = `Xabar matnini kiriting.`;
+        return;
+      }
+      const sent = appState.memberCount - appState.blockedCount;
+      if (resEl) resEl.textContent = `Yetkazildi: ${sent.toLocaleString('en-US')} ta · Bloklagan: ${appState.blockedCount} ta`;
+      if (txtEl) txtEl.value = ``;
+      showToast(`📣 Ommaviy xabar ${sent.toLocaleString('en-US')} foydalanuvchiga yuborildi!`);
+    }
+
+    function renderOwnerChart() {
+      const canvas = document.getElementById(`admin-activity-chart`);
+      if (!canvas || typeof Chart === `undefined`) return;
+      const styles = getComputedStyle(document.documentElement);
+      const col1 = styles.getPropertyValue(`--data-1`).trim() || `#0f62fe`;
+      const col2 = styles.getPropertyValue(`--data-2`).trim() || `#6929c4`;
+      const gridCol = styles.getPropertyValue(`--outline-variant`).trim() || `#e0e0e0`;
+      const tickCol = styles.getPropertyValue(`--on-surface-variant`).trim() || `#525252`;
+
+      if (activityChartInstance) {
+        activityChartInstance.destroy();
+      }
+      activityChartInstance = new Chart(canvas, {
+        type: `bar`,
+        data: {
+          labels: [`00:00`, `04:00`, `08:00`, `12:00`, `16:00`, `20:00`, `Hozir`],
+          datasets: [
+            {
+              label: `Yuk e'lonlari`,
+              data: [6, 9, 18, 24, 21, 16, appState.cargos.length],
+              backgroundColor: col1,
+              borderRadius: 0
+            },
+            {
+              label: `Fura e'lonlari`,
+              data: [4, 7, 14, 17, 15, 11, appState.trucks.length],
+              backgroundColor: col2,
+              borderRadius: 0
+            }
+          ]
+        },
+        options: {
+          responsive: true,
+          maintainAspectRatio: false,
+          plugins: {
+            legend: { position: `top`, align: `start`, labels: { boxWidth: 12, color: tickCol } }
+          },
+          scales: {
+            x: { grid: { display: false }, ticks: { color: tickCol } },
+            y: { beginAtZero: true, grid: { color: gridCol }, ticks: { color: tickCol } }
+          }
+        }
+      });
+    }
+
+    /* ==============================================================
+       CONTACT DRAWER (LOGIST ADMIN + QUICK CHAT)
+       ============================================================== */
+    function openContactDrawer(kind, id) {
+      const list = kind === `cargo` ? appState.cargos : appState.trucks;
+      const item = list.find(function(x) { return x.id === id; });
+      if (!item) return;
+      activeDrawerItem = item;
+
+      const sumEl = document.getElementById(`drawer-listing-summary`);
+      const phEl = document.getElementById(`drawer-logist-phone`);
+      if (phEl) phEl.textContent = appState.settings.adminPhone;
+      if (sumEl) {
+        sumEl.innerHTML = `
+          <span class="label">${kind === 'cargo' ? 'YUK' : 'FURA'} #${item.id} · ${escapeHtml(item.status.toUpperCase())}</span>
+          <div style="font-weight:600; margin:var(--space-xs) 0;">${escapeHtml(item.route)}</div>
+          <div class="helper">Mijoz: ${escapeHtml(item.ownerName || item.driverName)} · ${escapeHtml(item.phone)}</div>
+          <div class="helper">Narx: <strong>${escapeHtml(formatPrice(item))}</strong> · ${formatWeight(item)}</div>
+        `;
+      }
+
+      renderDrawerThread();
+      const bd = document.getElementById(`contact-drawer-backdrop`);
+      if (bd) bd.classList.add(`is-open`);
+    }
+
+    function closeContactDrawer() {
+      const bd = document.getElementById(`contact-drawer-backdrop`);
+      if (bd) bd.classList.remove(`is-open`);
+    }
+
+    function closeContactDrawerOnBackdrop(e) {
+      if (e.target && e.target.id === `contact-drawer-backdrop`) {
+        closeContactDrawer();
+      }
+    }
+
+    function renderDrawerThread() {
+      const box = document.getElementById(`drawer-thread`);
+      if (!box) return;
+      box.innerHTML = `<span class="label" style="margin-bottom:var(--space-xs);">So'nggi xabarlar</span>` +
+        appState.messages.slice(-5).map(function(m) {
+          return `<div style="padding:var(--space-xs) 0; border-bottom:var(--rule); font-size:0.875rem;"><strong>${escapeHtml(m.sender)}</strong> <span class="helper">(${m.time})</span>: ${escapeHtml(m.text)}</div>`;
+        }).join(``);
+    }
+
+    function sendDrawerMessage(e) {
+      e.preventDefault();
+      const inp = document.getElementById(`drawer-msg-input`);
+      const txt = inp ? inp.value.trim() : ``;
+      if (!txt) return;
+      const now = new Date();
+      const hhmm = `${String(now.getHours()).padStart(2, '0')}:${String(now.getMinutes()).padStart(2, '0')}`;
+      const sender = appState.role === `logist` ? `Logist Admin` : appState.profile.name;
+      const tag = activeDrawerItem ? `[#${activeDrawerItem.id}] ` : ``;
+      appState.messages.push({ sender: sender, text: `${tag}${txt}`, time: hhmm });
+      if (inp) inp.value = ``;
+      renderDrawerThread();
+      saveState();
+      showToast(`Xabar yuborildi!`);
+    }
+
+    /* ==============================================================
+       SETTINGS (VIEW 5)
+       ============================================================== */
+    function updateSetting(key, val) {
+      appState.settings[key] = val;
+      if (key === `density`) updateDensityButtonText();
+      if (key === `refreshIntervalSec`) startAutoRefreshLoop();
+      updateSubscriptionUi();
+      renderBoardListings();
+      renderLogistTable();
+      updatePostPreview();
+      saveState();
+      showToast(`Sozlama saqlandi.`);
+    }
+
+    function toggleBooleanSetting(key) {
+      appState.settings[key] = !appState.settings[key];
+      syncSwitchUi();
+      updateSubscriptionUi();
+      saveState();
+      showToast(`Sozlama yangilandi.`);
+    }
+
+    function syncSwitchUi() {
+      const s = appState.settings;
+      const map = {
+        'sw-notif-loads': s.notifLoads,
+        'sw-notif-urgent': s.notifUrgent,
+        'sw-notif-repost': s.notifRepost,
+        'sw-forced-sub': s.forcedSub
+      };
+      Object.keys(map).forEach(function(id) {
+        const el = document.getElementById(id);
+        if (el) el.classList.toggle(`is-on`, Boolean(map[id]));
+      });
+    }
+
+    function syncAllControlsFromState() {
+      const s = appState.settings;
+      const setVal = function(id, v) {
+        const el = document.getElementById(id);
+        if (el) el.value = v;
+      };
+      setVal(`role-switcher`, appState.role || `user`);
+      setVal(`set-lang-select`, appState.lang || `uz`);
+      setVal(`set-currency`, s.currency || `UZS`);
+      setVal(`set-unit`, s.weightUnit || `tonna`);
+      setVal(`set-density`, s.density || `detailed`);
+      setVal(`set-refresh`, String(s.refreshIntervalSec ?? 30));
+      setVal(`set-repost-hours`, String(s.repostHours || 12));
+      setVal(`set-repost-max`, String(s.repostMax || 4));
+      setVal(`set-channel-handle`, s.channel || `@lagistika001`);
+      setVal(`set-admin-phone`, s.adminPhone || `+998 77 613 12 03`);
+      setVal(`set-logist-user`, s.logistDisplay || `@Dispechir_admin (ID: 9199359305)`);
+      syncSwitchUi();
+      applyTranslations();
+      setBoardFeed(appState.boardFeed || `all`);
+      setPostMode(appState.postMode || `cargo`);
+      renderAdminSectionTabs();
+      switchView(appState.activeView || `board`);
+    }
+
+    function exportAllDataCsv() {
+      const rows = [[`ID`, `Tur`, `Yo'nalish`, `Fura/Yuk`, `Vazn(t)`, `Narx`, `Telefon`, `Status`]];
+      appState.cargos.forEach(function(c) {
+        rows.push([c.id, c.isIntl ? `TIR` : `Yuk`, c.route, c.truckNeeded, c.weightTons, c.priceText, c.phone, c.status]);
+      });
+      appState.trucks.forEach(function(t) {
+        rows.push([t.id, t.isReturn ? `Qaytish` : `Fura`, t.route, t.truckType, t.weightTons, t.priceText, t.phone, t.status]);
+      });
+      const csv = rows.map(function(r) {
+        return r.map(function(cell) { return `"${String(cell).replace(/"/g, '""')}"`; }).join(`,`);
+      }).join(`\n`);
+
+      if (window.notebookAppApi && typeof window.notebookAppApi.triggerFileDownload === `function`) {
+        window.notebookAppApi.triggerFileDownload({
+          content: csv,
+          contentType: `text/csv`,
+          encoding: `UTF-8`,
+          filename: `yuk-markazi-24h.csv`
+        });
+        showToast(`CSV fayl yuklab olindi!`);
+      } else {
+        copyText(csv);
+      }
+    }
+
+    function resetAppData(btn) {
+      if (btn.dataset.armed !== `true`) {
+        btn.dataset.armed = `true`;
+        btn.textContent = `Tasdiqlash uchun yana bosing`;
+        setTimeout(function() {
+          btn.dataset.armed = `false`;
+          btn.innerHTML = `<i class="ti ti-rotate"></i> Standart holatga qaytarish`;
+        }, 4000);
+        return;
+      }
+      btn.dataset.armed = `false`;
+      btn.innerHTML = `<i class="ti ti-rotate"></i> Standart holatga qaytarish`;
+      appState = buildDefaultState();
+      syncAllControlsFromState();
+      renderEverything();
+      saveState();
+      showToast(`Barcha ma'lumotlar standart holatga qaytarildi.`);
+    }
+
+    /* ==============================================================
+       MASTER RENDER & INIT
+       ============================================================== */
+    function renderEverything() {
+      renderBoardKpis();
+      renderBoardListings();
+      updatePostPreview();
+      renderProfile();
+      renderLogistTable();
+      renderLogistRequests();
+      renderOwnerKpis();
+      renderOwnerRepostTable();
+      renderOwnerVipReceipts();
+      updateAdminBadge();
+      updateSubscriptionUi();
+    }
+
+    document.addEventListener(`DOMContentLoaded`, function() {
+      loadInitialState();
+    });
   </script>
 </body>
 </html>
-
