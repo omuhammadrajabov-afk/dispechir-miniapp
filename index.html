@@ -6,6 +6,7 @@
   <meta name="artifact-type" content="tool">
   <meta name="design-style" content="showroom">
   <title>Yuk Markazi — Logistika Mini Ilovasi</title>
+  <script src="https://telegram.org/js/telegram-web-app.js"></script>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@400;500;600;700&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
@@ -447,7 +448,8 @@
     .btn-primary:hover:not(:disabled) {
       background: color-mix(in srgb, var(--primary) 88%, var(--on-surface));
     }
-.btn-secondary {
+
+    .btn-secondary {
       background: var(--surface-container);
       color: var(--on-surface);
     }
@@ -1047,7 +1049,7 @@
       -webkit-backdrop-filter: blur(18px);
       box-shadow: var(--nav-shadow);
       border-top: 1px solid var(--outline-variant);
-padding: 6px var(--space-xs) calc(6px + env(safe-area-inset-bottom, 0px));
+      padding: 6px var(--space-xs) calc(6px + env(safe-area-inset-bottom, 0px));
       display: grid;
       grid-template-columns: repeat(5, minmax(0, 1fr));
       gap: 2px;
@@ -1281,11 +1283,11 @@ padding: 6px var(--space-xs) calc(6px + env(safe-area-inset-bottom, 0px));
 
         <div class="chips-scroll" role="group" aria-label="E'lon turlari filtri">
           <button type="button" class="chip is-active" id="filter-all" onclick="setFeedFilter('all')">Barchasi</button>
-          <button type="button" class="chip" id="filter-yuk" onclick="setFeedFilter('yuk')">📦 Yuklar</button>
-          <button type="button" class="chip" id="filter-mashina" onclick="setFeedFilter('mashina')">🚛 Furalar</button>
-          <button type="button" class="chip" id="filter-qaytish" onclick="setFeedFilter('qaytish')">🔄 Qaytish</button>
-          <button type="button" class="chip" id="filter-xalqaro" onclick="setFeedFilter('xalqaro')">🌍 Xalqaro (TIR)</button>
-          <button type="button" class="chip" id="filter-urgent" onclick="setFeedFilter('urgent')">🔥 Shoshilinch</button>
+          <button type="button" class="chip" id="filter-yuk" onclick="setFeedFilter('yuk')">Yuklar</button>
+          <button type="button" class="chip" id="filter-mashina" onclick="setFeedFilter('mashina')">Furalar</button>
+          <button type="button" class="chip" id="filter-qaytish" onclick="setFeedFilter('qaytish')">Qaytish</button>
+          <button type="button" class="chip" id="filter-xalqaro" onclick="setFeedFilter('xalqaro')">Xalqaro (TIR)</button>
+          <button type="button" class="chip" id="filter-urgent" onclick="setFeedFilter('urgent')">Shoshilinch</button>
         </div>
 
         <div id="feed-container" class="feed-list"></div>
@@ -1300,16 +1302,16 @@ padding: 6px var(--space-xs) calc(6px + env(safe-area-inset-bottom, 0px));
         </div>
 
         <div class="segmented" role="group" aria-label="E'lon rejimini tanlash">
-          <button type="button" class="seg-btn is-active" id="mode-btn-yuk" onclick="setPostMode('yuk')">📦 Yuk</button>
-          <button type="button" class="seg-btn" id="mode-btn-mashina" onclick="setPostMode('mashina')">🚛 Fura</button>
-          <button type="button" class="seg-btn" id="mode-btn-qaytish" onclick="setPostMode('qaytish')">🔄 Qaytish</button>
-          <button type="button" class="seg-btn" id="mode-btn-xalqaro" onclick="setPostMode('xalqaro')">🌍 TIR</button>
+          <button type="button" class="seg-btn is-active" id="mode-btn-yuk" onclick="setPostMode('yuk')">Yuk</button>
+          <button type="button" class="seg-btn" id="mode-btn-mashina" onclick="setPostMode('mashina')">Fura</button>
+          <button type="button" class="seg-btn" id="mode-btn-qaytish" onclick="setPostMode('qaytish')">Qaytish</button>
+          <button type="button" class="seg-btn" id="mode-btn-xalqaro" onclick="setPostMode('xalqaro')">TIR</button>
         </div>
 
         <form class="tile form-grid" id="post-form" onsubmit="handlePostSubmit(event)" novalidate>
           <div class="switch-row">
             <div>
-              <div class="field-label" id="lbl-urgent">🔥 Shoshilinch e'lon</div>
+              <div class="field-label" id="lbl-urgent">Shoshilinch e'lon</div>
               <div class="field-hint" id="hint-urgent">Kanalda «SHOSHILINCH!» belgisi bilan chiqadi</div>
             </div>
             <button type="button" class="switch-btn is-urgent" id="urgent-toggle" role="switch" aria-checked="false" onclick="toggleUrgent()">
@@ -1327,9 +1329,9 @@ padding: 6px var(--space-xs) calc(6px + env(safe-area-inset-bottom, 0px));
             <label class="field-label" for="input-details" id="lbl-details">Yuk turi, vazni / Mashina tafsiloti *</label>
             <input type="text" id="input-details" class="input-field" placeholder="Masalan: 20 tonna meva-sabzavot" oninput="updateLivePreview()">
             <div class="quick-picks" id="details-quick-picks">
-              <button type="button" class="quick-pick" onclick="appendDetail('Meva-sabzavot')">🍎 Meva-sabzavot</button>
-              <button type="button" class="quick-pick" onclick="appendDetail('Qurilish mollari')">🧱 Qurilish mollari</button>
-              <button type="button" class="quick-pick" onclick="appendDetail('Oziq-ovqat / Tovar')">📦 Oziq-ovqat / Tovar</button>
+              <button type="button" class="quick-pick" onclick="appendDetail('Meva-sabzavot')">Meva-sabzavot</button>
+              <button type="button" class="quick-pick" onclick="appendDetail('Qurilish mollari')">Qurilish mollari</button>
+              <button type="button" class="quick-pick" onclick="appendDetail('Oziq-ovqat / Tovar')">Oziq-ovqat / Tovar</button>
               <button type="button" class="quick-pick" onclick="appendDetail('Texnika / Uskuna')">⚙️ Texnika / Uskuna</button>
             </div>
             <span class="field-error" id="err-details"></span>
@@ -1339,11 +1341,11 @@ padding: 6px var(--space-xs) calc(6px + env(safe-area-inset-bottom, 0px));
             <div class="field-group">
               <label class="field-label" for="input-truck-type" id="lbl-truck-type">Kuzov / Fura turi</label>
               <select id="input-truck-type" class="select-field" onchange="updateLivePreview()">
-                <option value="Tent (90-120 kub)">🚛 Tent (90-120 kub)</option>
+                <option value="Tent (90-120 kub)">Tent (90-120 kub)</option>
                 <option value="Ref (Muzlatkich)">❄️ Ref (Muzlatkich)</option>
-                <option value="Izoterm">🚚 Izoterm</option>
-                <option value="Bortovoy / Flatbed">🚛 Bortovoy / Flatbed</option>
-                <option value="Konteynerovoz">📦 Konteynerovoz</option>
+                <option value="Izoterm">Izoterm</option>
+                <option value="Bortovoy / Flatbed">Bortovoy / Flatbed</option>
+                <option value="Konteynerovoz">Konteynerovoz</option>
               </select>
             </div>
             <div class="field-group">
@@ -1397,7 +1399,8 @@ padding: 6px var(--space-xs) calc(6px + env(safe-area-inset-bottom, 0px));
           <h2 class="section-title" id="disp-title">Dispetcher vositalari</h2>
           <p class="section-lede" id="disp-lede">Yuk va bo'sh furalarni avtomatik moslashtirish, status boshqaruvi va @Dispechir_admin bilan tezkor aloqa.</p>
         </div>
-<!-- Direct Logist Contact Card -->
+
+        <!-- Direct Logist Contact Card -->
         <div class="tile form-grid" id="logist-contact-card">
           <div class="feed-card-top">
             <h3 class="section-title" style="font-size: var(--subhead-size);" id="logist-card-title">Logist / Admin bilan aloqa</h3>
@@ -1508,7 +1511,7 @@ padding: 6px var(--space-xs) calc(6px + env(safe-area-inset-bottom, 0px));
 
         <!-- VIP Plans -->
         <div class="tile form-grid">
-          <h3 class="section-title" style="font-size: var(--subhead-size);" id="vip-plans-title">⭐ VIP Tariflar (Logistlar uchun)</h3>
+          <h3 class="section-title" style="font-size: var(--subhead-size);" id="vip-plans-title">VIP Tariflar (Logistlar uchun)</h3>
           <p class="section-lede" id="vip-plans-desc">E'lonlarni navbatsiz joylash va kanal hamda barcha ulangan guruhlarda ustuvor ko'rinish.</p>
           <div class="form-row-2">
             <div class="tile tile-compact" style="background: var(--background);">
@@ -1531,18 +1534,18 @@ padding: 6px var(--space-xs) calc(6px + env(safe-area-inset-bottom, 0px));
         <!-- Ad Plan -->
         <div class="tile form-grid" id="ad-section">
           <div class="feed-card-top">
-            <h3 class="section-title" style="font-size: var(--subhead-size);" id="ad-title">📢 Reklama berish</h3>
+            <h3 class="section-title" style="font-size: var(--subhead-size);" id="ad-title">Reklama berish</h3>
             <span class="tag-pill is-urgent">200,000 so'm / 30 kun</span>
           </div>
           <p class="section-lede" id="ad-desc">
-            Reklama matni yoki rasmli postingizni botdagi «📢 Reklama berish» bo'limi orqali yuboring, 200,000 so'm to'lovni 6262910236782595 kartasiga o'tkazib chekni Logist Adminga (@Dispechir_admin) taqdim eting.
+            Reklama matni yoki rasmli postingizni botdagi «Reklama berish» bo'limi orqali yuboring, 200,000 so'm to'lovni 6262910236782595 kartasiga o'tkazib chekni Logist Adminga (@Dispechir_admin) taqdim eting.
           </p>
         </div>
 
         <!-- Referral Program -->
         <div class="tile form-grid">
           <div class="feed-card-top">
-            <h3 class="section-title" style="font-size: var(--subhead-size);" id="ref-title">🔗 Referal dasturi</h3>
+            <h3 class="section-title" style="font-size: var(--subhead-size);" id="ref-title">Referal dasturi</h3>
             <span class="tag-pill is-success">+15,000 so'm / do'st</span>
           </div>
           <p class="section-lede" id="ref-desc">Har bir taklif havolangiz orqali qo'shilgan yangi foydalanuvchi uchun balansingizga +15,000 so'm bonus yoziladi.</p>
@@ -1568,7 +1571,7 @@ padding: 6px var(--space-xs) calc(6px + env(safe-area-inset-bottom, 0px));
             <label class="field-label" id="lbl-set-theme">Mavzu (Theme)</label>
             <div class="segmented segmented-2" role="group" aria-label="Mavzuni tanlash">
               <button type="button" class="seg-btn is-active" id="theme-opt-light" onclick="setTheme('light')">☀️ Yorug'</button>
-              <button type="button" class="seg-btn" id="theme-opt-dark" onclick="setTheme('dark')">🌙 Qorong'i</button>
+              <button type="button" class="seg-btn" id="theme-opt-dark" onclick="setTheme('dark')">Qorong'i</button>
             </div>
           </div>
 
@@ -1595,7 +1598,7 @@ padding: 6px var(--space-xs) calc(6px + env(safe-area-inset-bottom, 0px));
         <!-- Admin Role Verification & Panels -->
         <div class="tile form-grid">
           <div class="feed-card-top">
-            <h3 class="section-title" style="font-size: var(--subhead-size);" id="admin-panel-title">👑 Admin & Logist Boshqaruvi</h3>
+            <h3 class="section-title" style="font-size: var(--subhead-size);" id="admin-panel-title">Admin & Logist Boshqaruvi</h3>
             <span class="tag-pill is-neutral" id="admin-access-pill">Tekshirilmoqda</span>
           </div>
           <div class="info-list">
@@ -1617,7 +1620,7 @@ padding: 6px var(--space-xs) calc(6px + env(safe-area-inset-bottom, 0px));
           <div id="owner-controls-box" style="display: none;" class="form-grid">
             <div class="switch-row">
               <div>
-                <div class="field-label" id="lbl-forced-sub">🔐 Majburiy obuna (forced_sub)</div>
+                <div class="field-label" id="lbl-forced-sub">Majburiy obuna (forced_sub)</div>
                 <div class="field-hint">@lagistika001 tekshiruvini yoqish/o'chirish</div>
               </div>
               <button type="button" class="switch-btn is-on" id="forced-sub-toggle" role="switch" aria-checked="true" onclick="toggleForcedSub()">
@@ -1658,7 +1661,7 @@ padding: 6px var(--space-xs) calc(6px + env(safe-area-inset-bottom, 0px));
         <!-- Bot Architecture & SQLite Reference -->
         <details class="accordion">
           <summary>
-            <span id="db-schema-title">🗄️ Bot arxitekturasi & SQLite jadvallari (yuk_markazi_v2.db)</span>
+            <span id="db-schema-title"> Bot arxitekturasi & SQLite jadvallari (yuk_markazi_v2.db)</span>
             <i class="ph ph-caret-down" aria-hidden="true"></i>
           </summary>
           <div class="accordion-body">
@@ -1755,25 +1758,25 @@ padding: 6px var(--space-xs) calc(6px + env(safe-area-inset-bottom, 0px));
         lblFeedSearch: `Yo'nalish yoki yuk bo'yicha qidiruv (/qidir)`,
         phFeedSearch: `Masalan: Toshkent, Samarqand, Tent...`,
         filterAll: `Barchasi`,
-        filterYuk: `📦 Yuklar`,
-        filterMashina: `🚛 Furalar`,
-        filterQaytish: `🔄 Qaytish`,
-        filterXalqaro: `🌍 Xalqaro (TIR)`,
-        filterUrgent: `🔥 Shoshilinch`,
+        filterYuk: `Yuklar`,
+        filterMashina: `Furalar`,
+        filterQaytish: `Qaytish`,
+        filterXalqaro: `Xalqaro (TIR)`,
+        filterUrgent: `Shoshilinch`,
         emptyFeedTitle: `So'nggi 24 soatda yangi e'lonlar yo'q`,
         emptyFeedDesc: `Hozircha bu sessiyada yuk yoki fura e'lonlari kiritilmagan. Birinchi e'lonni joylash uchun quyidagi tugmani bosing.`,
-        emptyFeedCta: `➕ Yangi e'lon qo'shish`,
+        emptyFeedCta: `Yangi e'lon qo'shish`,
         emptySearchTitle: `Qidiruv bo'yicha e'lon topilmadi`,
         emptySearchDesc: `So'rovingizga mos faol yuk yoki fura e'loni mavjud emas. Filtrni tozalab ko'ring.`,
         emptySearchCta: `Filtrni tozalash`,
         postEyebrow: `miniapp_data_handler · JSON`,
         postTitle: `Yangi e'lon joylash`,
         postLede: `Ma'lumotlar Telegram.WebApp.sendData() orqali to'g'ridan-to'g'ri botga va @lagistika001 kanaliga yuboriladi.`,
-        modeYuk: `📦 Yuk`,
-        modeMashina: `🚛 Fura`,
-        modeQaytish: `🔄 Qaytish`,
-        modeXalqaro: `🌍 TIR`,
-        lblUrgent: `🔥 Shoshilinch e'lon`,
+        modeYuk: `Yuk`,
+        modeMashina: `Fura`,
+        modeQaytish: `Qaytish`,
+        modeXalqaro: `TIR`,
+        lblUrgent: `Shoshilinch e'lon`,
         hintUrgent: `Kanalda «SHOSHILINCH!» belgisi bilan chiqadi`,
         lblRoute: `Marshrut / Yo'nalish *`,
         lblDetailsYuk: `Yuk turi va vazni *`,
@@ -1806,24 +1809,24 @@ padding: 6px var(--space-xs) calc(6px + env(safe-area-inset-bottom, 0px));
         guestName: `Mehmon (Telegram tashqarisida)`,
         guestUser: `Telegram initDataUnsafe.user aniqlanmadi`,
         vipStandard: `Oddiy foydalanuvchi`,
-        vipActive: `⭐ VIP Faol`,
+        vipActive: `VIP Faol`,
         kProfId: `Telegram ID`,
         kProfRole: `Rol`,
         kProfBalance: `Joriy balans`,
         roleUser: `Foydalanuvchi`,
-        roleOwner: `👑 Asosiy Admin (Owner)`,
-        roleLogist: `📋 Logist Admin`,
+        roleOwner: `Asosiy Admin (Owner)`,
+        roleLogist: `Logist Admin`,
         cardLblTitle: `Rasmiy to'lov kartasi`,
         cardLblHolder: `Karta egasi`,
         btnCopyCard: `Nusxalash`,
-        vipPlansTitle: `⭐ VIP Tariflar (Logistlar uchun)`,
+        vipPlansTitle: `VIP Tariflar (Logistlar uchun)`,
         vipPlansDesc: `E'lonlarni navbatsiz joylash va kanal hamda barcha ulangan guruhlarda ustuvor ko'rinish.`,
         vip1dLbl: `Kunlik VIP · 1 kun`,
         vip30dLbl: `Oylik VIP · 30 kun`,
         btnVipPay: `To'lov ma'lumotini nusxalash`,
-        adTitle: `📢 Reklama berish`,
-        adDesc: `Reklama matni yoki rasmli postingizni botdagi «📢 Reklama berish» bo'limi orqali yuboring, 200,000 so'm to'lovni 6262910236782595 kartasiga o'tkazib chekni Logist Adminga (@Dispechir_admin) taqdim eting.`,
-        refTitle: `🔗 Referal dasturi`,
+        adTitle: `Reklama berish`,
+        adDesc: `Reklama matni yoki rasmli postingizni botdagi «Reklama berish» bo'limi orqali yuboring, 200,000 so'm to'lovni 6262910236782595 kartasiga o'tkazib chekni Logist Adminga (@Dispechir_admin) taqdim eting.`,
+        refTitle: `Referal dasturi`,
         refDesc: `Har bir taklif havolangiz orqali qo'shilgan yangi foydalanuvchi uchun balansingizga +15,000 so'm bonus yoziladi.`,
         btnCopyRef: `Referal shablonini nusxalash`,
         setEyebrow: `bot_settings · Admin & Tizim`,
@@ -1831,32 +1834,32 @@ padding: 6px var(--space-xs) calc(6px + env(safe-area-inset-bottom, 0px));
         setUserTitle: `Foydalanuvchi sozlamalari`,
         lblSetTheme: `Mavzu (Theme)`,
         themeLight: `☀️ Yorug'`,
-        themeDark: `🌙 Qorong'i`,
+        themeDark: `Qorong'i`,
         lblSessionUid: `Telegram ID (Tekshiruv / Referal uchun)`,
         hintSessionUid: `Telegram WebApp ichida avtomatik olinadi; tashqarida rol panelini tekshirish uchun ID kiritish mumkin.`,
         btnExportData: `Ma'lumotlarni eksport (JSON)`,
         btnClearText: `Sessiyani tozalash`,
         btnClearConfirm: `Tasdiqlash uchun yana bosing`,
-        adminPanelTitle: `👑 Admin & Logist Boshqaruvi`,
+        adminPanelTitle: `Admin & Logist Boshqaruvi`,
         adminLocked: `Ruxsat cheklangan`,
         adminOwnerUnlocked: `Owner Admin faol`,
         adminLogistUnlocked: `Logist Admin faol`,
-        lblForcedSub: `🔐 Majburiy obuna (forced_sub)`,
+        lblForcedSub: `Majburiy obuna (forced_sub)`,
         btnGrantVip: `O'ziga 30 kun VIP berish`,
         btnAddBal: `+15,000 so'm balans`,
         kLogist24c: `Oxirgi 24s yuklar (yuklar)`,
         kLogist24t: `Oxirgi 24s furalar (haydovchilar)`,
-adminLockedHint: `Asosiy Admin (8724843785) yoki Logist Admin (9199359305) funksiyalari faqat tegishli Telegram ID tasdiqlanganda ochiladi.`,
-        dbSchemaTitle: `🗄️ Bot arxitekturasi & SQLite jadvallari (yuk_markazi_v2.db)`,
+        adminLockedHint: `Asosiy Admin (8724843785) yoki Logist Admin (9199359305) funksiyalari faqat tegishli Telegram ID tasdiqlanganda ochiladi.`,
+        dbSchemaTitle: ` Bot arxitekturasi & SQLite jadvallari (yuk_markazi_v2.db)`,
         navFeed: `Lenta`,
         navPost: `E'lon`,
         navDispatch: `Dispetcher`,
         navProfile: `VIP & Kabinet`,
         navSettings: `Sozlamalar`,
         toastCopied: `Nusxalandi!`,
-        toastSubOk: `✅ @lagistika001 obunasi tasdiqlandi!`,
-        toastSentTg: `✅ Telegram.WebApp.sendData() orqali botga yuborildi!`,
-        toastSentLocal: `✅ E'lon saqlandi! (Telegram tashqarisida — sendData JSON tayyor)`,
+        toastSubOk: `@lagistika001 obunasi tasdiqlandi!`,
+        toastSentTg: `Telegram.WebApp.sendData() orqali botga yuborildi!`,
+        toastSentLocal: `E'lon saqlandi! (Telegram tashqarisida — sendData JSON tayyor)`,
         toastCleared: `Sessiya ma'lumotlari tozalandi.`,
         errRoute: `Marshrutni kiriting (masalan: Toshkent → Samarqand).`,
         errDetails: `Yuk yoki mashina tafsilotini kiriting.`,
@@ -1895,25 +1898,25 @@ adminLockedHint: `Asosiy Admin (8724843785) yoki Logist Admin (9199359305) funks
         lblFeedSearch: `Поиск по маршруту или грузу (/qidir)`,
         phFeedSearch: `Например: Ташкент, Самарканд, Тент...`,
         filterAll: `Все`,
-        filterYuk: `📦 Грузы`,
-        filterMashina: `🚛 Фуры`,
-        filterQaytish: `🔄 Обратка`,
-        filterXalqaro: `🌍 Международные (TIR)`,
-        filterUrgent: `🔥 Срочно`,
+        filterYuk: `Грузы`,
+        filterMashina: `Фуры`,
+        filterQaytish: `Обратка`,
+        filterXalqaro: `Международные (TIR)`,
+        filterUrgent: `Срочно`,
         emptyFeedTitle: `За последние 24 часа новых объявлений нет`,
         emptyFeedDesc: `В этой сессии пока нет добавленных грузов или фур. Нажмите кнопку ниже, чтобы создать первое объявление.`,
-        emptyFeedCta: `➕ Добавить объявление`,
+        emptyFeedCta: `Добавить объявление`,
         emptySearchTitle: `По запросу ничего не найдено`,
         emptySearchDesc: `Нет активных грузов или фур, подходящих под ваш фильтр.`,
         emptySearchCta: `Сбросить фильтр`,
         postEyebrow: `miniapp_data_handler · JSON`,
         postTitle: `Разместить объявление`,
         postLede: `Данные отправляются напрямую боту через Telegram.WebApp.sendData() и в канал @lagistika001.`,
-        modeYuk: `📦 Груз`,
-        modeMashina: `🚛 Фура`,
-        modeQaytish: `🔄 Обратка`,
-        modeXalqaro: `🌍 TIR`,
-        lblUrgent: `🔥 Срочное объявление`,
+        modeYuk: `Груз`,
+        modeMashina: `Фура`,
+        modeQaytish: `Обратка`,
+        modeXalqaro: `TIR`,
+        lblUrgent: `Срочное объявление`,
         hintUrgent: `Публикуется с меткой «SHOSHILINCH!»`,
         lblRoute: `Маршрут / Направление *`,
         lblDetailsYuk: `Тип груза и вес *`,
@@ -1946,24 +1949,24 @@ adminLockedHint: `Asosiy Admin (8724843785) yoki Logist Admin (9199359305) funks
         guestName: `Гость (вне Telegram)`,
         guestUser: `Telegram initDataUnsafe.user не обнаружен`,
         vipStandard: `Обычный пользователь`,
-        vipActive: `⭐ VIP Активен`,
+        vipActive: `VIP Активен`,
         kProfId: `Telegram ID`,
         kProfRole: `Роль`,
         kProfBalance: `Баланс`,
         roleUser: `Пользователь`,
-        roleOwner: `👑 Главный Админ (Owner)`,
-        roleLogist: `📋 Логист Админ`,
+        roleOwner: `Главный Админ (Owner)`,
+        roleLogist: `Логист Админ`,
         cardLblTitle: `Официальная карта оплаты`,
         cardLblHolder: `Владелец карты`,
         btnCopyCard: `Копировать`,
-        vipPlansTitle: `⭐ VIP Тарифы (Логистам)`,
+        vipPlansTitle: `VIP Тарифы (Логистам)`,
         vipPlansDesc: `Публикация объявлений без очереди и приоритет в канале и группах.`,
         vip1dLbl: `Дневной VIP · 1 день`,
         vip30dLbl: `Месячный VIP · 30 дней`,
         btnVipPay: `Копировать реквизиты`,
-        adTitle: `📢 Дать рекламу`,
-        adDesc: `Отправьте рекламный пост через раздел бота «📢 Дать рекламу», переведите 200,000 сум на карту 6262910236782595 и отправьте чек логисту (@Dispechir_admin).`,
-        refTitle: `🔗 Реферальная программа`,
+        adTitle: `Дать рекламу`,
+        adDesc: `Отправьте рекламный пост через раздел бота «Дать рекламу», переведите 200,000 сум на карту 6262910236782595 и отправьте чек логисту (@Dispechir_admin).`,
+        refTitle: `Реферальная программа`,
         refDesc: `За каждого нового пользователя по вашей ссылке начисляется +15,000 сум на баланс.`,
         btnCopyRef: `Копировать шаблон ссылки`,
         setEyebrow: `bot_settings · Админ и Система`,
@@ -1971,32 +1974,32 @@ adminLockedHint: `Asosiy Admin (8724843785) yoki Logist Admin (9199359305) funks
         setUserTitle: `Настройки пользователя`,
         lblSetTheme: `Тема оформления`,
         themeLight: `☀️ Светлая`,
-        themeDark: `🌙 Тёмная`,
+        themeDark: `Тёмная`,
         lblSessionUid: `Telegram ID (для проверки роли и реферала)`,
         hintSessionUid: `Внутри Telegram определяется автоматически; вне Telegram можно ввести ID для проверки панели.`,
         btnExportData: `Экспорт данных (JSON)`,
         btnClearText: `Очистить сессию`,
         btnClearConfirm: `Нажмите ещё раз для очистки`,
-        adminPanelTitle: `👑 Панель Админа и Логиста`,
+        adminPanelTitle: `Панель Админа и Логиста`,
         adminLocked: `Доступ ограничен`,
         adminOwnerUnlocked: `Owner Админ активен`,
         adminLogistUnlocked: `Логист Админ активен`,
-        lblForcedSub: `🔐 Обязательная подписка (forced_sub)`,
+        lblForcedSub: `Обязательная подписка (forced_sub)`,
         btnGrantVip: `Выдать себе 30 дней VIP`,
         btnAddBal: `+15,000 сум на баланс`,
         kLogist24c: `Грузы за 24ч (yuklar)`,
         kLogist24t: `Фуры за 24ч (haydovchilar)`,
         adminLockedHint: `Панели Главного Админа (8724843785) и Логиста (9199359305) открываются только при совпадении Telegram ID.`,
-        dbSchemaTitle: `🗄️ Архитектура бота и таблицы SQLite (yuk_markazi_v2.db)`,
+        dbSchemaTitle: ` Архитектура бота и таблицы SQLite (yuk_markazi_v2.db)`,
         navFeed: `Лента`,
         navPost: `Подать`,
         navDispatch: `Диспетчер`,
         navProfile: `VIP и Кабинет`,
         navSettings: `Настройки`,
         toastCopied: `Скопировано!`,
-        toastSubOk: `✅ Подписка на @lagistika001 подтверждена!`,
-        toastSentTg: `✅ Отправлено боту через Telegram.WebApp.sendData()!`,
-        toastSentLocal: `✅ Сохранено локально! (Вне Telegram — JSON готов)`,
+        toastSubOk: `Подписка на @lagistika001 подтверждена!`,
+        toastSentTg: `Отправлено боту через Telegram.WebApp.sendData()!`,
+        toastSentLocal: `Сохранено локально! (Вне Telegram — JSON готов)`,
         toastCleared: `Данные сессии очищены.`,
         errRoute: `Укажите маршрут (например: Ташкент → Самарканд).`,
         errDetails: `Укажите тип груза или данные машины.`,
@@ -2035,25 +2038,25 @@ adminLockedHint: `Asosiy Admin (8724843785) yoki Logist Admin (9199359305) funks
         lblFeedSearch: `Search by route or cargo (/qidir)`,
         phFeedSearch: `E.g. Tashkent, Samarkand, Tent...`,
         filterAll: `All`,
-        filterYuk: `📦 Cargo`,
-        filterMashina: `🚛 Trucks`,
-        filterQaytish: `🔄 Return`,
-        filterXalqaro: `🌍 Intl (TIR)`,
-        filterUrgent: `🔥 Urgent`,
+        filterYuk: `Cargo`,
+        filterMashina: `Trucks`,
+        filterQaytish: `Return`,
+        filterXalqaro: `Intl (TIR)`,
+        filterUrgent: `Urgent`,
         emptyFeedTitle: `No listings in the last 24 hours`,
         emptyFeedDesc: `No cargo or truck listings have been submitted in this session yet. Tap below to post the first one.`,
-        emptyFeedCta: `➕ Create Listing`,
+        emptyFeedCta: `Create Listing`,
         emptySearchTitle: `No matching listings found`,
         emptySearchDesc: `No active cargo or truck listings match your current search or filter.`,
         emptySearchCta: `Clear filter`,
         postEyebrow: `miniapp_data_handler · JSON`,
         postTitle: `Create New Listing`,
         postLede: `Submissions are sent directly to the bot via Telegram.WebApp.sendData() and forwarded to @lagistika001.`,
-        modeYuk: `📦 Cargo`,
-        modeMashina: `🚛 Truck`,
-        modeQaytish: `🔄 Return`,
-        modeXalqaro: `🌍 TIR`,
-        lblUrgent: `🔥 Urgent Listing`,
+        modeYuk: `Cargo`,
+        modeMashina: `Truck`,
+        modeQaytish: `Return`,
+        modeXalqaro: `TIR`,
+        lblUrgent: `Urgent Listing`,
         hintUrgent: `Adds the "SHOSHILINCH!" badge to the channel post`,
         lblRoute: `Route / Corridor *`,
         lblDetailsYuk: `Cargo type & weight *`,
@@ -2086,24 +2089,24 @@ adminLockedHint: `Asosiy Admin (8724843785) yoki Logist Admin (9199359305) funks
         guestName: `Guest (Outside Telegram)`,
         guestUser: `Telegram initDataUnsafe.user not detected`,
         vipStandard: `Standard user`,
-        vipActive: `⭐ VIP Active`,
+        vipActive: `VIP Active`,
         kProfId: `Telegram ID`,
         kProfRole: `Role`,
         kProfBalance: `Balance`,
         roleUser: `User`,
-        roleOwner: `👑 Owner Admin`,
-        roleLogist: `📋 Logist Admin`,
+        roleOwner: `Owner Admin`,
+        roleLogist: `Logist Admin`,
         cardLblTitle: `Official Payment Card`,
         cardLblHolder: `Card holder`,
         btnCopyCard: `Copy`,
-        vipPlansTitle: `⭐ VIP Plans (For Logists)`,
+        vipPlansTitle: `VIP Plans (For Logists)`,
         vipPlansDesc: `Unlimited priority listings across the official channel and all connected groups.`,
         vip1dLbl: `Daily VIP · 1 day`,
         vip30dLbl: `Monthly VIP · 30 days`,
         btnVipPay: `Copy payment details`,
-        adTitle: `📢 Place an Ad`,
+        adTitle: `Place an Ad`,
         adDesc: `Submit your ad post via the bot "Place an Ad" menu, transfer 200,000 so'm to 6262910236782595, and send the receipt to @Dispechir_admin.`,
-        refTitle: `🔗 Referral Program`,
+        refTitle: `Referral Program`,
         refDesc: `Earn +15,000 so'm bonus balance for every new user joining through your referral link.`,
         btnCopyRef: `Copy referral template`,
         setEyebrow: `bot_settings · Admin & System`,
@@ -2111,32 +2114,32 @@ adminLockedHint: `Asosiy Admin (8724843785) yoki Logist Admin (9199359305) funks
         setUserTitle: `User Preferences`,
         lblSetTheme: `Appearance`,
         themeLight: `☀️ Light`,
-        themeDark: `🌙 Dark`,
+        themeDark: `Dark`,
         lblSessionUid: `Telegram ID (For Role & Referral check)`,
         hintSessionUid: `Read automatically inside Telegram WebApp; outside Telegram you can enter an ID to verify Admin panels.`,
         btnExportData: `Export Data (JSON)`,
         btnClearText: `Clear Session`,
         btnClearConfirm: `Tap again to confirm`,
-        adminPanelTitle: `👑 Admin & Logist Controls`,
+        adminPanelTitle: `Admin & Logist Controls`,
         adminLocked: `Restricted`,
         adminOwnerUnlocked: `Owner Admin Active`,
         adminLogistUnlocked: `Logist Admin Active`,
-        lblForcedSub: `🔐 Mandatory Subscription (forced_sub)`,
+        lblForcedSub: `Mandatory Subscription (forced_sub)`,
         btnGrantVip: `Grant 30-day VIP`,
         btnAddBal: `Add +15,000 so'm`,
         kLogist24c: `Last 24h Cargo (yuklar)`,
         kLogist24t: `Last 24h Trucks (haydovchilar)`,
         adminLockedHint: `Owner Admin (8724843785) and Logist Admin (9199359305) controls unlock only when the matching Telegram ID is active.`,
-        dbSchemaTitle: `🗄️ Bot Architecture & SQLite Tables (yuk_markazi_v2.db)`,
+        dbSchemaTitle: ` Bot Architecture & SQLite Tables (yuk_markazi_v2.db)`,
         navFeed: `Feed`,
         navPost: `Post`,
         navDispatch: `Dispatch`,
         navProfile: `VIP & Profile`,
         navSettings: `Settings`,
         toastCopied: `Copied!`,
-        toastSubOk: `✅ @lagistika001 subscription verified!`,
-        toastSentTg: `✅ Sent to bot via Telegram.WebApp.sendData()!`,
-        toastSentLocal: `✅ Saved locally! (Standalone mode — JSON ready)`,
+        toastSubOk: `@lagistika001 subscription verified!`,
+        toastSentTg: `Sent to bot via Telegram.WebApp.sendData()!`,
+        toastSentLocal: `Saved locally! (Standalone mode — JSON ready)`,
         toastCleared: `Session data cleared.`,
         errRoute: `Please enter a route (e.g. Tashkent → Samarkand).`,
         errDetails: `Please enter cargo or truck details.`,
@@ -2454,15 +2457,15 @@ adminLockedHint: `Asosiy Admin (8724843785) yoki Logist Admin (9199359305) funks
     }
 
     function formatChannelPost(payload, idTag) {
-      const urgentBadge = payload.urgent ? `🔥 SHOSHILINCH!\n` : ``;
-      const noteLine = payload.note ? `📝 Izoh: ${payload.note}\n` : ``;
+      const urgentBadge = payload.urgent ? `SHOSHILINCH!\n` : ``;
+      const noteLine = payload.note ? `Izoh: ${payload.note}\n` : ``;
       const numSuffix = idTag ? ` #${idTag}` : ``;
       if (payload.mode === `mashina` || payload.mode === `qaytish`) {
-        const titleTag = payload.mode === `qaytish` ? `🔄 BO'SH FURA (QAYTISH)` : `🚛 BO'SH MASHINA`;
-        return `${urgentBadge}${titleTag}${numSuffix}\n\n📍 Yo'nalish: ${payload.route || `—`}\n🚚 Mashina / Tafsilot: ${payload.details || `—`}\n🚛 Kuzov: ${payload.truck_type}\n💰 Narx: ${payload.price}\n${noteLine}\n📞 Logist aloqa: ${BOT_CONSTANTS.adminPhone} (${BOT_CONSTANTS.logistUsername})`;
+        const titleTag = payload.mode === `qaytish` ? `BO'SH FURA (QAYTISH)` : `BO'SH MASHINA`;
+        return `${urgentBadge}${titleTag}${numSuffix}\n\nYo'nalish: ${payload.route || `—`}\nMashina / Tafsilot: ${payload.details || `—`}\nKuzov: ${payload.truck_type}\nNarx: ${payload.price}\n${noteLine}\nLogist aloqa: ${BOT_CONSTANTS.adminPhone} (${BOT_CONSTANTS.logistUsername})`;
       }
-      const titleTag = payload.mode === `xalqaro` ? `🌍 XALQARO YUK (TIR)` : `📦 YANGI YUK E'LONI`;
-      return `${urgentBadge}${titleTag}${numSuffix}\n\n📍 Marshrut: ${payload.route || `—`}\n📦 Yuk: ${payload.details || `—`}\n🚛 Kuzov / Fura: ${payload.truck_type}\n💰 Narx: ${payload.price}\n${noteLine}\n📞 Logist aloqa: ${BOT_CONSTANTS.adminPhone} (${BOT_CONSTANTS.logistUsername})`;
+      const titleTag = payload.mode === `xalqaro` ? `XALQARO YUK (TIR)` : `YANGI YUK E'LONI`;
+      return `${urgentBadge}${titleTag}${numSuffix}\n\nMarshrut: ${payload.route || `—`}\nYuk: ${payload.details || `—`}\nKuzov / Fura: ${payload.truck_type}\nNarx: ${payload.price}\n${noteLine}\nLogist aloqa: ${BOT_CONSTANTS.adminPhone} (${BOT_CONSTANTS.logistUsername})`;
     }
 
     function updateLivePreview() {
@@ -2481,7 +2484,7 @@ adminLockedHint: `Asosiy Admin (8724843785) yoki Logist Admin (9199359305) funks
 
     /* Mirrors validate_phone() from bot source */
     function normalizeValidPhone(raw) {
-      const clean = String(raw || ``).replace(/[\s\-\\(\\)\+]/g, ``);
+      const clean = String(raw || ``).replace(/[\s\-\(\)\+]/g, ``);
       if (!/^\d+$/.test(clean)) return null;
       if (clean.length === 9) return `+998${clean}`;
       if (clean.length === 12 && clean.startsWith(`998`)) return `+${clean}`;
@@ -2496,7 +2499,7 @@ adminLockedHint: `Asosiy Admin (8724843785) yoki Logist Admin (9199359305) funks
         if (inp) inp.classList.remove(`is-error`);
         if (err) {
           err.textContent = ``;
-err.classList.remove(`is-visible`);
+          err.classList.remove(`is-visible`);
         }
       });
       const st = document.getElementById(`post-form-status`);
@@ -2668,10 +2671,10 @@ err.classList.remove(`is-visible`);
       }
 
       const modeLabels = {
-        yuk: `📦 Yuk`,
-        mashina: `🚛 Fura`,
-        qaytish: `🔄 Qaytish`,
-        xalqaro: `🌍 Xalqaro TIR`
+        yuk: `Yuk`,
+        mashina: `Fura`,
+        qaytish: `Qaytish`,
+        xalqaro: `Xalqaro TIR`
       };
       const statusLabels = {
         faol: tr(`statusActive`),
@@ -2695,7 +2698,7 @@ err.classList.remove(`is-visible`);
               <div class="feed-card-top">
                 <div class="badge-row">
                   <span class="tag-pill">${modeLabels[item.mode] || item.mode} #${item.id}</span>
-                  ${item.urgent ? `<span class="tag-pill is-urgent">🔥 SHOSHILINCH</span>` : ``}
+                  ${item.urgent ? `<span class="tag-pill is-urgent">SHOSHILINCH</span>` : ``}
                   <span class="tag-pill ${statusCls}">${statusLabels[item.status] || item.status}</span>
                 </div>
                 <span class="field-hint">${timeStr} · Repost ${item.remaining_reposts}/4</span>
@@ -2909,7 +2912,7 @@ err.classList.remove(`is-visible`);
       appState.vipExpireTs = Date.now() + days * 86400 * 1000;
       persistState();
       renderProfileAndAdmin();
-      showToast(`⭐ +${days} kun VIP faollashtirildi!`);
+      showToast(`+${days} kun VIP faollashtirildi!`);
     }
 
     function addLocalBalance(amount) {
